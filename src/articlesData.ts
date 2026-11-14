@@ -1,8 +1,4 @@
 import { Article } from './types';
-// @ts-ignore
-import mireculeImg from './assets/images/mirecule_deal_signal_1785838349276.jpg';
-// @ts-ignore
-import mireculeInfographic from './assets/images/mirecule_ems_logos_1785840743303.jpg';
 
 export const EXPLAINERS_DATA: Article[] = [
   {
@@ -643,10 +639,165 @@ export const EXPLAINERS_DATA: Article[] = [
 
 export const DEAL_SIGNALS_DATA: Article[] = [
   {
+    id: 'synact-hipolabor-brazil-dengue-shared-economics',
+    category: 'DEAL SIGNAL',
+    title: 'SynAct and Hipolabor Share Brazil Dengue Economics—Not the Whole Asset',
+    shortTitle: 'SynAct & Hipolabor Split Brazil Dengue Resomelagon Costs and Profits 50/50',
+    subtitle: 'The agreement aligns development cost and commercial profit within one indication and territory, while SynAct retains broader control and supply remains a separate negotiation.',
+    description: 'SynAct and Hipolabor split Brazil dengue development costs and profit 50/50 while other resomelagon rights stay with SynAct.',
+    meta: '3 MIN READ · OCT 27, 2026',
+    author: 'PharmaSignal Desk',
+    readTime: '3 min read',
+    date: 'October 27, 2026',
+    featuredSummary: 'SynAct and Hipolabor share Brazil dengue cost and profit, while broader resomelagon rights remain with SynAct.',
+    isDealSignal: true,
+    mechanism: 'Bounded Shared Economics (50/50 Cost & Profit Inside a Defined Indication-Territory Scope)',
+    assetClass: 'Resomelagon (AP1189) — Selective Melanocortin Type 1 & 3 Receptor Agonist',
+    dealStructure: 'Strategic Co-Development & Commercialization Agreement with 50/50 Cost & Profit Sharing, Sales Milestones & Retained Global Rights',
+    geographicScope: 'Brazil (SynAct retains full control of resomelagon across all other indications and territories)',
+    imageUrl: '/images/pharmasignal_synact_hipolabor_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_synact_hipolabor_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_synact_hipolabor_hero_1600x900_light.png',
+    imageAlt: 'PharmaSignal diagram showing SynAct Pharma and Hipolabor sharing development costs and potential commercial profits equally for resomelagon in dengue in Brazil, while SynAct retains other rights and manufacturing remains subject to a separate supply agreement.',
+    pharmaSignalTake: 'The 50/50 split applies to resomelagon for dengue in Brazil—not the whole asset.\n\nDevelopment cost and potential commercial profit sit inside the same disclosed perimeter.\n\nManufacturing and packaging still require a separate supply agreement.',
+    pharmaSignalRead: 'Costs and rewards use the same headline boundary. Both the equal development-cost share and the equal potential-profit share apply to the Brazil dengue opportunity. That gives each party exposure to both the investment required for approval and the commercial outcome. It does not tell us how budgets are approved or how profit is calculated.\n\nRetained rights protect the remaining asset. SynAct has not granted blanket rights to resomelagon. It can pursue other indications and territories separately. For an originator, that preserves future partnering choices while allowing a local partner to focus on a market where it has stated regulatory, distribution and commercial capabilities.\n\nCapability is not yet complete accountability. SynAct describes Hipolabor’s Brazilian capabilities, but the public release does not allocate every operating duty. Registration ownership, regulatory filing leadership, launch spending and post-approval responsibilities are not disclosed. Manufacturing is especially clear: Hipolabor may provide it only if a separate supply agreement is negotiated.\n\nThe next contract can change the economics. A supply agreement can determine price, capacity, quality obligations, inventory exposure and transfer-pricing treatment. Those terms can affect the profit pool that the parties intend to share. The public disclosure does not show how the licence and future supply agreement will fit together.',
+    useThisWhen: 'Deploy during co-development structuring when partnering an asset for an emerging market or indication-specific expansion where development investment and commercial returns are shared equally, while the originator must preserve unencumbered worldwide rights and pipeline optionality across core indications.',
+    principleQuote: 'Shared economics are credible only when their scope, cost base and delivery accountability are defined together.',
+    sourceNote: 'SynAct Pharma official announcement (27 October 2026) and background term sheet disclosure (19 August 2026).',
+    sourceOrg: 'SynAct Pharma AB & Hipolabor Farmacêutica',
+    sourceTitle: 'SynAct Pharma signs first commercial partnership for resomelagon with leading Brazilian pharmaceutical company',
+    sourceDate: 'October 27, 2026',
+    sourceUrl: 'https://www.synactpharma.com/en/synact-pharma-signs-first-commercial-partnership-for-resomelagon-with-leading-brazilian-pharmaceutical-company/',
+    sourceLabel: 'SynAct Pharma Company Announcement, 27 October 2026',
+    linkedExplainers: [
+      { id: 'territory-structure', title: 'Territorial Architecture' },
+      { id: 'biggest-partner-not-always-best-partner', title: 'The Biggest Partner Is Not Always the Best Partner' },
+      { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
+    ],
+    tags: ['DEAL SIGNAL', 'SYNACT PHARMA', 'HIPOLABOR', 'RESOMELAGON', 'DENGUE', 'BRAZIL', 'CO-DEVELOPMENT', '50/50 PROFIT SHARING', 'SHARED ECONOMICS', 'SUPPLY AGREEMENT'],
+    content: `
+      <h2>Deal Signal</h2>
+      <p>On 27 October 2026, SynAct Pharma announced that it had entered a strategic co-development and commercialization agreement with Hipolabor Farmacêutica for resomelagon in the treatment of dengue in Brazil.</p>
+      <p>The parties will share equally the development costs associated with pursuing regulatory approval in Brazil. The commercial licence also provides for equal profit sharing, plus additional sales milestone payments linked to cumulative net sales of US$200 million. The announcement does not disclose the milestone amounts or define profit.</p>
+      <p>SynAct retains full control of resomelagon and the flexibility to pursue development and commercialization opportunities in other indications and territories.</p>
+      <p>The parties will explore non-dilutive funding. Hipolabor may also provide manufacturing and packaging services for Brazil and international markets, but only subject to negotiation of a separate supply agreement. The current release therefore does not establish those services as agreed responsibilities.</p>
+
+      <h2>Why It Matters</h2>
+      <p>A 50/50 label can suggest a broad partnership in which everything is shared. This disclosure is more precise.</p>
+      <p>The equality sits inside one boundary: one asset, one indication and one country. Outside Brazil dengue, SynAct keeps control. Even inside the territory, manufacturing and packaging remain a separate negotiation.</p>
+      <p>That distinction matters because shared economics are only as clear as the perimeter around them.</p>
+
+      <h2>PharmaSignal Read</h2>
+      <p><strong>Costs and rewards use the same headline boundary.</strong> Both the equal development-cost share and the equal potential-profit share apply to the Brazil dengue opportunity. That gives each party exposure to both the investment required for approval and the commercial outcome. It does not tell us how budgets are approved or how profit is calculated.</p>
+      <p><strong>Retained rights protect the remaining asset.</strong> SynAct has not granted blanket rights to resomelagon. It can pursue other indications and territories separately. For an originator, that preserves future partnering choices while allowing a local partner to focus on a market where it has stated regulatory, distribution and commercial capabilities.</p>
+      <p><strong>Capability is not yet complete accountability.</strong> SynAct describes Hipolabor’s Brazilian capabilities, but the public release does not allocate every operating duty. Registration ownership, regulatory filing leadership, launch spending and post-approval responsibilities are not disclosed. Manufacturing is especially clear: Hipolabor may provide it only if a separate supply agreement is negotiated.</p>
+      <p><strong>The next contract can change the economics.</strong> A supply agreement can determine price, capacity, quality obligations, inventory exposure and transfer-pricing treatment. Those terms can affect the profit pool that the parties intend to share. The public disclosure does not show how the licence and future supply agreement will fit together.</p>
+
+      <h2>What BD Leaders Should Ask</h2>
+      <ol>
+        <li>Which costs sit above or below the 50/50 profit calculation, and who approves the development and launch budgets?</li>
+        <li>Who owns the Brazilian registration and holds final accountability for regulatory filings, distribution, pharmacovigilance and commercialization decisions?</li>
+        <li>If Hipolabor becomes the manufacturer, how will supply pricing, quality responsibility and capacity commitments interact with the shared-profit economics?</li>
+      </ol>
+
+      <h2>PharmaSignal Principle</h2>
+      <blockquote>
+        <p>Shared economics are credible only when their scope, cost base and delivery accountability are defined together.</p>
+      </blockquote>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.synactpharma.com/en/synact-pharma-signs-first-commercial-partnership-for-resomelagon-with-leading-brazilian-pharmaceutical-company/" target="_blank" rel="noopener noreferrer">“SynAct Pharma signs first commercial partnership for resomelagon with leading Brazilian pharmaceutical company”</a> — SynAct Pharma, 27 October 2026.</li>
+        <li><a href="https://www.synactpharma.com/en/synact-pharma-progresses-first-commercial-agreement-on-resomelagon-for-treatment-of-dengue-in-brazil-term-sheet-signed/" target="_blank" rel="noopener noreferrer">“SynAct Pharma progresses first commercial agreement… term sheet signed”</a> — SynAct Pharma, 19 August 2026 (background on the earlier non-binding term sheet).</li>
+      </ul>
+
+      <p class="mt-8 pt-4 border-t border-brand-gold/30 text-xs font-serif italic text-brand-gold">
+        Subscribe to PharmaSignal for one evidence-based pharma deal analysis each week—focused on the decisions behind the announcement.
+      </p>
+    `
+  },
+  {
+    id: 'ocugen-roots-ocu400-mena-execution',
+    category: 'DEAL SIGNAL',
+    title: 'Ocugen Licenses OCU400 MENA Rights to Roots While Retaining Global Supply',
+    shortTitle: 'Ocugen & Roots Sign OCU400 MENA Gene Therapy Licence (22% Royalty)',
+    subtitle: 'Roots controls regional regulatory and commercial work for OCU400. Ocugen retains the global safety database and commercial supply.',
+    description: 'Ocugen’s OCU400 licence shows how a regional deal can separate regulatory and commercial execution from global safety control and product supply.',
+    meta: '3 MIN READ · OCT 14, 2026',
+    author: 'PharmaSignal Desk',
+    readTime: '3 min read',
+    date: 'October 14, 2026',
+    featuredSummary: 'Roots controls MENA regulatory and commercial work. Ocugen retains the safety database and commercial supply.',
+    isDealSignal: true,
+    mechanism: 'Separating Local Execution From Global Product Control',
+    assetClass: 'OCU400 (Investigational Modifier Gene Therapy for Retinitis Pigmentosa)',
+    dealStructure: 'Exclusive Regional In-Licensing & Commercial Supply Agreement with Upfront, Milestones & 22% Net Sales Royalties',
+    geographicScope: 'Certain Countries in Middle East and North Africa (MENA)',
+    imageUrl: '/images/pharmasignal_ocugen_roots_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_ocugen_roots_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_ocugen_roots_hero_1600x900_light.png',
+    imageAlt: 'Diagram showing Ocugen retaining OCU400 commercial supply and the global safety database while Roots Pharmaceutical controls regulatory submissions and commercialization in the licensed MENA territory; Ocugen receives a 22% royalty on Roots’ territorial net sales.',
+    pharmaSignalTake: 'Roots owns the regional regulatory interface and commercialization effort.\n\nOcugen keeps the global safety database and supplies commercial product.\n\nSales milestones and a 22% royalty keep Ocugen exposed to territorial performance.',
+    pharmaSignalRead: 'Local accountability is explicit. Roots does not merely receive commercial rights. It controls regulatory submissions and authority communications and accepts an efforts obligation across development, registration, approval and commercialization. For a regional deal, that is a clearer execution mandate than a generic promise to support market access.\n\nGlobal controls remain with the originator. Ocugen retains the global safety database and supplies the product. This can preserve consistency across territories, but the announcement does not disclose transfer pricing, service levels, capacity commitments or remedies for disruption. A clean allocation of roles still needs a dependable operating interface.\n\nThe economics follow regional performance. Up to USD 4 million combines the undisclosed upfront fee with possible regulatory and development milestones. The larger USD 255 million amount depends on sales milestones. The 22% royalty gives Ocugen continuing participation in Roots’ territorial net sales, while supply creates a separate revenue stream whose terms are not public.\n\nThe full country map remains private. The filing says “certain countries” in MENA but does not list them. Registration ownership, launch sequence and country-specific investment therefore remain evaluation questions, not facts.',
+    useThisWhen: 'Deploy during cross-border territorial licensing when an originator seeks regional commercialization and regulatory navigation through a specialized domestic partner, but must retain centralized manufacturing supply and global pharmacovigilance safety database control to safeguard worldwide product consistency.',
+    principleQuote: 'Good regional licences separate local execution from global product control—and make the handoffs between them workable.',
+    sourceNote: 'Ocugen, Inc. Form 8-K (filed 15 October 2026) and official announcement (14 October 2026).',
+    sourceOrg: 'Ocugen, Inc. & Roots Pharmaceutical Company W.L.L.',
+    sourceTitle: 'Entry Into a Material Definitive Agreement (Form 8-K) & Complete License Agreement for OCU400 in MENA',
+    sourceDate: 'October 14, 2026',
+    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/1372299/000110465926115921/tm2627592d1_8k.htm',
+    sourceLabel: 'Ocugen, Inc. SEC Form 8-K & Company Disclosures',
+    linkedExplainers: [
+      { id: 'territory-structure', title: 'Territorial Architecture' },
+      { id: 'biggest-partner-not-always-best-partner', title: 'The Biggest Partner Is Not Always the Best Partner' },
+      { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
+    ],
+    tags: ['DEAL SIGNAL', 'OCUGEN', 'ROOTS PHARMACEUTICAL', 'OCU400', 'GENE THERAPY', 'RETINITIS PIGMENTOSA', 'MENA', 'REGIONAL LICENSING', 'SAFETY DATABASE', 'COMMERCIAL SUPPLY'],
+    content: `
+      <h2>Deal Signal</h2>
+      <p>Ocugen entered an exclusive licence with Kuwait-headquartered Roots Pharmaceutical Company W.L.L. on 13 October 2026 and announced it on 14 October. The agreement covers OCU400, an investigational modifier gene therapy for retinitis pigmentosa, in certain countries in the Middle East and North Africa.</p>
+      <p>The licence is exclusive, non-sublicensable and royalty-bearing. Roots has sole control over regulatory submissions and communications with authorities in the territory. It must use commercially reasonable efforts to develop, register, obtain regulatory approval for and commercialize OCU400 there.</p>
+      <p>Ocugen owns the global safety database. Under a related supply agreement, Ocugen will manufacture and supply commercial product to Roots.</p>
+      <p>Ocugen will receive an upfront licence fee and potential regulatory and development milestones totaling up to USD 4 million. The upfront portion is not separately disclosed. It may also receive up to USD 255 million in sales milestones and a 22% royalty on net sales generated by Roots in the territory. Milestones remain contingent.</p>
+
+      <h2>Why It Matters</h2>
+      <p>The headline can be read as a standard MENA rights deal. The more useful disclosure is the operating split underneath it.</p>
+      <p>Roots controls the local regulatory interface and territorial commercialization. Ocugen keeps two global product controls: the safety database and commercial supply. That gives each partner a clear area of accountability, but it also creates handoffs that must work throughout development, registration and launch.</p>
+
+      <h2>PharmaSignal Read</h2>
+      <p><strong>Local accountability is explicit.</strong> Roots does not merely receive commercial rights. It controls regulatory submissions and authority communications and accepts an efforts obligation across development, registration, approval and commercialization. For a regional deal, that is a clearer execution mandate than a generic promise to support market access.</p>
+      <p><strong>Global controls remain with the originator.</strong> Ocugen retains the global safety database and supplies the product. This can preserve consistency across territories, but the announcement does not disclose transfer pricing, service levels, capacity commitments or remedies for disruption. A clean allocation of roles still needs a dependable operating interface.</p>
+      <p><strong>The economics follow regional performance.</strong> Up to USD 4 million combines the undisclosed upfront fee with possible regulatory and development milestones. The larger USD 255 million amount depends on sales milestones. The 22% royalty gives Ocugen continuing participation in Roots’ territorial net sales, while supply creates a separate revenue stream whose terms are not public.</p>
+      <p><strong>The full country map remains private.</strong> The filing says “certain countries” in MENA but does not list them. Registration ownership, launch sequence and country-specific investment therefore remain evaluation questions, not facts.</p>
+
+      <h2>What BD Leaders Should Ask</h2>
+      <ol>
+        <li>Which regulatory, safety and supply decisions require consultation or consent when local authority needs diverge from the global product plan?</li>
+        <li>Do the supply terms define forecasting, capacity, quality release, change control, service levels and remedies strongly enough for a multi-country launch?</li>
+        <li>Which countries carry binding development and commercialization commitments, and what happens to rights when milestones or launch obligations are missed?</li>
+      </ol>
+
+      <h2>PharmaSignal Principle</h2>
+      <blockquote>
+        <p>Good regional licences separate local execution from global product control—and make the handoffs between them workable.</p>
+      </blockquote>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1372299/000110465926115921/tm2627592d1_8k.htm" target="_blank" rel="noopener noreferrer">“Entry Into a Material Definitive Agreement”</a>, Ocugen, Inc., Form 8-K, filed 15 October 2026.</li>
+        <li><a href="https://ocugen.gcs-web.com/news-releases/news-release-details/ocugen-and-roots-pharmaceutical-complete-license-agreement" target="_blank" rel="noopener noreferrer">“Ocugen and Roots Pharmaceutical Complete License Agreement for OCU400…”</a>, Ocugen, Inc., 14 October 2026.</li>
+      </ul>
+
+      <p class="mt-8 pt-4 border-t border-brand-gold/30 text-xs font-serif italic text-brand-gold">
+        Subscribe to PharmaSignal for one evidence-based pharma deal analysis each week—focused on the decisions behind the announcement.
+      </p>
+    `
+  },
+  {
     id: 'biohaven-ono-mode-degrader-licensing',
     category: 'DEAL SIGNAL',
-    title: 'Biohaven Secures Asian Capital Without Giving Up Western Control',
-    shortTitle: '$80M upfront, ~20% royalties. Asia carved out, core retained.',
+    title: 'Biohaven Licenses Asian MoDE Degrader Rights to Ono for $100M Near-Term Cash',
+    shortTitle: 'Biohaven & Ono: $100M East Asia MoDE IgG Degrader Carve-Out (~20% Royalties)',
     subtitle: 'Biohaven grants Ono exclusive rights to its MoDE pan-IgG degrader portfolio in Japan, South Korea, Taiwan and ASEAN, securing $100M in near-term cash while keeping US, Europe and China.',
     description: 'How Biohaven and Ono structured an exclusive regional MoDE pan-IgG degrader license with an $80M upfront and ~20% royalties—and what BD teams should ask.',
     meta: '3 MIN READ · OCT 09, 2026',
@@ -724,8 +875,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'hengrui-novo-hrs1596-territorial-boundary',
     category: 'DEAL SIGNAL',
-    title: 'Hengrui and Novo Set the Territorial Boundary Before Phase I',
-    shortTitle: 'The territory split happens before Phase I.',
+    title: 'Hengrui Licenses Ex-China HRS-1596 GLP-1/GIP Rights to Novo Nordisk ($300M Upfront)',
+    shortTitle: 'Hengrui & Novo Nordisk: $2.6B Ex-China Oral HRS-1596 GLP-1/GIP Deal',
     subtitle: 'The HRS-1596 licence gives Novo ex-China control while clinical evidence, CMC choices and product strategy are still being formed.',
     description: 'The Hengrui–Novo licence shows why early-stage territorial rights need clear rules for clinical evidence, CMC decisions and product changes.',
     meta: '3 MIN READ · OCT 02, 2026',
@@ -801,8 +952,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'novartis-boomray-preclinical-radioligand-licensing',
     category: 'DEAL SIGNAL',
-    title: 'The Novartis–BoomRay Deal Separates Headline Value From Committed Capital',
-    shortTitle: 'Up to $900M ceiling. Preclinical de-risking in practice.',
+    title: 'Novartis Licenses BoomRay Preclinical Radioligand Worldwide in Up-to-$900M Deal',
+    shortTitle: 'Novartis & BoomRay: Up to $900M Global Preclinical Radioligand Licence',
     subtitle: 'Novartis secures global rights to BoomRay’s preclinical radioligand asset, using backloaded milestones to manage isotope development risk while expanding its RLT franchise.',
     description: 'How Novartis and BoomRay Pharmaceuticals structured an exclusive preclinical radioligand license with an up to $900M ceiling—and what BD teams should ask.',
     meta: '3 MIN READ · SEP 25, 2026',
@@ -887,8 +1038,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'shilpa-spimaco-mena-local-manufacturing',
     category: 'DEAL SIGNAL',
-    title: 'The Shilpa–SPIMACO Deal Separates Market Entry From Local Manufacturing',
-    shortTitle: 'Market entry now. Local manufacturing in phases.',
+    title: 'Shilpa and SPIMACO Sign MENA PD-1 Biosimilar Licence With Phased Saudi Transfer',
+    shortTitle: 'Shilpa & SPIMACO Bio: MENA PD-1 Biosimilar & Saudi Localization Deal',
     subtitle: 'The MENA licence assigns development, supply and market-access roles now, while Saudi manufacturing is planned through phased technology transfer.',
     description: 'How Shilpa Biologicals and SPIMACO Bio divide MENA market-entry roles from phased Saudi manufacturing—and what BD teams should ask.',
     meta: '3 MIN READ · SEP 16, 2026',
@@ -966,8 +1117,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'biocon-brazil-pertuzumab-market-access',
     category: 'DEAL SIGNAL',
-    title: 'Biocon’s Brazil Partnership Builds Market Access Into the Deal',
-    shortTitle: 'Biocon Builds Brazil Market Access Into the Deal',
+    title: 'Biocon, Bionovis & Bahiafarma Win 10-Year Brazil Pertuzumab Public PDP Deal',
+    shortTitle: 'Biocon, Bionovis & Bahiafarma: 10-Year Brazil Pertuzumab Public PDP',
     subtitle: 'The 10-year pertuzumab arrangement links product supply, Brazil’s public healthcare channel and phased localization rather than leaving market access for after signing.',
     description: 'How Biocon, Bahiafarma and Bionovis connect pertuzumab supply with Brazil’s public healthcare route and phased localization.',
     meta: '3 MIN READ · SEP 08, 2026',
@@ -1040,8 +1191,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'hutchmed-gsk-deal-structure-hmpl-a830',
     category: 'DEAL SIGNAL',
-    title: 'How HUTCHMED Structured the GSK Deal for HMPL-A830',
-    shortTitle: 'HUTCHMED & GSK: One Deal, Three Boundaries',
+    title: 'HUTCHMED Licenses Ex-China HMPL-A830 Rights to GSK for $110M Upfront',
+    shortTitle: 'HUTCHMED & GSK: $1.3B Ex-China HMPL-A830 ATTC Licence + 1-Asset ROFN',
     subtitle: 'One agreement. Three boundaries: territory, development responsibility and future asset access.',
     description: 'One licensing agreement, three separately defined boundaries: territory, development responsibility and future asset access. The structure shows why good deals do not treat every right as one package.',
     featuredSummary: 'One licensing agreement, three separately defined boundaries: territory, development responsibility and future asset access. The structure shows why good deals do not treat every right as one package.',
@@ -1054,9 +1205,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'KRAS-EGFR Antibody-Targeted Therapy Conjugate (ATTC)',
     dealStructure: 'Territorial Carve-Out + Staged Transfer + ROFN',
     geographicScope: 'Greater China Retained / Rest of World to GSK',
-    imageUrl: '/images/hutchmed_gsk_three_boundaries_deal_signal.jpg',
-    imageUrlDark: '/images/hutchmed_gsk_three_boundaries_deal_signal.jpg',
-    imageUrlLight: '/images/hutchmed_gsk_three_boundaries_deal_signal_light.jpg',
+    imageUrl: '/images/pharmasignal_hutchmed_gsk_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_hutchmed_gsk_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_hutchmed_gsk_hero_1600x900_light.png',
     pharmaSignalTake: 'Territory is carved out.\n\nDevelopment responsibility has a defined handover.\n\nFuture access is negotiated — not automatically granted.',
     pharmaSignalRead: 'First: define where control sits. HUTCHMED retains Greater China while GSK receives rights elsewhere. Second: define when accountability moves. HUTCHMED runs global Phase I; GSK takes subsequent development outside the retained territory. Third: define what happens next. GSK gets a negotiating right on one earlier asset — not blanket access to HUTCHMED\'s ATTC platform. That distinction matters. A partner can have broader rights in one dimension without automatically receiving broader rights in another. The remaining execution risk sits in provisions not publicly visible: governance, transition triggers, cost allocation and decision rights.',
     useThisWhen: 'Assessing complex multi-territory cross-border licensing transactions where originators want to retain domestic sovereignty, manage initial Phase I clinical execution, and protect future platform pipeline optionality without granting blanket asset access.',
@@ -1097,8 +1248,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'alvotech-lotus-selective-commercial-ownership',
     category: 'DEAL SIGNAL',
-    title: 'Alvotech Does Not License Every Market the Same Way',
-    shortTitle: 'Alvotech & Lotus: Selective Commercial Ownership',
+    title: 'Alvotech and Lotus Split US Co-Commercialization and 8 Asian Markets in ~$150M Biosimilar Deal',
+    shortTitle: 'Alvotech & Lotus: ~$150M Dual-Model Biosimilar Deal (US + 8 APAC)',
     description: 'The same two biosimilars use shared commercialization in the U.S. and exclusive local commercialization across eight Asian markets. The structure shows how rights can follow capability economics rather than a single global licensing model.',
     meta: '3 MIN READ · AUG 21, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1110,9 +1261,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'Biosimilar Biologics (mAb & Bispecific)',
     dealStructure: 'Semi-Exclusive US Co-Comm / Exclusive Asia License',
     geographicScope: 'US & 8 APAC Markets (ex-Japan/China)',
-    imageUrl: '/images/alvotech_lotus_selective_ownership_1787913500000.jpg',
-    imageUrlDark: '/images/alvotech_lotus_selective_ownership_1787913500000.jpg',
-    imageUrlLight: '/images/alvotech_lotus_selective_ownership_1787913500000_light.jpg',
+    imageUrl: '/images/pharmasignal_alvotech_lotus_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_alvotech_lotus_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_alvotech_lotus_hero_1600x900_light.png',
     pharmaSignalRead: 'Mechanism: Selective Commercial Ownership. Alvotech simultaneously delegates commercialization where partners add regional capability and retains direct participation where greater ownership of economics has become strategically worthwhile.',
     useThisWhen: 'Determining geographic licensing structures where the originator’s operating capabilities have matured, allowing direct participation in major commercial markets while leveraging specialist partner infrastructure in regional territories.',
     sourceNote: 'Alvotech and Lotus Pharmaceutical official disclosures, August 21, 2026.',
@@ -1209,8 +1360,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'haisco-sentivera-newco-licensing',
     category: 'DEAL SIGNAL',
-    title: 'Instead of Finding a Licensee, Haisco Helped Create One',
-    shortTitle: 'Haisco & Sentivera: Newco Licensing Architecture',
+    title: 'Haisco Forms and Licenses Ex-China Immunology Asset to US Newco Sentivera ($75.9M Upfront)',
+    shortTitle: 'Haisco & Sentivera: $75.9M Ex-China Immunology Newco Licence',
     description: 'A China-origin asset was licensed into a newly formed US biotech backed by specialist investors. The important mechanism is Newco formation: building dedicated execution capacity around an opportunity instead of waiting for an existing pharma company to acquire the rights.',
     meta: '4 MIN READ · AUG 25, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1222,9 +1373,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'Small Molecule (Type-2 Immunology)',
     dealStructure: 'Newco Formation + Equity + $1.46B Milestones',
     geographicScope: 'Global Ex-Greater China',
-    imageUrl: '/images/haisco_sentivera_newco_1787913400000.jpg',
-    imageUrlDark: '/images/haisco_sentivera_newco_1787913400000.jpg',
-    imageUrlLight: '/images/haisco_sentivera_newco_1787913400000_light.jpg',
+    imageUrl: '/images/pharmasignal_haisco_sentivera_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_haisco_sentivera_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_haisco_sentivera_hero_1600x900_light.png',
     pharmaSignalRead: 'Mechanism: Opportunity Creation through Newco Architecture. When the optimal strategic buyer does not exist in the open market, assembling dedicated capital, specialist leadership, and global rights into a newly formed vehicle unlocks higher risk-adjusted valuation and equity upside.',
     useThisWhen: 'An asset lacks an obvious direct strategic acquirer, the originator seeks to preserve domestic market sovereignty, and specialist venture capital can engineer an execution vehicle around the molecule.',
     sourceNote: 'Haisco Pharmaceutical corporate disclosures, August 25, 2026.',
@@ -1319,8 +1470,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'roche-alnylam-rnai-expansion',
     category: 'DEAL SIGNAL',
-    title: 'Roche & Alnylam Expand $2.8B RNAi Cardiovascular Alliance',
-    shortTitle: 'Roche & Alnylam: RNAi Cardiovascular Alliance',
+    title: 'Roche Exercises $310M Option on Alnylam’s Zilebesiran in $2.8B Cardiovascular Alliance',
+    shortTitle: 'Roche & Alnylam: $310M Zilebesiran Option + 50/50 US Profit Share',
     description: 'Roche exercises option to expand global co-commercialization rights for zilebesiran in hypertension, committing $310M in near-term development milestones.',
     meta: '5 MIN READ · AUG 28, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1332,9 +1483,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'RNAi / siRNA (Cardiovascular)',
     dealStructure: 'Option Trigger ($310M) + US 50/50 Profit Share',
     geographicScope: 'Global (Roche) / US Co-Commercialization',
-    imageUrl: '/images/roche_alnylam_rnai_expansion.jpg',
-    imageUrlDark: '/images/roche_alnylam_rnai_expansion.jpg',
-    imageUrlLight: '/images/roche_alnylam_rnai_expansion_light.jpg',
+    imageUrl: '/images/pharmasignal_roche_alnylam_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_roche_alnylam_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_roche_alnylam_hero_1600x900_light.png',
     pharmaSignalRead: 'Mechanism: Option Trigger via Phase IIb Endpoint Clearance. In biopharma licensing, tiered option exercise windows reduce early capital exposure while securing global rights before competitive bidding starts.',
     useThisWhen: 'Designing staged licensing rights where commercial options are tied to defined registrational endpoints rather than fixed calendar schedules.',
     sourceNote: 'Alnylam Pharmaceuticals and Roche official investor disclosures, August 28, 2026.',
@@ -1393,8 +1544,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'ems-mirecule-upstream-collaboration',
     category: 'DEAL SIGNAL',
-    title: 'miRecule & EMS Group (Rio Biofarma) Partner Upstream for Co-Owned Extra-Hepatic RNA Platform',
-    shortTitle: 'miRecule & EMS Group: Upstream RNA Collaboration',
+    title: 'miRecule & EMS Group (Rio Biofarma) Partner Upstream on Co-Owned 3-Target RNA Platform',
+    shortTitle: 'miRecule & EMS (Rio Biofarma): Co-Owned 3-Target RNA & Brazil Mfg',
     description: 'miRecule and Rio Biofarma (EMS Group) structured their collaboration around capability, co-owned technology, equity investment, and Brazilian manufacturing.',
     meta: '6 MIN READ · AUG 04, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1406,7 +1557,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'Peptide-Conjugated RNA Platform',
     dealStructure: 'Co-Owned Platform + Equity + Brazil Mfg',
     geographicScope: 'Global Target Rights / Brazil Supply',
-    imageUrl: mireculeImg,
+    imageUrl: '/images/pharmasignal_mirecule_ems_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_mirecule_ems_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_mirecule_ems_hero_1600x900_light.png',
     pharmaSignalRead: 'Mechanism: Capability-Led Opportunity Creation. miRecule and Rio Biofarma structured their collaboration around capability, co-owned technology, equity and manufacturing—turning local capability into opportunity creation before a finished asset exists.',
     useThisWhen: 'Deciding whether a regional partner should enter before candidate selection rather than after clinical validation; assessing partners on constraints they can remove; determining whether capability contribution merits co-ownership, milestones or equity; designing governance for jointly created platform IP across multiple targets.',
     linkedExplainers: [
@@ -1424,10 +1577,6 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       <h2>DEAL SIGNAL</h2>
       <p>On July 31, 2026, <strong>miRecule</strong> and <strong>Rio Biofarma Brasil</strong> (part of EMS Group) announced a strategic research collaboration to co-develop peptide-mediated RNA therapeutics for extra-hepatic tissue delivery across up to three targets.</p>
       <p>Rather than a standard regional commercialization handoff, Rio Biofarma made an equity investment in miRecule, co-owns the resulting technology, and will manufacture products in Brazil with potential global co-development rights.</p>
-
-      <figure class="my-6">
-        <img src="${mireculeInfographic}" alt="miRecule & Rio Biofarma / EMS Strategic Collaboration Diagram" class="w-full h-auto border border-brand-gold/30 shadow-lg" />
-      </figure>
 
       <h2>WHY IT MATTERS</h2>
       <p>Emerging-market partners usually enter after asset validation to handle regional registration and distribution. This transaction starts far upstream: Rio Biofarma enters while enabling technology is being created, contributing delivery and manufacturing capabilities that make new RNA programs technically viable.</p>
@@ -1455,7 +1604,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'kaigene-taisho-japan-licensing',
     category: 'TERRITORIAL EXECUTION',
-    title: 'Kaigene Transfers Japan Execution to Taisho',
+    title: 'Kaigene Licenses Japan Rights for KG006 FcRn Inhibitor to Taisho ($5M Upfront)',
+    shortTitle: 'Kaigene & Taisho: $5M Upfront Japan KG006 FcRn Execution Deal',
     description: 'Kaigene retains global rights while transferring Japan development and commercialization to Taisho — trading territorial control for local execution capability.',
     meta: '4 MIN READ · AUG 18, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1467,9 +1617,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'FcRn Inhibitor (Autoimmune)',
     dealStructure: 'Exclusive Territorial License ($5M Upfront + Milestones)',
     geographicScope: 'Japan Only (Kaigene Retains Ex-Japan)',
-    imageUrl: '/images/kaigene_taisho_japan_licensing.jpg',
-    imageUrlDark: '/images/kaigene_taisho_japan_licensing.jpg',
-    imageUrlLight: '/images/kaigene_taisho_japan_licensing_light.jpg',
+    imageUrl: '/images/pharmasignal_kaigene_taisho_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_kaigene_taisho_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_kaigene_taisho_hero_1600x900_light.png',
     pharmaSignalRead: 'Territorial De-Risking Through Local Capability. Japan is not simply another country in a global development plan. It can require locally acceptable clinical evidence, territory-specific regulatory engagement, established specialist relationships, pricing and reimbursement execution, and post-approval commercial infrastructure. A small biotech could retain Japan and preserve more theoretical upside. But retaining rights without local execution capability can create an Execution Deficit. Taisho’s role therefore goes beyond market access. It assumes development-to-commercialization accountability inside the territory.',
     useThisWhen: 'Evaluating whether to retain or license a strategically complex territory where local development, regulatory and commercialization capability materially affects value realization. Use this signal when assessing: (1) whether to retain or license a complex territory; (2) when a country-specific partner should control clinical development; (3) how territorial licensing preserves global optionality; (4) whether milestones adequately compensate for lost territory control; (5) how global and local development responsibilities should be governed.',
     sourceNote: 'This Deal Signal is based on the announced exclusive Japan agreement between Kaigene and Taisho Pharmaceutical on 30 July 2026. Taisho receives development, registration and commercialization rights in Japan, while Kaigene retains rights outside Japan.',
@@ -1510,7 +1660,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'merck-alimatravir-market-access',
     category: 'MARKET ACCESS BEFORE APPROVAL',
-    title: 'Merck Is Building Market Access Before Alimatravir Is Approved',
+    title: 'Merck Grants 7 Voluntary LMIC Generics Licences for Alimatravir Across 129 Countries',
+    shortTitle: 'Merck & 7 Generics Partners: Pre-Approval Alimatravir 129-LMIC Access',
     description: 'Seven Indian and African manufacturers received voluntary licenses while Phase III development continues. The signal: access readiness is being built before approval, not after it.',
     meta: '4 MIN READ · AUG 12, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1522,9 +1673,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     assetClass: 'Oral Protease Inhibitor (HIV)',
     dealStructure: '7 Pre-Approval Royalty-Free Voluntary Licenses',
     geographicScope: '129 Low- & Middle-Income Countries (LMICs)',
-    imageUrl: '/images/merck_alimatravir_access.jpg',
-    imageUrlDark: '/images/merck_alimatravir_access.jpg',
-    imageUrlLight: '/images/merck_alimatravir_access_light.jpg',
+    imageUrl: '/images/pharmasignal_merck_alimatravir_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_merck_alimatravir_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_merck_alimatravir_hero_1600x900_light.png',
     pharmaSignalRead: 'Market Access Before Approval. The conventional sequence is: Clinical success → approval → licensing → generic development → registration → supply. Merck is partially overlapping these activities: Clinical development + voluntary licensing + manufacturing preparation + access planning. This potentially reduces the future Execution Deficit between regulatory approval and real market availability.',
     useThisWhen: 'Evaluating whether access, licensing, manufacturing and regulatory preparation should begin before approval rather than after it. Assessing: (1) when access and generic licensing should begin; (2) whether manufacturing partners can be selected before approval; (3) how regulatory and supply activities can run in parallel; (4) whether a global-access commitment has an executable operating model; (5) how to reduce the approval-to-availability gap in emerging markets.',
     sourceNote: 'This Deal Signal is based on public reporting and company information regarding Merck’s voluntary licensing strategy for alimatravir announced in July 2026.',
@@ -1568,7 +1719,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'innovent-spero-ex-china-execution-transfer',
     category: 'DEAL SIGNALS',
-    title: 'Innovent Transfers SP001 Execution Outside Greater China',
+    title: 'Innovent Licenses Ex-China SP001 (IBI355) Rights to Spero in Up-to-$1.1B Deal',
+    shortTitle: 'Innovent & Spero: Up to $1.1B Ex-China SP001 (IBI355) Licence',
     description: 'Spero receives more than geographic rights. It assumes the operating responsibilities required to build the asset across international markets.',
     meta: '2 MIN READ · JUL 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1580,9 +1732,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     dealStructure: 'Territory-to-Execution Transfer ($1.1B Scope)',
     geographicScope: 'Global Ex-Greater China',
     mechanism: 'Territory-to-Execution Transfer',
-    imageUrl: '/images/innovent_spero_deal_1787913287919.jpg',
-    imageUrlDark: '/images/innovent_spero_deal_1787913287919.jpg',
-    imageUrlLight: '/images/innovent_spero_deal_1787913287919_light.jpg',
+    imageUrl: '/images/pharmasignal_innovent_spero_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_innovent_spero_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_innovent_spero_hero_1600x900_light.png',
     pharmaSignalTake: 'This is a Territory-to-Execution Transfer deal.\n\nInnovent assigned research, development, manufacturing and commercialization responsibility outside Greater China.\n\nThe BD question is whether execution capability transfers as cleanly as contractual rights.',
     useThisWhen: 'Assessing cross-border licensing transactions where research, development, manufacturing and commercialization accountability are transferred alongside territorial rights.',
     content: `
@@ -1621,7 +1773,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'gsk-capability-led-opportunity-creation',
     category: 'DEAL SIGNALS',
-    title: 'GSK Buys an Earlier Position in Drug Discovery',
+    title: 'GSK and Relation Sign $110M AI Single-Cell Discovery Alliance for Fibrosis & OA',
+    shortTitle: 'GSK & Relation Therapeutics: $110M AI Fibrosis & OA Target Alliance',
     description: 'The Relation collaboration moves business development upstream—from evaluating available assets to generating proprietary opportunities.',
     meta: '2 MIN READ · JUL 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1633,9 +1786,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     dealStructure: 'Upstream Research Alliance ($110M Max Value)',
     geographicScope: 'Global Discovery Target Rights',
     mechanism: 'Capability-Led Opportunity Creation',
-    imageUrl: '/images/gsk_relation_ai_1787913259639.jpg',
-    imageUrlDark: '/images/gsk_relation_ai_1787913259639.jpg',
-    imageUrlLight: '/images/gsk_relation_ai_1787913259639_light.jpg',
+    imageUrl: '/images/pharmasignal_gsk_relation_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_gsk_relation_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_gsk_relation_hero_1600x900_light.png',
     pharmaSignalTake: 'This is a Capability-Led Opportunity Creation deal.\n\nRelation will generate biological datasets that may produce new drug targets for GSK.\n\nThe BD question is who controls the opportunity after the evidence becomes valuable.',
     sourceOrg: 'GSK & Relation Therapeutics (Reuters)',
     sourceTitle: 'GSK and Relation Therapeutics sign up to $110 million AI drug discovery deal',
@@ -1667,7 +1820,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'sk-biopharm-biohaven-epilepsy-platform',
     category: 'DEAL SIGNALS',
-    title: 'SK Biopharm Buys Worldwide Epilepsy Platform for $400M Near-Term',
+    title: 'SK Biopharm Acquires Worldwide Biohaven Kv7 Epilepsy Platform for $400M Near-Term',
+    shortTitle: 'SK Biopharm & Biohaven: $400M Near-Term Global Kv7 Epilepsy Deal',
     description: 'By leveraging its existing specialist commercial infrastructure, an Asian pharma company acquires global innovation rights rather than a regional territory license.',
     meta: '3 MIN READ · AUG 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1679,9 +1833,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     dealStructure: 'Worldwide Platform Acquisition ($400M Near-Term)',
     geographicScope: 'Worldwide Global Rights',
     mechanism: 'Commercial Infrastructure as Acquisition Advantage',
-    imageUrl: '/images/sk_biopharm_kv7_deal_1787913184804.jpg',
-    imageUrlDark: '/images/sk_biopharm_kv7_deal_1787913184804.jpg',
-    imageUrlLight: '/images/sk_biopharm_kv7_deal_1787913184804_light.jpg',
+    imageUrl: '/images/pharmasignal_sk_biohaven_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_sk_biohaven_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_sk_biohaven_hero_1600x900_light.png',
     pharmaSignalTake: 'This is a Commercial Infrastructure as Acquisition Advantage transaction.\n\nSK Biopharmaceuticals is deploying its established XCOPRI commercial engine to acquire worldwide rights to Biohaven’s entire Kv7 platform.\n\nThe BD lesson is that specialist commercial infrastructure lowers incremental launch cost, creating valuation leverage to outbid traditional acquirers.',
     sourceOrg: 'Biohaven Ltd. & SK Biopharmaceuticals',
     sourceTitle: 'Biohaven and SK Biopharmaceuticals Enter Strategic Global License Agreement for Kv7 Ion Channel Platform',
@@ -1713,7 +1867,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'aurigene-dr-reddys-tech-transfer-architecture',
     category: 'DEAL SIGNALS',
-    title: 'Aurigene Converts Tech Transfer into Long-Term Portfolio Architecture',
+    title: 'Aurigene (Dr. Reddy’s) Secures 20+ Product Global Tech-Transfer & CDMO Supply Deal',
+    shortTitle: 'Aurigene (Dr. Reddy’s): 20+ Product Global Tech-Transfer & Supply Deal',
     description: 'A 20+ product manufacturing transfer to Dr. Reddy’s subsidiary shifts Indian CDMO capability from contract services to structural portfolio partnership.',
     meta: '3 MIN READ · AUG 15, 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1725,9 +1880,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     dealStructure: 'Multi-Product Tech-Transfer & Commercial Supply',
     geographicScope: 'US, Europe, Canada & Emerging Markets',
     mechanism: 'Tech-Transfer as Portfolio Architecture',
-    imageUrl: '/images/aurigene_tech_transfer_1787913237947.jpg',
-    imageUrlDark: '/images/aurigene_tech_transfer_1787913237947.jpg',
-    imageUrlLight: '/images/aurigene_tech_transfer_1787913237947_light.jpg',
+    imageUrl: '/images/pharmasignal_aurigene_dr_reddys_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_aurigene_dr_reddys_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_aurigene_dr_reddys_hero_1600x900_light.png',
     pharmaSignalTake: 'This is a Tech-Transfer as Portfolio Architecture partnership.\n\nAurigene (Dr. Reddy’s) assumed end-to-end transfer, scale-up and commercial supply for over 20 global products across sterile injectables, biologics and topicals.\n\nThe BD question is how controlling the technical transfer pathway establishes multi-year switching costs and portfolio retention.',
     sourceOrg: 'BioSpectrum India & Dr. Reddy\'s Laboratories',
     sourceTitle: 'Aurigene announces manufacturing and supply partnership with global pharma company',
@@ -1759,7 +1914,8 @@ export const DEAL_SIGNALS_DATA: Article[] = [
   {
     id: 'bms-terminates-cellares-manufacturing-scale-deficit',
     category: 'DEAL SIGNALS',
-    title: 'BMS Ends $380M Cellares Deal as Scale-Up Fails Commercial Test',
+    title: 'BMS Ends $380M Cellares Breyanzi CAR-T Deal as Automated Scale-Up Fails Commercial Test',
+    shortTitle: 'BMS Terminates $380M Cellares Automated Breyanzi CAR-T Deal',
     description: 'The termination of automated CAR-T manufacturing underscores the critical divide between clinical-scale feasibility and commercial-scale execution.',
     meta: '2 MIN READ · AUG 2026',
     author: 'PharmaSignal Deal Desk',
@@ -1771,9 +1927,9 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     dealStructure: 'Automated Mfg Alliance Termination ($380M)',
     geographicScope: 'Global Commercial Supply',
     mechanism: 'Clinical vs. Commercial Scale Constraint',
-    imageUrl: '/images/bms_cellares_cart_1787913217672.jpg',
-    imageUrlDark: '/images/bms_cellares_cart_1787913217672.jpg',
-    imageUrlLight: '/images/bms_cellares_cart_1787913217672_light.jpg',
+    imageUrl: '/images/pharmasignal_bms_cellares_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_bms_cellares_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_bms_cellares_hero_1600x900_light.png',
     pharmaSignalTake: 'This is a Clinical vs. Commercial Scale Constraint event.\n\nBristol Myers Squibb terminated its $380 million partnership with Cellares for automated Breyanzi cell therapy manufacturing.\n\nThe BD lesson is that platforms operating under clinical GMP can still fail the throughput, cost and reliability standards demanded at commercial scale.',
     sourceOrg: 'Bristol Myers Squibb & Cellares (Reuters)',
     sourceTitle: 'Bristol Myers ends blood cancer drug deal with cell therapy maker Cellares',

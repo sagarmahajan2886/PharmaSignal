@@ -3,11 +3,6 @@ import { motion } from 'motion/react';
 import { X, Calendar, Clock, User, Share2, ClipboardCheck, ArrowLeft, Shield, ArrowRight, Linkedin, FileDown, ExternalLink } from 'lucide-react';
 import { Article } from '../types';
 import ApprovalGapDiagram from './ApprovalGapDiagram';
-import { TerritoryExecutionTransferDiagram } from './TerritoryExecutionTransferDiagram';
-import { CapabilityLedOpportunityDiagram } from './CapabilityLedOpportunityDiagram';
-import { SKBiopharmBiohavenDiagram } from './SKBiopharmBiohavenDiagram';
-import { AurigeneTechTransferDiagram } from './AurigeneTechTransferDiagram';
-import { BMSCellaresScaleDiagram } from './BMSCellaresScaleDiagram';
 import CapabilityToObligationDiagram from './CapabilityToObligationDiagram';
 import LinkedInCarouselModal from './LinkedInCarouselModal';
 import SuggestDealModal from './SuggestDealModal';
@@ -1047,9 +1042,19 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 </div>
 
                 {/* 5. Hero Mechanism Image */}
-                <div className="my-10 max-w-2xl mx-auto">
-                  <TerritoryExecutionTransferDiagram darkMode={darkMode} />
-                </div>
+                {(article.imageUrl || article.imageUrlLight || article.imageUrlDark) && (
+                  <div className={`my-6 sm:my-8 w-full overflow-hidden border rounded-none shadow-xs ${
+                    darkMode ? 'border-brand-gold/30 bg-[#0A1A2B]' : 'border-slate-200 bg-slate-50'
+                  }`}>
+                    <img
+                      src={darkMode ? (article.imageUrlDark || article.imageUrl) : (article.imageUrlLight || article.imageUrl)}
+                      alt={article.imageAlt || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain mx-auto block"
+                    />
+                  </div>
+                )}
 
                 {/* Main Article Sections */}
                 <div className={`markdown-body proportional-reading-pane ${darkMode ? 'text-white/95' : 'text-[#111827]'}`}>
@@ -1237,9 +1242,19 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 </div>
 
                 {/* 5. Hero Mechanism Image */}
-                <div className="my-10 max-w-2xl mx-auto">
-                  <CapabilityLedOpportunityDiagram darkMode={darkMode} />
-                </div>
+                {(article.imageUrl || article.imageUrlLight || article.imageUrlDark) && (
+                  <div className={`my-6 sm:my-8 w-full overflow-hidden border rounded-none shadow-xs ${
+                    darkMode ? 'border-brand-gold/30 bg-[#0A1A2B]' : 'border-slate-200 bg-slate-50'
+                  }`}>
+                    <img
+                      src={darkMode ? (article.imageUrlDark || article.imageUrl) : (article.imageUrlLight || article.imageUrl)}
+                      alt={article.imageAlt || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain mx-auto block"
+                    />
+                  </div>
+                )}
 
                 {/* Main Article Sections */}
                 <div className={`markdown-body proportional-reading-pane ${darkMode ? 'text-white/95' : 'text-[#111827]'}`}>
@@ -1410,9 +1425,19 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 </div>
 
                 {/* 5. Hero Mechanism Image */}
-                <div className="my-10 max-w-2xl mx-auto">
-                  <SKBiopharmBiohavenDiagram darkMode={darkMode} />
-                </div>
+                {(article.imageUrl || article.imageUrlLight || article.imageUrlDark) && (
+                  <div className={`my-6 sm:my-8 w-full overflow-hidden border rounded-none shadow-xs ${
+                    darkMode ? 'border-brand-gold/30 bg-[#0A1A2B]' : 'border-slate-200 bg-slate-50'
+                  }`}>
+                    <img
+                      src={darkMode ? (article.imageUrlDark || article.imageUrl) : (article.imageUrlLight || article.imageUrl)}
+                      alt={article.imageAlt || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain mx-auto block"
+                    />
+                  </div>
+                )}
 
                 {/* Main Article Sections */}
                 <div className={`markdown-body proportional-reading-pane ${darkMode ? 'text-white/95' : 'text-[#111827]'}`}>
@@ -1578,9 +1603,19 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 </div>
 
                 {/* 5. Hero Mechanism Image */}
-                <div className="my-10 max-w-2xl mx-auto">
-                  <AurigeneTechTransferDiagram darkMode={darkMode} />
-                </div>
+                {(article.imageUrl || article.imageUrlLight || article.imageUrlDark) && (
+                  <div className={`my-6 sm:my-8 w-full overflow-hidden border rounded-none shadow-xs ${
+                    darkMode ? 'border-brand-gold/30 bg-[#0A1A2B]' : 'border-slate-200 bg-slate-50'
+                  }`}>
+                    <img
+                      src={darkMode ? (article.imageUrlDark || article.imageUrl) : (article.imageUrlLight || article.imageUrl)}
+                      alt={article.imageAlt || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain mx-auto block"
+                    />
+                  </div>
+                )}
 
                 {/* Main Article Sections */}
                 <div className={`markdown-body proportional-reading-pane ${darkMode ? 'text-white/95' : 'text-[#111827]'}`}>
@@ -1746,9 +1781,19 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 </div>
 
                 {/* 5. Hero Mechanism Image */}
-                <div className="my-10 max-w-2xl mx-auto">
-                  <BMSCellaresScaleDiagram darkMode={darkMode} />
-                </div>
+                {(article.imageUrl || article.imageUrlLight || article.imageUrlDark) && (
+                  <div className={`my-6 sm:my-8 w-full overflow-hidden border rounded-none shadow-xs ${
+                    darkMode ? 'border-brand-gold/30 bg-[#0A1A2B]' : 'border-slate-200 bg-slate-50'
+                  }`}>
+                    <img
+                      src={darkMode ? (article.imageUrlDark || article.imageUrl) : (article.imageUrlLight || article.imageUrl)}
+                      alt={article.imageAlt || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain mx-auto block"
+                    />
+                  </div>
+                )}
 
                 {/* Main Article Sections */}
                 <div className={`markdown-body proportional-reading-pane ${darkMode ? 'text-white/95' : 'text-[#111827]'}`}>

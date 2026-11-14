@@ -232,6 +232,12 @@ export default function App() {
         if (idOrSlug === 'biohaven-ono' || idOrSlug === 'biohaven-ono-mode' || idOrSlug === 'biohaven-ono-bhv-1300' || idOrSlug === 'biohaven-ono-mode-degrader') {
           return ALL_ARTICLES.find(a => a.id === 'biohaven-ono-mode-degrader-licensing');
         }
+        if (idOrSlug === 'ocugen-roots' || idOrSlug === 'ocugen-roots-mena' || idOrSlug === 'ocu400' || idOrSlug === 'ocugen-roots-ocu400' || idOrSlug === 'ocugen-roots-ocu400-mena-execution') {
+          return ALL_ARTICLES.find(a => a.id === 'ocugen-roots-ocu400-mena-execution');
+        }
+        if (idOrSlug === 'synact-hipolabor' || idOrSlug === 'synact-hipolabor-brazil' || idOrSlug === 'synact-hipolabor-dengue' || idOrSlug === 'resomelagon-dengue' || idOrSlug === 'synact-hipolabor-brazil-dengue-shared-economics') {
+          return ALL_ARTICLES.find(a => a.id === 'synact-hipolabor-brazil-dengue-shared-economics');
+        }
         return ALL_ARTICLES.find(a => a.id === idOrSlug);
       };
 

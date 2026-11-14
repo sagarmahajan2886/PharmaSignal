@@ -47,6 +47,145 @@ export function getCanonicalUrl(article: Article): string {
 
 // Tailored intelligence records for known Deal Signals
 const DEAL_SPECIFIC_INTELLIGENCE: Record<string, Partial<DealSlideData>> = {
+  'synact-hipolabor-brazil-dengue-shared-economics': {
+    slide1: {
+      counterparties: {
+        originator: 'SYNACT PHARMA',
+        partner: 'HIPOLABOR',
+        relationshipLabel: 'CO-DEVELOPMENT & COMMERCIALIZATION',
+        accessLabel: 'BRAZIL (DENGUE)',
+        tag: 'SELECTIVE MELANOCORTIN AGONIST'
+      },
+      headline: '50/50 does not mean the whole asset is shared.',
+      metrics: [
+        { label: 'DEV COSTS', val: '50/50 Shared' },
+        { label: 'COMMERCIAL PROFIT', val: '50/50 Shared' },
+        { label: 'SALES TRIGGER', val: 'US$200M' }
+      ],
+      summary: 'SynAct and Hipolabor split Brazil dengue development cost and potential profit. Other resomelagon rights stay with SynAct.'
+    },
+    slide2: {
+      title: 'SYNACT PHARMA ↔ HIPOLABOR',
+      subtitle: 'Brazil · Dengue Perimeter',
+      takeaways: [
+        'BRAZIL · DENGUE',
+        '50/50 development cost',
+        '50/50 potential profit',
+        'Other indications and territories remain fully retained by SynAct.'
+      ],
+      diagramLabel: 'BOUNDED 50/50 CO-DEVELOPMENT PERIMETER'
+    },
+    slide3: {
+      mechanismTitle: 'ONE BOUNDARY. THREE QUESTIONS.',
+      mechanismSummary: 'Shared economics are only as clear as the perimeter and operating definitions around them.',
+      valueHeader: 'PHARMASIGNAL DILIGENCE QUESTIONS',
+      valuePoints: [
+        'What defines profit? Which costs sit above or below the 50/50 calculation?',
+        'Who owns regulatory accountability and Brazilian authority filings?',
+        'How will a future supply agreement affect the shared economics?'
+      ],
+      frictionHeader: 'UNDISCLOSED / OPEN EVALUATION GATES',
+      frictionPoints: [
+        'Governance, decision rights and budget approval mechanisms remain undisclosed.',
+        'Manufacturing and packaging still require negotiation of a separate supply agreement.'
+      ],
+      decisionContext: 'Shared economics work best when the same scope governs costs, profits, rights and operating accountability.'
+    },
+    slide4: {
+      quote: 'Shared economics are credible only when their scope, cost base and delivery accountability are defined together.',
+      checkpoints: [
+        'Read the full Deal Signal.',
+        'Subscribe for weekly BD decision intelligence.',
+        'Agreement announced 27 Oct 2026.'
+      ],
+      ctaText: 'Subscribe to PharmaSignal for weekly pharma BD decision intelligence.',
+      canonicalUrl: 'https://pharmasignal.com/deal-signals/synact-hipolabor-brazil-dengue-shared-economics'
+    },
+    linkedInPost: `A 50/50 deal can sound broader than it is.
+
+SynAct Pharma and Hipolabor will share development costs equally for resomelagon in dengue in Brazil. Their commercial licence also provides for equal profit sharing, with additional sales milestones linked to cumulative net sales of US$200 million.
+
+But the boundary matters. SynAct retains control of resomelagon outside this indication-and-territory scope. Manufacturing and packaging are not yet allocated: Hipolabor may provide them only under a separate supply agreement.
+
+PharmaSignal’s read is that the economics are aligned at headline level—shared development exposure and shared potential reward inside Brazil dengue. The execution test is whether profit definition, budget control, regulatory accountability and the future supply terms use that same boundary.
+
+For BD teams, “50/50” is the start of diligence, not the end. What exactly is shared, which costs enter the calculation, and who owns each delivery decision?
+
+Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/synact-hipolabor-brazil-dengue-shared-economics
+
+#PharmaBD #Licensing #PharmaSignal`
+  },
+  'ocugen-roots-ocu400-mena-execution': {
+    slide1: {
+      counterparties: {
+        originator: 'OCUGEN',
+        partner: 'ROOTS PHARMACEUTICAL',
+        relationshipLabel: 'EXCLUSIVE MENA LICENCE',
+        accessLabel: 'CERTAIN MENA COUNTRIES',
+        tag: 'MODIFIER GENE THERAPY'
+      },
+      headline: 'Regional licences need operating boundaries, not only territory.',
+      metrics: [
+        { label: 'ROYALTY RATE', val: '22% Net Sales' },
+        { label: 'DEV/REG MILESTONES', val: 'Up to USD 4M' },
+        { label: 'SALES MILESTONES', val: 'Up to USD 255M' }
+      ],
+      summary: 'For OCU400, Roots controls MENA regulatory and commercial execution. Ocugen keeps product supply and the global safety database.'
+    },
+    slide2: {
+      title: 'Ocugen · OCU400 + SUPPLY → EXCLUSIVE MENA LICENCE → Roots Pharmaceutical',
+      subtitle: 'Roots: regulatory submissions and commercialization. Ocugen: manufacture and supply.',
+      takeaways: [
+        'Roots: regulatory submissions and commercialization.',
+        'Ocugen: manufacture and supply.',
+        '22% royalty on Roots’ territorial net sales.'
+      ],
+      diagramLabel: 'OPERATING BOUNDARIES & GLOBAL PRODUCT CONTROLS'
+    },
+    slide3: {
+      mechanismTitle: 'Why the structure matters',
+      mechanismSummary: 'Local accountability: Roots manages regulators. Global control: Ocugen retains safety data and supply.',
+      valueHeader: 'STRUCTURAL RESPONSIBILITY DIVISION',
+      valuePoints: [
+        'LOCAL ACCOUNTABILITY — Roots manages regulators and commercialization.',
+        'GLOBAL CONTROL — Ocugen retains safety data and supply.',
+        'ECONOMICS — Sales milestones and royalties follow regional performance.'
+      ],
+      frictionHeader: 'UNDISCLOSED / OPEN EVALUATION GATES',
+      frictionPoints: [
+        'Exact country list across MENA remains undisclosed.',
+        'Supply pricing, capacity commitments and service levels are not public.'
+      ],
+      decisionContext: 'Good regional licences separate local execution from global product control—and make the handoffs between them workable.'
+    },
+    slide4: {
+      quote: 'Good regional licences separate local execution from global product control—and make the handoffs between them workable.',
+      checkpoints: [
+        'Read the full Deal Signal.',
+        'Subscribe for weekly BD decision intelligence.',
+        'Agreement entered into 13 Oct 2026; announced 14 Oct 2026.'
+      ],
+      ctaText: 'Subscribe to PharmaSignal for weekly pharma BD decision intelligence.',
+      canonicalUrl: 'https://pharmasignal.com/deal-signals/ocugen-roots-ocu400-mena-execution'
+    },
+    linkedInPost: `A regional licence is not only a map of who owns which countries.
+
+Ocugen’s OCU400 agreement with Roots Pharmaceutical shows why operating boundaries matter just as much.
+
+Roots receives exclusive rights in certain MENA countries and sole control over territorial regulatory submissions and authority communications. It must use commercially reasonable efforts to develop, register, obtain approval for and commercialize OCU400 there.
+
+Ocugen keeps the global safety database and will manufacture commercial supply.
+
+The economics reinforce the split: an upfront fee plus potential regulatory and development milestones of up to USD 4 million in aggregate, up to USD 255 million in sales milestones, and a 22% royalty on Roots’ territorial net sales.
+
+PharmaSignal’s read: the deal gives each partner an area of accountability. The next value test is the interface—forecasting, safety exchange, regulatory changes, quality release and what happens when a country plan slips.
+
+For BD leaders, the question is not only whether duties are allocated. Are the handoffs workable?
+
+Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/ocugen-roots-ocu400-mena-execution
+
+#PharmaBD #Licensing #PharmaSignal`
+  },
   'hengrui-novo-hrs1596-territorial-boundary': {
     slide1: {
       counterparties: {
@@ -100,7 +239,7 @@ const DEAL_SPECIFIC_INTELLIGENCE: Record<string, Partial<DealSlideData>> = {
         'Agreement entered into 29 Sep 2026; subject to closing.'
       ],
       ctaText: 'Subscribe to PharmaSignal for weekly pharma BD decision intelligence.',
-      canonicalUrl: '[ARTICLE URL — ADD AFTER PUBLICATION]'
+      canonicalUrl: 'https://pharmasignal.com/deal-signals/hengrui-novo-hrs1596-territorial-boundary'
     },
     linkedInPost: `The territory schedule in a licensing deal can look cleaner than the execution it creates.
 
@@ -114,7 +253,7 @@ PharmaSignal’s read: the licence clearly allocates ex-China control, but the p
 
 For BD teams, the question is not only where rights stop. It is which product decisions must still cross the boundary—and under whose rules.
 
-Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: [CANONICAL PHARMASIGNAL URL]
+Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/hengrui-novo-hrs1596-territorial-boundary
 
 #PharmaBD #Licensing #PharmaSignal`
   },
