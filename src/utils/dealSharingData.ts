@@ -47,6 +47,74 @@ export function getCanonicalUrl(article: Article): string {
 
 // Tailored intelligence records for known Deal Signals
 const DEAL_SPECIFIC_INTELLIGENCE: Record<string, Partial<DealSlideData>> = {
+  'remegen-vor-bio-rc298-portfolio-amendment': {
+    slide1: {
+      counterparties: {
+        originator: 'REMEGEN CO., LTD.',
+        partner: 'VOR BIO',
+        relationshipLabel: 'AMENDED & RESTATED LICENCE',
+        accessLabel: 'EX-GREATER CHINA',
+        tag: 'DUAL BAFF/APRIL INHIBITOR (RC298)'
+      },
+      headline: 'RemeGen & Vor Bio add RC298 without rebuilding the partnership.',
+      metrics: [
+        { label: 'UPFRONT PACKAGE', val: '~$56M ($10M Cash)' },
+        { label: 'RC298 MILESTONES', val: 'Up to $300M' },
+        { label: 'SALES ROYALTIES', val: 'Portfolio-Wide' }
+      ],
+      summary: 'RC298 enters the ex-Greater China telitacicept alliance with a Phase 1 handoff while extending portfolio economics.'
+    },
+    slide2: {
+      title: 'REMEGEN → PHASE 1 → VOR BIO',
+      subtitle: 'Greater China vs. Ex-Greater China Perimeter',
+      takeaways: [
+        'EX-GREATER CHINA (VOR BIO)',
+        'RemeGen leads preclinical & Phase 1 in China',
+        'Vor Bio assumes later dev, reg & commercial post-Phase 1',
+        'RemeGen retains Greater China & reciprocal Vor-IP rights'
+      ],
+      diagramLabel: 'PHASE 1 DEVELOPMENT HANDOFF ARCHITECTURE'
+    },
+    slide3: {
+      mechanismTitle: 'TWO ECONOMIC LAYERS',
+      mechanismSummary: 'Adding an IND-enabling asset alters both asset milestones and shared portfolio obligations.',
+      valueHeader: 'DISCLOSED ECONOMIC STRUCTURE',
+      valuePoints: [
+        'ASSET: ~$56M upfront ($10M cash + ~$46M warrants) & up to $300M milestones ($20M initial dev/tech transfer)',
+        'PORTFOLIO: Aggregate sales milestones and royalties across all licensed products',
+        'SEPARATE CASH VS. WARRANTS: 2.3M pre-funded shares valued at 11 Nov close'
+      ],
+      frictionHeader: 'UNDISCLOSED / OPEN DILIGENCE GATES',
+      frictionPoints: [
+        'Objective Phase 1 data, tech-transfer and CMC handoff criteria remain undisclosed.',
+        'Shared budgets, decision rights and portfolio-tier calculation mechanics remain open.'
+      ],
+      decisionContext: 'Evaluate amendments twice: as an asset plan and as a shift to aggregate relationship economics.'
+    },
+    slide4: {
+      quote: 'A portfolio amendment should define the new asset’s handoff while showing which economics remain shared across the wider relationship.',
+      checkpoints: [
+        'Read the full Deal Signal.',
+        'Subscribe for weekly BD decision intelligence.',
+        'Amendment signed 11 Nov; announced 12 Nov 2026.'
+      ],
+      ctaText: 'Subscribe to PharmaSignal for weekly pharma BD decision intelligence.',
+      canonicalUrl: 'https://pharmasignal.com/deal-signals/remegen-vor-bio-rc298-portfolio-amendment'
+    },
+    linkedInPost: `Adding an asset to an existing licence is not a small administrative change.
+
+RemeGen and Vor Bio have added RC298, a next-generation dual BAFF/APRIL inhibitor, to their existing autoimmune partnership. The Greater-China/ex-Greater-China territorial split remains in place, while development responsibility changes after Phase 1.
+
+The economics operate at two levels. RC298 has up to $300 million in potential development and commercial milestones. Existing sales milestones and royalties continue across aggregate sales of all licensed products.
+
+The approximately $56 million upfront also needs separation: $10 million cash plus pre-funded warrants valued at approximately $46 million using Vor Bio’s 11 November closing share price.
+
+PharmaSignal’s read: portfolio amendments should be evaluated as both an asset plan and a relationship change. The key questions are the handoff test, shared-development accountability and how aggregate economics work when products progress differently.
+
+Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/remegen-vor-bio-rc298-portfolio-amendment
+
+#PharmaBD #Licensing #PharmaSignal`
+  },
   'synact-hipolabor-brazil-dengue-shared-economics': {
     slide1: {
       counterparties: {

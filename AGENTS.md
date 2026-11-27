@@ -5,22 +5,28 @@ PharmaSignal is a biopharma BD decision-intelligence platform focused on how lic
 
 ---
 
-## 1. Article Structure & Standards (Mechanism-First)
+## 1. Article Structure & Standards (Mechanism-First + Deal-Linked Headlines)
 Every Deal Signal article must adhere to this structured, executive-grade format:
 
-1. **Title**: Mechanism-focused headline (e.g., *"Instead of Finding a Licensee, Haisco Helped Create One"*, *"Alvotech Does Not License Every Market the Same Way"*).
-2. **Meta Info**: Category (DEAL SIGNAL / OPPORTUNITY CREATION / LICENSING), Read time (e.g. 3–4 MIN READ), Date, and Author (PharmaSignal Deal Desk).
-3. **Deal signal**: Factual, clean breakdown of the counterparties, rights partition, territories, and economics (upfronts, milestones, royalties, equity, supply).
-4. **Why it matters**: Structural comparison between conventional licensing pathways and the actual transaction architecture.
-5. **PharmaSignal read**:
+1. **Title (`title`) — Deal-Linked Mandatory Format**: Every article title must explicitly connect the counterparties, asset/modality, value or territory, and structural mechanism. Never publish vague or purely abstract headlines without naming the deal context.
+   - **Standard Formula**: `<Counterparty A> & <Counterparty B>: <Value / Territory / Asset> <Structure> [+ Key Hook]`
+   - *Examples*:
+     - `"SynAct & Hipolabor: 50/50 Brazil Dengue Co-Dev in One Defined Boundary"`
+     - `"Haisco & Sentivera: $75.9M Ex-China NewCo Deal for HSK42360"`
+     - `"HUTCHMED & GSK: $110M Upfront Ex-China ATTC Deal + 1-Asset ROFN"`
+2. **Card Short Title (`shortTitle`)**: Concise 8–14 word summary rendered on homepage tiles and Deal Signals archive cards. Must name counterparties + asset/territory/value + structural takeaway (e.g., *"SynAct & Hipolabor Split Brazil Dengue 50/50 Inside One Defined Boundary"*).
+3. **Meta Info**: Category (`DEAL SIGNAL` / `OPPORTUNITY CREATION` / `LICENSING`), Read time (e.g. `3–4 MIN READ`), Date, and Author (`PharmaSignal Deal Desk`).
+4. **Deal signal**: Factual, clean breakdown of the counterparties, rights partition, territories, and economics (upfronts, milestones, royalties, equity, supply).
+5. **Why it matters**: Structural comparison between conventional licensing pathways and the actual transaction architecture.
+6. **PharmaSignal read**:
    - **Primary Mechanism**: (e.g., *Selective Commercial Ownership*, *Opportunity Creation through Newco Architecture*, *Commercial Infrastructure Arbitrage*).
    - **Analytical Value Drivers**: Concrete breakdown of value capture layers.
    - **Structural Risk / Friction**: (e.g., *Governance Debt*, *Partner Capability Gap*, *Scale Validation*).
-6. **Linked lens / explainer**: Direct references to foundational PharmaSignal frameworks.
-7. **Decision use case**: Actionable BD criteria on when biopharma dealmakers should deploy this structure.
-8. **What to watch next**: 4–6 measurable operational/clinical execution indicators.
-9. **PharmaSignal principle**: One crisp, memorable rule of thumb in a blockquote.
-10. **Source note**: Announcement date and official disclosure sources.
+7. **Linked lens / explainer**: Direct references to foundational PharmaSignal frameworks.
+8. **Decision use case**: Actionable BD criteria on when biopharma dealmakers should deploy this structure.
+9. **What to watch next**: 4–6 measurable operational/clinical execution indicators.
+10. **PharmaSignal principle**: One crisp, memorable rule of thumb in a blockquote.
+11. **Source note**: Announcement date and official disclosure sources.
 
 **Tone & Style Constraints:**
 - Senior pharma executive and BD&L register.
@@ -28,26 +34,41 @@ Every Deal Signal article must adhere to this structured, executive-grade format
 
 ---
 
-## 2. Visual Architecture & Infographic Standard
-Every Deal Signal must include a custom, high-resolution 16:9 editorial transaction card (1600×900 / 1200×675):
+## 2. Visual Architecture & Minimal Official-Logo Standard
+Every future Deal Signal must generate a **minimal-text, official-logo 16:9 hero diagram pair (`1600×900` dark `#061426` + light `#F8F9FA`)** using the standardized 3-column engine in `scripts/generate_all_deal_signals_minimal.ts`:
 
-- **Aesthetic**: Premium business-intelligence diagram (Dark navy `#061426` or clean light canvas `#FAFAFA`).
-- **Typography**: High-contrast, clean sans-serif/monospace accents, clear visual hierarchy.
-- **Content**: Left-to-right or segmented territorial flows showing counterparties, responsibilities, territories, and value streams.
-- **Strict Banned Elements**: No stock photos, no scientists, DNA strands, pills, lab beakers, generic 3D shapes, or invented logos.
-- **Workflow**: Render SVG diagram via `scripts/generate_diagram_images.ts` into `/public/images/` as an optimized image asset.
+- **Top Bar**: `PHARMASIGNAL` wordmark (left), `DEAL SIGNAL · <SECTOR / MECHANISM>` in monospace caps (center), `<DD MMM YYYY>` (right).
+- **Diagram Headline & Subtitle**:
+  - **Headline**: Uppercase deal-linked banner (`<PARTY A> & <PARTY B>: <VALUE / TERRITORY / ASSET> DEAL`), targeted ≤ 48 characters so auto-scaling (`31–40px` Georgia serif) never clips.
+  - **Subtitle**: 1 crisp factual sentence explaining the partition or boundary (≤ 92 characters).
+- **3-Column Structure (`430×360` cards)**:
+  - **Left Card (Originator / Licensor)**: Gold role badge (`ORIGINATOR`), **authentic official company logo** from `/public/images/logos/`, single asset/program field (`ASSET`), and 1 concise retention/role bullet.
+  - **Center Card (Deal Core)**: Transaction scope/status badge, **1 prominent Hero Metric** (`50/50`, `$110M`, `$2.6B`, `22%`, etc.) + sub-label, and 1 key boundary/consideration line (`DETAIL`).
+  - **Right Card (Partner / Licensee)**: Role badge (`LICENSEE` / `COMMERCIAL PARTNER` / `GLOBAL PARTNER`), **authentic official company logo** from `/public/images/logos/`, single scope/territory field (`SCOPE` / `TERRITORY`), and 1 concise execution bullet.
+- **Bottom Qualifier Bar (`1420×74`)**: `<MECHANISM TAG> · <1-line structural insight>`.
+- **Logo & Contrast Rules**:
+  - Always source genuine official company logos (SVG/PNG) into `/public/images/logos/` and configure dark vs. light `stage` (`none` | `white` | `navy`) only when ink contrast requires a backing plate.
+  - Never invent, approximate, or hand-draw geometric approximations of company logos; use a neutral typographic badge only when no public brand logo exists (e.g., an undisclosed counterparty).
+- **Strict Banned Elements**: No stock photos, AI illustrations, scientists, DNA strands, pills, lab beakers, or decorative 3D shapes.
+- **Generator Workflow**:
+  1. Add official counterparty logos to `/public/images/logos/`.
+  2. Append the new `DealGraphicSpec` entry to `DEAL_SPECS` in `scripts/generate_all_deal_signals_minimal.ts`.
+  3. Run `npm run generate:deal-hero -- --slug <slug>` to output `/public/images/pharmasignal_<slug>_hero_1600x900.png` and `/public/images/pharmasignal_<slug>_hero_1600x900_light.png`.
+  4. Visually inspect both dark and light PNGs to verify crisp logo contrast and zero text clipping.
 
 ---
 
 ## 3. Data Model & Homepage Integration (`src/articlesData.ts`)
-- Add new items to `DEAL_SIGNALS_DATA` in `/src/articlesData.ts` with `isDealSignal: true`.
-- Provide `imageUrl`, `pharmaSignalRead`, `useThisWhen`, `linkedExplainers`, `tags`, and full HTML-formatted `content`.
+- Add new items at the top of `DEAL_SIGNALS_DATA` in `/src/articlesData.ts` with `isDealSignal: true`.
+- Set both deal-linked `title` and deal-linked `shortTitle`, plus `imageUrl` (`/images/pharmasignal_<slug>_hero_1600x900.png`), `pharmaSignalRead`, `useThisWhen`, `linkedExplainers`, `tags`, and full HTML-formatted `content`.
+- Add matching entry/intelligence in `src/utils/dealSharingData.ts` (keeping `slide1.headline` aligned if custom-defined) and `src/components/SampleBriefingModal.tsx` if featured in archive briefs.
 - Ensure homepage cards display the 35–50 word executive summary, read time, and direct modal trigger (`?deal=<id>`).
 
 ---
 
 ## 4. RSS Feed Synchronization (`public/rss.xml`)
 Every new Deal Signal must be inserted at the top of `/public/rss.xml` for automated distribution (e.g., Publer $\rightarrow$ LinkedIn):
-- Include `<item>` with `<title>`, `<link>`, `<guid>`, `<pubDate>`, `<author>`, and `<category>`.
-- Include `<enclosure>` and `<media:content>` pointing to the generated 1600×900 / 1200×675 diagram image.
+- Include `<item>` with `<title>` matching the deal-linked `title`, `<link>`, `<guid>`, `<pubDate>`, `<author>`, and `<category>`.
+- Include `<enclosure length="...">` (exact byte count of the generated dark PNG on disk) and `<media:content>` pointing to `/images/pharmasignal_<slug>_hero_1600x900.png`.
 - Include rich HTML formatted `<description>` and `<content:encoded>` blocks with the embedded diagram image and mechanism summary.
+

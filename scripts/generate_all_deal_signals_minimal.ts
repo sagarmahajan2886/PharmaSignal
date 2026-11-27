@@ -5,14 +5,14 @@ import sharp from 'sharp';
 const OUTPUT_IMAGES_DIR = path.join(process.cwd(), 'public', 'images');
 const LOGOS_DIR = path.join(process.cwd(), 'public', 'images', 'logos');
 
-interface LogoConfig {
+export interface LogoConfig {
   file: string;
   stage?: 'none' | 'white' | 'navy'; // Backing stage only when needed for brand ink contrast
   maxW?: number;
   maxH?: number;
 }
 
-interface PartySide {
+export interface PartySide {
   roleLabel: string;
   // Primary official logo (or dual logos, or clean neutral typographic badge if company has no public logo)
   logo?: LogoConfig;
@@ -26,7 +26,7 @@ interface PartySide {
   bulletColor?: 'green' | 'gold' | 'red';
 }
 
-interface DealGraphicSpec {
+export interface DealGraphicSpec {
   slug: string; // matches filename base: pharmasignal_<slug>_hero_1600x900(.png|_light.png)
   articleId: string;
   topicTag: string;
@@ -260,7 +260,7 @@ function renderPartyCard(
   `;
 }
 
-async function buildDealHeroSvg(spec: DealGraphicSpec, isLight: boolean): Promise<string> {
+export async function buildDealHeroSvg(spec: DealGraphicSpec, isLight: boolean): Promise<string> {
   const bg = isLight ? '#F8F9FA' : '#061426';
   const cardBg = isLight ? '#FFFFFF' : '#0B1C31';
   const cardBorder = isLight ? '#D9C8A4' : '#1E3553';
@@ -397,8 +397,62 @@ async function buildDealHeroSvg(spec: DealGraphicSpec, isLight: boolean): Promis
 `;
 }
 
-// All remaining 18 Deal Signals (#2 through #19; #1 SynAct-Hipolabor already matches this exact architecture)
 export const DEAL_SPECS: DealGraphicSpec[] = [
+  // #0 RemeGen + Vor Bio (RC298 Portfolio Amendment)
+  {
+    slug: 'remegen_vorbio',
+    articleId: 'remegen-vor-bio-rc298-portfolio-amendment',
+    topicTag: 'DEAL SIGNAL · PORTFOLIO AMENDMENT',
+    dateStr: '12 NOV 2026',
+    headline: 'REMEGEN & VOR BIO: ~$56M RC298 AMENDMENT',
+    subtitle: 'RC298 enters the ex-Greater China alliance with a Phase 1 handoff and portfolio royalties.',
+    left: {
+      dark: {
+        roleLabel: 'ORIGINATOR',
+        logo: { file: 'remegen_en_logo.png', stage: 'none', maxW: 270, maxH: 56 },
+        fieldLabel: 'ASSET ADDED',
+        fieldValue: 'RC298 (IND-Enabling BAFF/APRIL)',
+        bulletText: 'Retains Greater China + runs Ph1 in China',
+        bulletColor: 'green',
+      },
+      light: {
+        roleLabel: 'ORIGINATOR',
+        logo: { file: 'remegen_en_logo.png', stage: 'navy', maxW: 250, maxH: 48 },
+        fieldLabel: 'ASSET ADDED',
+        fieldValue: 'RC298 (IND-Enabling BAFF/APRIL)',
+        bulletText: 'Retains Greater China + runs Ph1 in China',
+        bulletColor: 'green',
+      },
+    },
+    center: {
+      tag: 'AMENDED & RESTATED LICENCE',
+      heroMetric: '~$56M',
+      heroSub: '$10M Cash + ~$46M Warrants',
+      detailLabel: 'MILESTONES & PORTFOLIO',
+      detailValue: 'Up to $300M RC298 + aggregate royalties',
+    },
+    right: {
+      dark: {
+        roleLabel: 'EX-CHINA PARTNER',
+        logo: { file: 'vor_biopharma_white.svg', stage: 'none', maxW: 245, maxH: 58 },
+        fieldLabel: 'TERRITORY & TRIGGER',
+        fieldValue: 'Ex-Greater China Post-Phase 1',
+        bulletText: 'Takes dev, reg & commercial after Phase 1',
+        bulletColor: 'gold',
+      },
+      light: {
+        roleLabel: 'EX-CHINA PARTNER',
+        logo: { file: 'vor_biopharma.svg', stage: 'none', maxW: 245, maxH: 58 },
+        fieldLabel: 'TERRITORY & TRIGGER',
+        fieldValue: 'Ex-Greater China Post-Phase 1',
+        bulletText: 'Takes dev, reg & commercial after Phase 1',
+        bulletColor: 'gold',
+      },
+    },
+    bottomTag: 'TWO-LAYER AMENDMENT',
+    bottomText: 'RC298 adds a Phase 1 handoff while sales milestones & royalties stay portfolio-wide',
+  },
+
   // #2 Ocugen + Roots
   {
     slug: 'ocugen_roots',
@@ -1417,8 +1471,63 @@ export const DEAL_SPECS: DealGraphicSpec[] = [
   },
 ];
 
-async function generateAll() {
+export async function generateDealHeroPair(spec: DealGraphicSpec) {
   if (!fs.existsSync(OUTPUT_IMAGES_DIR)) fs.mkdirSync(OUTPUT_IMAGES_DIR, { recursive: true });
+  if (spec.headline.length > 52) {
+    console.warn(`[WARN] ${spec.slug}: headline exceeds 52 chars (${spec.headline.length}); verify visual fit.`);
+  }
+  if (spec.subtitle.length > 100) {
+    console.warn(`[WARN] ${spec.slug}: subtitle exceeds 100 chars (${spec.subtitle.length}); verify visual fit.`);
+  }
+
+  const darkFile = `pharmasignal_${spec.slug}_hero_1600x900.png`;
+  const lightFile = `pharmasignal_${spec.slug}_hero_1600x900_light.png`;
+
+  const darkSvg = await buildDealHeroSvg(spec, false);
+  const lightSvg = await buildDealHeroSvg(spec, true);
+
+  const darkOut = path.join(OUTPUT_IMAGES_DIR, darkFile);
+  const lightOut = path.join(OUTPUT_IMAGES_DIR, lightFile);
+
+  const darkBuf = await sharp(Buffer.from(darkSvg))
+    .png({ quality: 92, compressionLevel: 9 })
+    .toBuffer();
+  fs.writeFileSync(darkOut, darkBuf);
+
+  const lightBuf = await sharp(Buffer.from(lightSvg))
+    .png({ quality: 92, compressionLevel: 9 })
+    .toBuffer();
+  fs.writeFileSync(lightOut, lightBuf);
+
+  return {
+    articleId: spec.articleId,
+    darkPath: `/images/${darkFile}`,
+    lightPath: `/images/${lightFile}`,
+    darkFile,
+    lightFile,
+    darkBytes: darkBuf.length,
+    lightBytes: lightBuf.length,
+  };
+}
+
+function getRequestedSlug(argv: string[]): string | null {
+  const eqArg = argv.find((a) => a.startsWith('--slug='));
+  if (eqArg) return eqArg.slice('--slug='.length).trim() || null;
+  const idx = argv.indexOf('--slug');
+  if (idx !== -1 && argv[idx + 1]) return argv[idx + 1].trim();
+  return null;
+}
+
+async function generateAll() {
+  const targetSlug = getRequestedSlug(process.argv.slice(2));
+  const specsToRun = targetSlug
+    ? DEAL_SPECS.filter((s) => s.slug === targetSlug)
+    : DEAL_SPECS;
+
+  if (targetSlug && specsToRun.length === 0) {
+    console.error(`No DEAL_SPECS entry found for --slug "${targetSlug}".`);
+    process.exit(1);
+  }
 
   const manifest: Array<{
     articleId: string;
@@ -1427,44 +1536,24 @@ async function generateAll() {
     darkFile: string;
     lightFile: string;
     darkBytes: number;
+    lightBytes: number;
   }> = [];
 
-  for (const spec of DEAL_SPECS) {
-    const darkFile = `pharmasignal_${spec.slug}_hero_1600x900.png`;
-    const lightFile = `pharmasignal_${spec.slug}_hero_1600x900_light.png`;
-
-    const darkSvg = await buildDealHeroSvg(spec, false);
-    const lightSvg = await buildDealHeroSvg(spec, true);
-
-    const darkOut = path.join(OUTPUT_IMAGES_DIR, darkFile);
-    const lightOut = path.join(OUTPUT_IMAGES_DIR, lightFile);
-
-    const darkBuf = await sharp(Buffer.from(darkSvg))
-      .png({ quality: 92, compressionLevel: 9 })
-      .toBuffer();
-    fs.writeFileSync(darkOut, darkBuf);
-
-    const lightBuf = await sharp(Buffer.from(lightSvg))
-      .png({ quality: 92, compressionLevel: 9 })
-      .toBuffer();
-    fs.writeFileSync(lightOut, lightBuf);
-
-    manifest.push({
-      articleId: spec.articleId,
-      darkPath: `/images/${darkFile}`,
-      lightPath: `/images/${lightFile}`,
-      darkFile,
-      lightFile,
-      darkBytes: darkBuf.length,
-    });
-    console.log(`Generated ${spec.slug} (dark: ${darkBuf.length}b, light: ${lightBuf.length}b)`);
+  for (const spec of specsToRun) {
+    const entry = await generateDealHeroPair(spec);
+    manifest.push(entry);
+    console.log(`Generated ${spec.slug} (dark: ${entry.darkBytes}b, light: ${entry.lightBytes}b)`);
   }
 
-  fs.writeFileSync('/tmp/_deal_graphics_manifest.json', JSON.stringify(manifest, null, 2));
-  console.log(`\nDONE: Generated ${manifest.length * 2} minimal hero diagrams across ${manifest.length} deals.`);
+  if (!targetSlug) {
+    fs.writeFileSync('/tmp/_deal_graphics_manifest.json', JSON.stringify(manifest, null, 2));
+  }
+  console.log(`\nDONE: Generated ${manifest.length * 2} minimal hero diagrams across ${manifest.length} deal(s).`);
 }
 
-generateAll().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('generate_all_deal_signals_minimal.ts')) {
+  generateAll().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

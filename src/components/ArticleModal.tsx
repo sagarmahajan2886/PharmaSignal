@@ -7,8 +7,6 @@ import CapabilityToObligationDiagram from './CapabilityToObligationDiagram';
 import LinkedInCarouselModal from './LinkedInCarouselModal';
 import SuggestDealModal from './SuggestDealModal';
 import ExecutiveBriefingBox from './ExecutiveBriefingBox';
-// @ts-ignore
-import executionDeficitImg from '../assets/images/execution_deficit_diagram_new_1782370523380.jpg';
 
 interface ArticleModalProps {
   article: Article | null;
@@ -828,7 +826,7 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                     </p>
                     <div className="w-full py-4 sm:py-6 select-none">
                       <img 
-                        src={executionDeficitImg} 
+                        src={darkMode ? '/images/pharmasignal_execution_deficit_hero_1600x900.png' : '/images/pharmasignal_execution_deficit_hero_1600x900_light.png'} 
                         alt="Execution Deficit in pharma BD — the gap between signed agreement and realized commercial value." 
                         className="w-full h-auto object-contain shadow-2xl border border-brand-gold/20 rounded-sm"
                         referrerPolicy="no-referrer"

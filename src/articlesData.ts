@@ -129,9 +129,9 @@ export const EXPLAINERS_DATA: Article[] = [
     assetClass: 'Internal BD & Executive Governance',
     dealStructure: 'Cross-Functional Decision Architecture',
     geographicScope: 'Enterprise & Regional Commercial Affiliates',
-    imageUrl: '/images/approval_gap_header_1787913304979.jpg',
-    imageUrlDark: '/images/approval_gap_header_1787913304979.jpg',
-    imageUrlLight: '/images/approval_gap_header_1787913304979_light.jpg',
+    imageUrl: '/images/pharmasignal_approval_gap_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_approval_gap_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_approval_gap_hero_1600x900_light.png',
     pharmaSignalRead: 'The distance between commercial attractiveness and organizational readiness is where momentum dies. Approval is not an event—it is the visible outcome of cross-functional alignment achieved upstream.',
     useThisWhen: 'Deploy when attractive licensing or portfolio opportunities repeatedly stall during internal review despite high commercial interest.',
     principleQuote: 'The strongest opportunities do not always create the most value. The opportunities that close the Approval Gap do.',
@@ -229,7 +229,9 @@ export const EXPLAINERS_DATA: Article[] = [
     assetClass: 'Post-Signature Alliance Transition',
     dealStructure: 'Contract-to-Execution Transition Protocol',
     geographicScope: 'Global Licensing & Launch Readiness',
-    imageUrl: '/images/execution_deficit_diagram_new_1782370523380.jpg',
+    imageUrl: '/images/pharmasignal_execution_deficit_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_execution_deficit_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_execution_deficit_hero_1600x900_light.png',
     pharmaSignalRead: 'A signed deal is not an executed deal. The movement from BD to regulatory, PMO, commercial and alliance teams is not an administrative handoff—it is a value-protection mechanism.',
     useThisWhen: 'Deploy during term-sheet drafting and deal closing to protect forecasted deal value and establish accountable post-signing ownership.',
     principleQuote: 'The signature matters, but the handover decides whether the forecast survives.',
@@ -299,7 +301,9 @@ export const EXPLAINERS_DATA: Article[] = [
     assetClass: 'Thesis-Led Business Development',
     dealStructure: 'Upstream Opportunity Creation Framework',
     geographicScope: 'Global In-Licensing & Emerging Markets',
-    imageUrl: '/images/opp_creation_flow_1785776955600.jpg',
+    imageUrl: '/images/pharmasignal_opportunity_creation_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_opportunity_creation_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_opportunity_creation_hero_1600x900_light.png',
     pharmaSignalRead: 'Opportunity processing begins after an asset enters the market pipeline. Opportunity creation begins earlier—building proprietary access before an asset is broadly circulated to competitors, driving auction pricing and competitive deal inflation.',
     useThisWhen: 'Deploy to shift BD teams from reactive processing of circulated broker dossiers to high-conviction, proprietary opportunity origination.',
     principleQuote: 'Strong BD teams do not merely evaluate what arrives; they shape advantage before the market prices it.',
@@ -330,7 +334,7 @@ export const EXPLAINERS_DATA: Article[] = [
 
       <div class="my-10 max-w-2xl mx-auto text-center">
         <img 
-          src="/opportunity_creation_vs_processing_flow.png" 
+          src="/images/pharmasignal_opportunity_creation_hero_1600x900.png" 
           alt="Opportunity Creation vs Opportunity Processing in pharma business development." 
           class="w-full h-auto object-contain shadow-2xl border border-brand-gold/20 rounded-sm"
         />
@@ -524,7 +528,9 @@ export const EXPLAINERS_DATA: Article[] = [
     assetClass: 'Transaction Due Diligence & Structuring',
     dealStructure: 'Pre-Signing Diligence & Safe-Harbor Architecture',
     geographicScope: 'Cross-Border Biopharma Partnering',
-    imageUrl: '/images/innovent_spero_deal_1787913287919.jpg',
+    imageUrl: '/images/pharmasignal_deal_failures_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_deal_failures_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_deal_failures_hero_1600x900_light.png',
     pharmaSignalRead: 'Deals fail before signing because diligence reveals CMC scale-up gaps, raw safety signals, and governance veto traps that term sheets ignore.',
     useThisWhen: 'Deploy when navigating complex diligence phases to mitigate deal fatigue and prevent last-minute valuation collapses.',
     principleQuote: 'Diligence should validate execution reality, not just defend the initial optimism of the pitch deck.',
@@ -572,7 +578,9 @@ export const EXPLAINERS_DATA: Article[] = [
     assetClass: 'Health Economics & Market Access Evidence',
     dealStructure: 'Payer-Aligned Clinical Trial Milestones',
     geographicScope: 'US & European Health Technology Access',
-    imageUrl: '/images/kaigene_taisho_japan_licensing.jpg',
+    imageUrl: '/images/pharmasignal_evidence_maturity_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_evidence_maturity_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_evidence_maturity_hero_1600x900_light.png',
     pharmaSignalRead: 'Regulatory approval only gets a drug onto the market; evidence maturity gets payers to fund it. Value leaks when clinical trials only target regulatory surrogates.',
     useThisWhen: 'Deploy when structuring clinical milestone payments and post-marketing trial commitments in specialty pharmaceutical licensing.',
     principleQuote: 'Regulators test safety and efficacy; payers decide whether your revenue forecast becomes reality.',
@@ -609,9 +617,9 @@ export const EXPLAINERS_DATA: Article[] = [
     assetClass: 'Commercial Field Architecture',
     dealStructure: 'Key Account & Institutional Territory Design',
     geographicScope: 'Specialty & Hospital Prescription Networks',
-    imageUrl: '/images/bms_cellares_cart_1787913217672.jpg',
-    imageUrlDark: '/images/bms_cellares_cart_1787913217672.jpg',
-    imageUrlLight: '/images/bms_cellares_cart_1787913217672_light.jpg',
+    imageUrl: '/images/pharmasignal_territory_structure_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_territory_structure_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_territory_structure_hero_1600x900_light.png',
     pharmaSignalRead: 'In specialty therapeutics, prescriptions concentrate in academic institutions and IDNs. Equal-share geographic territory models destroy EBITDA.',
     useThisWhen: 'Deploy during pre-launch commercialization planning to optimize field force allocation and territory coverage.',
     principleQuote: 'Territory structure is not an operational detail; it is a primary determinant of launch velocity.',
@@ -638,6 +646,90 @@ export const EXPLAINERS_DATA: Article[] = [
 ];
 
 export const DEAL_SIGNALS_DATA: Article[] = [
+  {
+    id: 'remegen-vor-bio-rc298-portfolio-amendment',
+    category: 'DEAL SIGNAL',
+    title: 'RemeGen & Vor Bio: ~$56M Ex-China RC298 Amendment Extends Portfolio Economics',
+    shortTitle: 'RemeGen & Vor Bio Add RC298 to Ex-China Alliance With Phase 1 Handoff',
+    subtitle: 'The amendment preserves the territory split, defines a development handoff and extends existing economics across a broader autoimmune portfolio.',
+    description: 'How RemeGen and Vor Bio add IND-enabling RC298 while preserving territorial rights, defining a Phase 1 handoff and extending portfolio economics.',
+    meta: '3 MIN READ · NOV 12, 2026',
+    author: 'PharmaSignal Desk',
+    readTime: '3 min read',
+    date: 'November 12, 2026',
+    featuredSummary: 'RC298 gets its own Phase 1 handoff and up to $300M in milestones, while existing sales milestones and royalties continue across aggregate licensed-product sales.',
+    isDealSignal: true,
+    mechanism: 'Portfolio Amendment Architecture (Stage-Based Handoff + Aggregated Portfolio Economics)',
+    assetClass: 'RC298 (IND-Enabling Next-Generation Dual BAFF/APRIL Inhibitor) + Telitacicept Portfolio',
+    dealStructure: 'Amended and Restated Exclusive Ex-Greater China Licence (~$56M Upfront: $10M Cash + Warrants for 2.3M Shares Valued at ~$46M; Up to $300M RC298 Milestones; Portfolio-Wide Sales Milestones & Royalties)',
+    geographicScope: 'Vor Bio: Exclusive Ex-Greater China (outside mainland China, Hong Kong, Macau and Taiwan) | RemeGen: Reciprocal Greater China Rights',
+    imageUrl: '/images/pharmasignal_remegen_vorbio_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_remegen_vorbio_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_remegen_vorbio_hero_1600x900_light.png',
+    imageAlt: 'PharmaSignal diagram showing RemeGen leading early RC298 development and retaining Greater China rights, with Vor Bio taking later development and commercialization outside Greater China after Phase 1; upfront consideration separates $10 million cash from warrants valued at approximately $46 million on 11 November 2026.',
+    pharmaSignalTake: 'RC298 enters an existing partnership rather than a new standalone licence.\n\nDevelopment responsibility changes after Phase 1; territorial ownership does not.\n\nAsset-specific milestones sit alongside sales milestones and royalties calculated across the licensed portfolio.',
+    pharmaSignalRead: 'Keep territory stable; define the handoff. The boundary remains Greater China versus the rest of the world. The operating responsibility changes after Phase 1. This reduces the need to renegotiate territorial ownership, but it makes the handoff standard important: data package, technology transfer, manufacturing readiness and regulatory usability must support Vor Bio’s subsequent work.\n\nSeparate cash from equity-linked consideration. Only $10 million of the approximately $56 million upfront is cash. The remaining disclosed value comes from warrants priced using a single closing share price. The economic exposure is real, but it should not be presented as cash received or as a fixed future value.\n\nRead the portfolio economics. RC298 carries up to $300 million in its own potential milestones. The sales-milestone and royalty framework, however, applies across aggregate licensed-product sales. PharmaSignal’s interpretation is that BD teams should test how one product’s performance affects portfolio thresholds, royalty calculations, sublicensing proceeds and termination outcomes.',
+    useThisWhen: 'Deploy when adding a preclinical or IND-enabling follow-on asset to an existing territorial collaboration—ensuring Phase 1 completion and tech-transfer standards are explicit while auditing how aggregate portfolio royalties and sales-milestone tiers interact.',
+    principleQuote: 'A portfolio amendment should define the new asset’s handoff while showing which economics remain shared across the wider relationship.',
+    sourceNote: 'Vor Bio SEC Form 8-K and transaction announcement (12 November 2026); RemeGen announcement filing (13 November 2026). Agreement signed 11 November 2026.',
+    sourceOrg: 'RemeGen Co., Ltd. & Vor Biopharma Inc. (Vor Bio)',
+    sourceTitle: 'Vor Bio Form 8-K, Transaction Announcement & RemeGen Amended and Restated Licence Filing',
+    sourceDate: 'November 12, 2026',
+    sourceUrl: 'https://www.sec.gov/Archives/edgar/data/1817229/000119312526456955/vor-20261111.htm',
+    sourceLabel: 'Vor Bio SEC Form 8-K (12 November 2026)',
+    linkedExplainers: [
+      { id: 'territory-structure', title: 'Territorial Architecture' },
+      { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
+      { id: 'biggest-partner-not-always-best-partner', title: 'The Biggest Partner Is Not Always the Best Partner' }
+    ],
+    tags: ['DEAL SIGNAL', 'REMEGEN', 'VOR BIO', 'RC298', 'TELITACICEPT', 'BAFF/APRIL', 'PORTFOLIO AMENDMENT', 'EX-GREATER CHINA', 'PHASE 1 HANDOFF', 'PRE-FUNDED WARRANTS'],
+    content: `
+      <h2>PharmaSignal Take</h2>
+      <ul>
+        <li>RC298 enters an existing partnership rather than a new standalone licence.</li>
+        <li>Development responsibility changes after Phase 1; territorial ownership does not.</li>
+        <li>Asset-specific milestones sit alongside sales milestones and royalties calculated across the licensed portfolio.</li>
+      </ul>
+
+      <h2>Deal Signal</h2>
+      <p>On 11 November 2026, Vor Bio and RemeGen signed an amended and restated agreement that adds RC298 and related compounds to their 2025 telitacicept licence. RC298 is in IND-enabling development.</p>
+      <p>Vor Bio receives an exclusive licence to develop and commercialize the licensed products outside mainland China, Hong Kong, Macau and Taiwan, with sublicensing rights. It also receives a non-exclusive licence to manufacture worldwide for use in that territory. RemeGen receives reciprocal rights under Vor Bio intellectual property for Greater China.</p>
+      <p>RemeGen will lead RC298’s preclinical and Phase 1 work in China, with both companies contributing. After Phase 1, Vor Bio assumes subsequent development, regulatory and commercialization responsibility outside Greater China.</p>
+      <p>The disclosed upfront consideration is approximately $56 million: $10 million cash plus pre-funded warrants for 2.3 million Vor Bio shares, valued at approximately $46 million using Vor Bio’s 11 November closing share price. RemeGen may receive up to $300 million in RC298 development and commercial milestones, including $20 million tied to initial clinical development and technology transfer. The existing sales-milestone and royalty framework continues across aggregate sales of all licensed products.</p>
+
+      <h2>Why It Matters</h2>
+      <p>The announcement can be read as a pipeline expansion. The more useful BD point is that an additional asset changes two layers at once.</p>
+      <p>RC298 has its own stage, handoff and milestone path. Yet sales milestones and royalties remain connected to the wider licensed portfolio. A new asset can therefore fit the existing territorial model while still changing the relationship’s aggregate economic exposure.</p>
+
+      <h2>PharmaSignal Read</h2>
+      <p><strong>Keep territory stable; define the handoff.</strong> The boundary remains Greater China versus the rest of the world. The operating responsibility changes after Phase 1. This reduces the need to renegotiate territorial ownership, but it makes the handoff standard important: data package, technology transfer, manufacturing readiness and regulatory usability must support Vor Bio’s subsequent work.</p>
+      <p><strong>Separate cash from equity-linked consideration.</strong> Only $10 million of the approximately $56 million upfront is cash. The remaining disclosed value comes from warrants priced using a single closing share price. The economic exposure is real, but it should not be presented as cash received or as a fixed future value.</p>
+      <p><strong>Read the portfolio economics.</strong> RC298 carries up to $300 million in its own potential milestones. The sales-milestone and royalty framework, however, applies across aggregate licensed-product sales. PharmaSignal’s interpretation is that BD teams should test how one product’s performance affects portfolio thresholds, royalty calculations, sublicensing proceeds and termination outcomes.</p>
+
+      <h2>What BD Leaders Should Ask</h2>
+      <ol>
+        <li>What objective data, technology-transfer and manufacturing-readiness criteria complete the Phase 1 handoff to Vor Bio?</li>
+        <li>How are shared work, budgets and decision rights allocated while RemeGen leads early development and both companies contribute?</li>
+        <li>How do aggregate sales milestones and royalties operate when products launch at different times, in different indications or through sublicensing?</li>
+      </ol>
+
+      <h2>PharmaSignal Principle</h2>
+      <blockquote>
+        <p>A portfolio amendment should define the new asset’s handoff while showing which economics remain shared across the wider relationship.</p>
+      </blockquote>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1817229/000119312526456955/vor-20261111.htm" target="_blank" rel="noopener noreferrer">Vor Bio Form 8-K</a> — SEC, filed 12 November 2026.</li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1817229/000119312526456955/vor-ex99_1.htm" target="_blank" rel="noopener noreferrer">Vor Bio transaction announcement</a> — 12 November 2026.</li>
+        <li><a href="https://static.cninfo.com.cn/finalpage/2026-11-13/1225669963.PDF" target="_blank" rel="noopener noreferrer">RemeGen amendment announcement</a> — 13 November 2026.</li>
+      </ul>
+
+      <p class="mt-8 pt-4 border-t border-brand-gold/30 text-xs font-serif italic text-brand-gold">
+        Subscribe to PharmaSignal for one evidence-based pharma deal analysis each week—focused on the decisions behind the announcement.
+      </p>
+    `
+  },
   {
     id: 'synact-hipolabor-brazil-dengue-shared-economics',
     category: 'DEAL SIGNAL',

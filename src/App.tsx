@@ -38,10 +38,6 @@ import SampleBriefingModal from './components/SampleBriefingModal';
 const LensesPage = lazy(() => import('./components/LensesPage'));
 const LinkedInCarouselModal = lazy(() => import('./components/LinkedInCarouselModal'));
 
-// Import assets
-// @ts-ignore
-import executionDeficitImg from './assets/images/execution_deficit_diagram_new_1782370523380.jpg';
-
 export type DealCategoryFilter = 
   | 'ALL' 
   | 'COMMERCIAL_ARCHITECTURE' 
