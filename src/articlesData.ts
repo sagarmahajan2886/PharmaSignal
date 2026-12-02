@@ -2,6 +2,208 @@ import { Article } from './types';
 
 export const EXPLAINERS_DATA: Article[] = [
   {
+    id: '7-pharma-bd-trends-that-defined-2026',
+    category: 'DECISION INTELLIGENCE · ANNUAL REVIEW',
+    title: '7 Pharma BD Trends That Defined 2026',
+    subtitle: 'The year’s most important dealmaking shifts were not simply about where capital moved. They changed how risk, rights, optionality and execution responsibility were allocated.',
+    description: 'Seven structural shifts that defined pharma BD in 2026—from China-origin licensing and milestone-heavy economics to platform partnerships, territory architecture and execution capability.',
+    meta: '12 MIN READ · NOV 27, 2026',
+    author: 'PharmaSignal Desk',
+    readTime: '12 min read',
+    date: 'November 27, 2026',
+    featuredSummary: 'The structural shifts changing how pharma teams allocate risk, rights, optionality and execution responsibility.',
+    assetClass: '2026 Annual Dealmaking Review',
+    dealStructure: 'Risk, Rights & Execution Architecture',
+    geographicScope: 'Global & Cross-Border Licensing',
+    imageUrl: '/images/pharmasignal_bd_trends_2026_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_bd_trends_2026_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_bd_trends_2026_hero_1600x900_light.png',
+    imageAlt: 'PharmaSignal 2026 Annual Review architectural blueprint showing seven structural pharma BD trends converging into Deal Architecture: risk and capital contingency, staged rights and territory, and execution accountability.',
+    pharmaSignalRead: 'Deal quality is moving from “what is being licensed?” toward “how is uncertainty and execution allocated?” China-origin sourcing, milestone-heavy economics, earlier-stage partnerships, platform alliances and territory splits are connected by one mechanism: biopharma is trying to access innovation faster while avoiding the cost of owning every uncertainty from day one.',
+    useThisWhen: 'Deploy during annual BD strategy calibration, 2027 pipeline prioritization, investment committee benchmarking, and cross-border partnership design.',
+    principleQuote: 'The more flexible the deal becomes, the more explicit its operating architecture must become.',
+    sourceTitle: 'PharmaSignal 2026 Annual Review · 10 Industry & Legal Sources (Cut-off: 27 Nov 2026)',
+    sourceDate: '27 November 2026',
+    sourceNote: 'Research cut-off: 27 Nov 2026. Statistics reflect each source’s own universe and cut-off date and are cited to validate recurring structural direction rather than imply one unified global deal count.',
+    linkedExplainers: [
+      { id: 'biggest-partner-not-always-best-partner', title: 'The Biggest Partner Is Not Always the Best Partner' },
+      { id: 'opportunity-creation-processing', title: 'Opportunity Creation vs Opportunity Processing' },
+      { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
+      { id: 'the-approval-gap', title: 'The Approval Gap' }
+    ],
+    tags: ['ANNUAL REVIEW', 'DECISION INTELLIGENCE', '2026 BD TRENDS', 'CHINA LICENSING', 'DEAL ARCHITECTURE', 'EXECUTION CAPABILITY'],
+    content: `
+      <div id="executive-read">
+        <h2>Executive read</h2>
+        <p><strong>If 2026 is remembered only for bigger licensing headlines, the more important change will be missed.</strong></p>
+        <p>Across the year, biopharma business development became more structural. China moved from an alternative sourcing geography to a central source of global pipeline innovation. Large transactions became more selective. Headline values separated further from committed capital. Earlier-stage assets were increasingly wrapped in milestones, options and staged handoffs. Single-asset licences expanded into portfolio and platform relationships. Territory splits became operating architectures. And as deal structures became more complex, partner capability and post-signature execution became part of the value thesis itself.</p>
+        <p>That matters because the practical BD question is changing. It is no longer only <em>“Is this a good asset?”</em> It is increasingly:</p>
+        <blockquote>
+          <p><strong>“Has the deal allocated risk, rights and execution responsibility in a way that can actually convert the asset into value?”</strong></p>
+        </blockquote>
+      </div>
+
+      <div id="selection-criteria">
+        <h2>How PharmaSignal selected the trends</h2>
+        <ul>
+          <li>They repeated across multiple transactions or independent market datasets.</li>
+          <li>They changed how a BD team should evaluate or structure an opportunity.</li>
+          <li>They revealed a mechanism of value creation or value leakage—not merely an event.</li>
+          <li>They could be connected to a reusable decision lens rather than a one-off headline.</li>
+        </ul>
+        <p>That is why broad themes such as “AI is growing,” “the patent cliff is coming” or “GLP-1 remains hot” do not appear as standalone trends. They are important drivers. The PharmaSignal question is what those drivers are doing to deal architecture.</p>
+      </div>
+
+      <div id="trend-01">
+        <h2>01 · China became a core source of global pipeline innovation</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> J.P. Morgan/DealForma reported that China-origin assets represented <strong>51% of global big-pharma licensing deals with at least $50 million upfront through Q3 2026</strong>, up from 39% in 2025. Chinese biopharma companies received <strong>65% of upfront capital</strong> across those larger transactions. IQVIA separately reported that H1 2026 therapeutic in-licensing involving China-origin assets had already reached about <strong>$92 billion</strong> in aggregate announced value—88% of the full-year 2025 level.
+        </div>
+        <h3>The mechanism</h3>
+        <p>Global pharma is not simply buying lower-cost science. It is accessing an ecosystem that can generate differentiated assets quickly, advance them into the clinic and package them for global or ex-China partnerships. Competition for the strongest assets is therefore pushing China sourcing into mainstream global portfolio strategy.</p>
+        <p><strong>BD implication:</strong> Global scouting, technical diligence and clinical-development assessment need to incorporate China-origin innovation as a core pipeline source. Cross-border execution capability, regulatory data portability, CMC transfer and geopolitical risk now belong in the same evaluation.</p>
+        <p><strong>PharmaSignal Lens:</strong> Opportunity Creation + Partner Capability Gap</p>
+      </div>
+
+      <div id="trend-02">
+        <h2>02 · Capital concentrated into fewer, larger and more selective bets</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> McKinsey described the current life-sciences cycle as one of fewer, higher-impact transactions, with average deal size rising sharply even as volumes remained below pandemic-era highs. BCG likewise found licensing value rising while the number of transactions declined, with more value flowing into Phase I and Phase II assets and differentiated platforms. Through Q3 2026, J.P. Morgan/DealForma reported <strong>$221.1 billion</strong> in announced biopharma licensing R&amp;D value.
+        </div>
+        <h3>The mechanism</h3>
+        <p>Pipeline gaps and loss-of-exclusivity pressure create urgency, but asset scarcity prevents buyers from solving that problem with volume alone. The result is a higher bar for strategic fit: differentiated biology, scalable platform optionality, clear portfolio adjacency and credible execution pathways matter more.</p>
+        <p><strong>BD implication:</strong> Opportunity prioritization should test whether an asset changes the portfolio’s strategic position, not only whether its standalone forecast clears a hurdle rate.</p>
+        <p><strong>PharmaSignal Lens:</strong> Opportunity Creation + Approval Gap</p>
+      </div>
+
+      <div id="trend-03">
+        <h2>03 · Headline value became a weaker proxy for committed capital</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> J.P. Morgan/DealForma reported that upfront cash represented only about <strong>6% of announced biopharma licensing R&amp;D value through Q3 2026</strong>. EY’s 2026 Firepower analysis similarly showed that record alliance “biobucks” were accompanied by limited upfront commitment. Goodwin’s licensing dataset showed development milestones taking a larger share of early-stage deal value.
+        </div>
+        <h3>The mechanism</h3>
+        <p>Milestones, options, contingent payments and royalties are risk-allocation instruments. They allow the buyer to reserve strategic access while deferring capital until technical, regulatory or commercial uncertainty resolves.</p>
+        <p><strong>BD implication:</strong> Separate <strong>headline value</strong>, <strong>committed capital</strong>, <strong>near-term contingent capital</strong> and <strong>long-dated success payments</strong>. Investment committees should not compare headline values without normalizing that architecture.</p>
+        <p><strong>PharmaSignal Lens:</strong> Decision Quality / Capital-at-Risk<br/>
+        <strong>PharmaSignal case:</strong> the Novartis–BoomRay analysis showed why a large ceiling can coexist with limited preclinical commitment.</p>
+      </div>
+
+      <div id="trend-04">
+        <h2>04 · Earlier-stage partnering moved risk management into the contract</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> BCG reported a major increase in the share of licensing value attached to Phase I and Phase II assets compared with 2024. Goodwin found that <strong>17% of analysed deals included an opt-in</strong>, with options the predominant mechanism. Cross-border legal advisers also reported increasing use of options, staged development obligations, target-selection gates and other mechanisms to preserve flexibility before full commitment.
+        </div>
+        <h3>The mechanism</h3>
+        <p>When evidence maturity is lower, more of the economic and operating logic has to sit inside the deal structure. Development milestones, option exercises, decision gates, staged handoffs and reversion rights become substitutes for information the parties do not yet have.</p>
+        <p><strong>BD implication:</strong> Evaluate early-stage opportunities twice: first for scientific attractiveness, then for whether the contract gives both parties enough flexibility to respond when the original development assumptions change.</p>
+        <p><strong>PharmaSignal Lens:</strong> Evidence Maturity Gap + Governance Debt</p>
+      </div>
+
+      <div id="trend-05">
+        <h2>05 · Single-asset licensing expanded into portfolio and platform relationships</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> IQVIA highlighted a series of large multi-programme cross-border alliances: AstraZeneca–CSPC spanning eight programmes, BMS–Hengrui spanning 13 early-stage programmes, and Pfizer–Innovent spanning 12 oncology programmes. Frost &amp; Sullivan similarly described a shift from single-asset licences toward longer-term strategic partnerships across multiple assets and technology platforms.
+        </div>
+        <h3>The mechanism</h3>
+        <p>A portfolio alliance creates option value on both sides. The buyer secures repeated access to an innovation engine without acquiring the whole company. The originator converts one negotiation into a longer-duration commercial relationship while retaining other rights and programmes.</p>
+        <p><strong>BD implication:</strong> Do not evaluate an amendment or additional programme as a standalone licence. Test how it changes the economics, governance load and strategic dependency of the wider relationship.</p>
+        <p><strong>PharmaSignal Lens:</strong> Governance Debt + Portfolio Architecture<br/>
+        <strong>PharmaSignal case:</strong> the RemeGen–Vor Bio amendment illustrates how a new asset can change both asset-specific economics and the aggregate relationship.</p>
+      </div>
+
+      <div id="trend-06">
+        <h2>06 · Territory became an operating architecture—not just a geography</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> Worldwide licences remain common, but legal analyses of 2026 partnering activity emphasize that territory-split structures require more complex allocation of development obligations, regulatory strategy, governance, manufacturing and supply, commercialization economics and reversion rights. The growth of China-to-global and ex-China structures has made these handoffs particularly visible.
+        </div>
+        <h3>The mechanism</h3>
+        <p>A territorial boundary does not automatically define an execution boundary. One party may retain development responsibility through a clinical milestone; another may own registration; manufacturing may sit under a separate supply agreement; localization may occur years later; and market access can depend on a local institutional partner.</p>
+        <p><strong>BD implication:</strong> Every territorial licence should be translated into a responsibility map covering development, regulatory, CMC/supply, pricing/access, commercialization, governance and data transfer.</p>
+        <p><strong>PharmaSignal Lens:</strong> Route-to-Market Friction + Execution Deficit<br/>
+        <strong>PharmaSignal cases:</strong> Hengrui–Novo, HUTCHMED–GSK, Shilpa–SPIMACO and Biocon–Bahiafarma each show different ways territory and execution can diverge.</p>
+      </div>
+
+      <div id="trend-07">
+        <h2>07 · Execution capability became part of the deal thesis</h2>
+        <div class="my-4 p-4 border border-brand-gold/35 bg-brand-gold-light/15 text-sm">
+          <strong>Evidence:</strong> McKinsey’s 2026 life-sciences deal outlook identified execution capabilities as an increasingly important differentiator and emphasized repeatable governance and integration playbooks. Cooley’s cross-border partnering work similarly argued that success increasingly depends on execution as transactions become faster, more international and more structurally complex. BCG also highlighted rising manufacturing complexity across advanced modalities and larger-population therapies.
+        </div>
+        <h3>The mechanism</h3>
+        <p>Licensing transfers obligations as well as rights. Regulatory filings, clinical development, CMC scale-up, supply, market access, commercialization and governance all require specific capabilities. A large partner can therefore be the wrong partner if its strengths do not match the responsibilities transferred.</p>
+        <p><strong>BD implication:</strong> Score partners against the work the deal requires—not against company size. The right question is not “Who is strongest overall?” but “Who is proven at the obligations that determine value in this transaction?”</p>
+        <p><strong>PharmaSignal Lens:</strong> Partner Capability Gap + Execution Deficit<br/>
+        <strong>PharmaSignal Explainer:</strong> <em>The Biggest Partner Is Not Always the Best Partner</em>.</p>
+      </div>
+
+      <div id="meta-trend-2026">
+        <h2>The 2026 meta-trend</h2>
+        <blockquote>
+          <p><strong>Deal quality is moving from “what is being licensed?” toward “how is uncertainty and execution allocated?”</strong></p>
+        </blockquote>
+        <p>China-origin sourcing, milestone-heavy economics, earlier-stage partnerships, platform alliances and territory splits can look like separate trends. They are connected by the same mechanism: biopharma is trying to access innovation faster while avoiding the cost of owning every uncertainty from day one.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Core question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Asset</strong></td>
+              <td>Is the science and commercial opportunity attractive?</td>
+            </tr>
+            <tr>
+              <td><strong>Economics</strong></td>
+              <td>What capital is actually committed, and what remains contingent?</td>
+            </tr>
+            <tr>
+              <td><strong>Architecture</strong></td>
+              <td>Who owns which rights, decisions and responsibilities—and when?</td>
+            </tr>
+            <tr>
+              <td><strong>Execution</strong></td>
+              <td>Can each party perform the obligations that determine realized value?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="watch-2027">
+        <h2>What to watch in 2027</h2>
+        <ul>
+          <li><strong>China-origin licensing:</strong> does it remain above half of high-upfront big-pharma transactions?</li>
+          <li><strong>Portfolio/platform relationships:</strong> do they continue expanding relative to one-asset structures?</li>
+          <li><strong>Execution diligence:</strong> do CMC/supply, regulatory handoffs, governance and partner capability move earlier into valuation and approval?</li>
+        </ul>
+      </div>
+
+      <div id="principle-2026">
+        <h2>PharmaSignal principle</h2>
+        <blockquote>
+          <p><strong>“The more flexible the deal becomes, the more explicit its operating architecture must become.”</strong></p>
+        </blockquote>
+      </div>
+
+      <div id="sources-2026">
+        <h2>Sources</h2>
+        <ol>
+          <li><strong>J.P. Morgan / DealForma — Q3 2026 Biopharma Licensing and Venture Report.</strong><br/><a href="https://www.jpmorgan.com/content/dam/jpmorgan/documents/cb/insights/outlook/jpm-biopharma-deck-q3-2026.pdf" target="_blank" rel="noopener noreferrer">J.P. Morgan Q3 2026 report</a></li>
+          <li><strong>J.P. Morgan — Biopharma and medtech activity in Q3 2026.</strong><br/><a href="https://www.jpmorgan.com/insights/markets-and-economy/outlook/biopharma-medtech-deal-reports" target="_blank" rel="noopener noreferrer">J.P. Morgan deal reports</a></li>
+          <li><strong>IQVIA — Biopharma M&amp;A: Mid-year 2026 update.</strong><br/><a href="https://www.iqvia.com/locations/emea/blogs/2026/07/biopharma-ma-mid-year-2026-update" target="_blank" rel="noopener noreferrer">IQVIA mid-year update</a></li>
+          <li><strong>Boston Consulting Group — Biopharma Trends 2026.</strong><br/><a href="https://www.bcg.com/publications/2026/reimagining-business-models-biopharma-trends" target="_blank" rel="noopener noreferrer">BCG Biopharma Trends 2026</a></li>
+          <li><strong>McKinsey — Life sciences: Dealmaking gains momentum as strategic pressures intensify.</strong><br/><a href="https://www.mckinsey.com/capabilities/m-and-a/our-insights/life-sciences-dealmaking-gains-momentum-as-strategic-pressures-intensify" target="_blank" rel="noopener noreferrer">McKinsey 2026 dealmaking</a></li>
+          <li><strong>EY — 2026 Firepower report.</strong><br/><a href="https://www.ey.com/en_pk/firepower-report" target="_blank" rel="noopener noreferrer">EY Firepower 2026</a></li>
+          <li><strong>Goodwin — 2025 Year in Review: Life Sciences Licensing &amp; Collaboration Deals.</strong><br/><a href="https://www.goodwinlaw.com/en/insights/publications/2026/03/insights-lifesciences-2025-yir-life-sciences-licensing-collaboration-deals" target="_blank" rel="noopener noreferrer">Goodwin licensing review</a></li>
+          <li><strong>Goodwin — Top 10 Issues in Cross-Border Life Sciences Transactions.</strong><br/><a href="https://www.goodwinlaw.com/en/insights/publications/2026/01/insights-lifesciences-top-10-issues-in-cross-border" target="_blank" rel="noopener noreferrer">Goodwin cross-border issues</a></li>
+          <li><strong>Cooley — Key Trends and Considerations in Cross-Border Life Sciences Partnering/Licensing.</strong><br/><a href="https://www.cooley.com/news/insight/2025/2026-03-17-key-trends-and-considerations-in-cross-border-life-sciences-partnering-licensing" target="_blank" rel="noopener noreferrer">Cooley cross-border trends</a></li>
+          <li><strong>Mills &amp; Reeve — Trends in life sciences licensing and partnering.</strong><br/><a href="https://www.mills-reeve.com/publications/trends-in-life-sciences-licensing-and-partnering/" target="_blank" rel="noopener noreferrer">Mills &amp; Reeve partnering trends</a></li>
+        </ol>
+        <p><strong>Editorial note:</strong> Statistics reflect each source’s own universe and cut-off date and should not be combined as if all datasets use identical definitions. They are used here to validate recurring structural direction, not to imply one unified global deal count.</p>
+      </div>
+    `
+  },
+  {
     id: 'biggest-partner-not-always-best-partner',
     category: 'PARTNER STRATEGY & EXECUTION',
     title: 'The Biggest Partner Is Not Always the Best Partner',

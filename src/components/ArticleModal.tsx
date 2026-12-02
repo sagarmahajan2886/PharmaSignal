@@ -101,7 +101,7 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
   const hasSidebarContent = Boolean(
     article.isDealSignal 
       ? (article.assetClass || article.mechanism) 
-      : ['the-approval-gap', 'execution-deficit', 'opportunity-creation-processing', 'biggest-partner-not-always-best-partner'].includes(article.id)
+      : ['the-approval-gap', 'execution-deficit', 'opportunity-creation-processing', 'biggest-partner-not-always-best-partner', '7-pharma-bd-trends-that-defined-2026'].includes(article.id)
   );
 
   const renderSourceBlock = () => {
@@ -480,6 +480,33 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                           >
                             04. Practical BD Diligence
                           </button>
+                        </>
+                      ) : article.id === '7-pharma-bd-trends-that-defined-2026' ? (
+                        <>
+                          {[
+                            { id: 'executive-read', label: 'Executive Read' },
+                            { id: 'selection-criteria', label: 'Selection Criteria' },
+                            { id: 'trend-01', label: '01. China Pipeline Source' },
+                            { id: 'trend-02', label: '02. Fewer, Larger Bets' },
+                            { id: 'trend-03', label: '03. ~6% Upfront Ratio' },
+                            { id: 'trend-04', label: '04. Earlier Risk Gates' },
+                            { id: 'trend-05', label: '05. Portfolio Alliances' },
+                            { id: 'trend-06', label: '06. Territory Architecture' },
+                            { id: 'trend-07', label: '07. Execution Capability' },
+                            { id: 'meta-trend-2026', label: 'The 2026 Meta-Trend' },
+                            { id: 'watch-2027', label: 'What to Watch in 2027' },
+                            { id: 'sources-2026', label: 'Sources & Editorial Note' },
+                          ].map((sec) => (
+                            <button
+                              key={sec.id}
+                              onClick={() => scrollToId(sec.id)}
+                              className={`w-full text-left font-sans text-[11px] py-1 px-2 hover:bg-brand-gold/10 hover:text-brand-gold border-l-2 border-transparent hover:border-brand-gold transition-all cursor-pointer ${
+                                darkMode ? 'text-white/70' : 'text-brand-primary'
+                              }`}
+                            >
+                              {sec.label}
+                            </button>
+                          ))}
                         </>
                       ) : null}
                     </div>

@@ -1,5 +1,76 @@
 import { Article } from '../types';
 
+export interface CustomCarouselSlide {
+  kicker: string;
+  headline: string;
+  body: string;
+  highlightLabel?: string;
+  highlightText?: string;
+  ctaLine?: string;
+  cadenceLine?: string;
+  isCover?: boolean;
+  isClosing?: boolean;
+}
+
+export interface BroadsheetMetricCard {
+  stat: string;
+  lead: string;
+  detail: string;
+}
+
+export interface BroadsheetBulletItem {
+  lead?: string;
+  text: string;
+}
+
+export interface BroadsheetDeckData {
+  slide1: {
+    kicker: string;
+    headline: string;
+    contextLine: string;
+    points: BroadsheetBulletItem[];
+    footerLeft: string;
+    footerRight: string;
+  };
+  slide2: {
+    kicker: string;
+    headlineDark: string;
+    headlineAccent: string;
+    subhead: string;
+    section1Tag: string;
+    section1Title: string;
+    metrics: [BroadsheetMetricCard, BroadsheetMetricCard, BroadsheetMetricCard];
+    section2Label: string;
+    spotlightStat: string;
+    spotlightBefore: string;
+    spotlightGold: string;
+    spotlightAfter: string;
+    proofBullets: BroadsheetBulletItem[];
+    closingDark: string;
+    closingAccent: string;
+    sourcesNote: string;
+  };
+  slide3: {
+    kicker: string;
+    headlineDark: string;
+    headlineAccent: string;
+    valueHeader: string;
+    valuePoints: string[];
+    riskHeader: string;
+    riskPoints: string[];
+    decisionUseCase: string;
+  };
+  slide4: {
+    kicker: string;
+    quote: string;
+    checklistHeader: string;
+    checkpoints: string[];
+    ctaLabel: string;
+    canonicalUrl: string;
+    cadenceLine: string;
+  };
+}
+
 export interface DealSlideData {
   slide1: {
     counterparties: {
@@ -34,7 +105,11 @@ export interface DealSlideData {
     ctaText: string;
     canonicalUrl: string;
   };
+  broadsheet?: BroadsheetDeckData;
   linkedInPost: string;
+  customSlides?: CustomCarouselSlide[];
+  linkedInPoll?: string;
+  decisionBriefEmail?: string;
 }
 
 // Canonical production origin
@@ -45,8 +120,171 @@ export function getCanonicalUrl(article: Article): string {
   return `${CANONICAL_ORIGIN}/${prefix}/${article.id}`;
 }
 
-// Tailored intelligence records for known Deal Signals
+// Tailored intelligence records for known Deal Signals and Strategic Explainers
 const DEAL_SPECIFIC_INTELLIGENCE: Record<string, Partial<DealSlideData>> = {
+  '7-pharma-bd-trends-that-defined-2026': {
+    slide1: {
+      counterparties: {
+        originator: 'GLOBAL PHARMA & BIOTECH',
+        partner: 'CROSS-BORDER ECOSYSTEMS',
+        relationshipLabel: '2026 ANNUAL REVIEW',
+        accessLabel: 'RISK · RIGHTS · EXECUTION ARCHITECTURE',
+        tag: 'ANNUAL REVIEW · 2026'
+      },
+      headline: '7 Pharma BD Trends That Defined 2026',
+      metrics: [
+        { label: 'CHINA SHARE ($50M+)', val: '51% of Deals (Q3 2026)' },
+        { label: 'ANNOUNCED R&D VALUE', val: '$221.1B (Through Q3)' },
+        { label: 'UPFRONT SHARE', val: '~6% Cash vs. Biobucks' }
+      ],
+      summary: 'The year’s most important dealmaking shifts were not simply about where capital moved. They changed how risk, rights, optionality and execution responsibility were allocated.'
+    },
+    slide2: {
+      title: '2026 DEAL ARCHITECTURE BLUEPRINT',
+      subtitle: '7 Structural Shifts Driving Value & Risk',
+      takeaways: [
+        'China-origin assets, selective $221.1B bets, and ~6% upfront cash ratios reshaped capital commitment.',
+        'Options, multi-program portfolio deals, territory operating maps, and partner capability defined execution.'
+      ],
+      diagramLabel: '2026 Deal Architecture Blueprint'
+    },
+    slide3: {
+      mechanismTitle: 'Deal Architecture Over Asset-Only Evaluation',
+      mechanismSummary: 'Biopharma is trying to access innovation faster while avoiding the cost of owning every uncertainty from day one.',
+      valueHeader: 'CORE STRUCTURAL SHIFTS',
+      valuePoints: [
+        '51% of $50M+ upfront big-pharma deals originated in China (65% of upfront capital)',
+        'Multi-asset alliances expanded (AstraZeneca–CSPC 8, BMS–Hengrui 13, Pfizer–Innovent 12)',
+        '17% of analysed deals included an opt-in mechanism and staged gates'
+      ],
+      frictionHeader: 'VALUE LEAKAGE INTERFACES',
+      frictionPoints: [
+        'Headline biobucks masking ~6% upfront committed capital-at-risk',
+        'Territorial boundaries mismatched against regulatory, CMC, and supply handoffs',
+        'Partner scale treated as proxy instead of transaction-specific capability'
+      ],
+      decisionContext: 'Evaluate every 2027 transaction across four explicit layers: Asset, Economics, Architecture, and Execution.'
+    },
+    slide4: {
+      quote: 'The more flexible the deal becomes, the more explicit its operating architecture must become.',
+      checkpoints: [
+        'Separate headline value, committed capital, and long-dated contingent payments.',
+        'Translate territory splits into an explicit development, CMC, and supply responsibility map.',
+        'Score partners against proven capability for the obligations driving value.'
+      ],
+      ctaText: 'Read the full 2026 Annual Review on PharmaSignal:',
+      canonicalUrl: `${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026`
+    },
+    customSlides: [
+      {
+        kicker: 'ANNUAL REVIEW · 2026',
+        headline: '7 Pharma BD Trends That Defined 2026',
+        body: 'The biggest change was not where capital moved. It was how risk, rights and execution moved into the deal structure.',
+        highlightLabel: '2026 THESIS',
+        highlightText: 'Risk, rights & execution responsibility moved inside the contract architecture.',
+        isCover: true
+      },
+      {
+        kicker: 'TREND 01 · PIPELINE ORIGINATION',
+        headline: '01 · CHINA BECAME A CORE PIPELINE SOURCE',
+        body: '51% of global big-pharma licensing deals with $50M+ upfront were China-origin through Q3 2026 (up from 39% in 2025). Chinese biopharma companies received 65% of upfront capital across those transactions.',
+        highlightLabel: 'MECHANISM',
+        highlightText: 'Speed + differentiated assets + global competition.'
+      },
+      {
+        kicker: 'TREND 02 · CAPITAL CONCENTRATION',
+        headline: '02 · FEWER BETS. BIGGER STRATEGIC CONSEQUENCES.',
+        body: 'Capital concentrated around differentiated assets and platforms that can change portfolio position, with $221.1B in announced biopharma licensing R&D value through Q3 2026.',
+        highlightLabel: 'BD QUESTION',
+        highlightText: 'Does the asset change portfolio position—not just clear a standalone hurdle rate?'
+      },
+      {
+        kicker: 'TREND 03 · CAPITAL STRUCTURE',
+        headline: '03 · HEADLINE VALUE ≠ COMMITTED CAPITAL',
+        body: 'Upfront cash was only ~6% of announced biopharma licensing R&D value through Q3 2026.',
+        highlightLabel: 'BD QUESTION',
+        highlightText: 'What capital is actually at risk before the next technical or regulatory value inflection?'
+      },
+      {
+        kicker: 'TREND 04 · RISK ALLOCATION',
+        headline: '04 · EARLIER PARTNERING MOVED RISK INTO THE CONTRACT',
+        body: 'Options, staged handoffs, development milestones and decision gates increasingly substitute for clinical and commercial evidence that does not yet exist (17% of analysed deals included an opt-in).',
+        highlightLabel: 'PHARMASIGNAL LENS',
+        highlightText: 'Evidence Maturity Gap + Governance Debt.'
+      },
+      {
+        kicker: 'TREND 05 · PORTFOLIO ARCHITECTURE',
+        headline: '05 · ONE-ASSET DEALS BECAME PORTFOLIO RELATIONSHIPS',
+        body: 'Multi-program alliances—such as AstraZeneca–CSPC (8), Pfizer–Innovent (12), and BMS–Hengrui (13)—create optionality, but also portfolio-level governance and aggregate economics.',
+        highlightLabel: 'BD CHECK',
+        highlightText: 'Test how amendments reshape shared economics and relationship dependency.'
+      },
+      {
+        kicker: 'TREND 06 · TERRITORIAL BOUNDARIES',
+        headline: '06 · TERRITORY BECAME AN OPERATING ARCHITECTURE',
+        body: 'Rights, development, regulatory filings, manufacturing supply and commercialization can cross the geographic boundary at different times.',
+        highlightLabel: 'RESPONSIBILITY MAP',
+        highlightText: 'Map development, reg, CMC/supply, access and data transfer across every boundary.'
+      },
+      {
+        kicker: 'TREND 07 · PARTNER DILIGENCE',
+        headline: '07 · PARTNER CAPABILITY BECAME PART OF THE DEAL THESIS',
+        body: 'Do not select the strongest partner overall. Select the partner proven at the obligations that determine value.',
+        highlightLabel: 'PHARMASIGNAL LENS',
+        highlightText: 'Partner Capability Gap + Execution Deficit.'
+      },
+      {
+        kicker: 'THE 2026 PHARMASIGNAL PRINCIPLE',
+        headline: '“The more flexible the deal becomes, the more explicit its operating architecture must become.”',
+        body: 'Deal quality is moving from “what is being licensed?” toward “how is uncertainty and execution allocated?”',
+        ctaLine: 'Read the full Annual Review → PharmaSignal.com/explainers/7-pharma-bd-trends-that-defined-2026',
+        cadenceLine: 'Get the PharmaSignal Decision Brief — every two weeks.',
+        isClosing: true
+      }
+    ],
+    linkedInPost: `2026 changed pharma BD in a way that headline deal values do not fully show.
+
+China became a core source of global pipeline innovation. Capital concentrated into fewer, more consequential bets. Earlier-stage assets were wrapped in more milestones, options and staged handoffs. Single-asset licences expanded into portfolio relationships. And territory increasingly became a map of execution responsibility—not only geography.
+
+Across the seven trends, one mechanism repeats:
+
+Pharma is trying to access innovation faster without owning every uncertainty from day one.
+
+That creates more flexible transactions. It also creates more interfaces where value can leak.
+
+7 Pharma BD Trends That Defined 2026
+
+Read the full Annual Review on PharmaSignal:
+${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026
+
+Get the PharmaSignal Decision Brief — every two weeks.
+
+#PharmaBD #Licensing #PharmaSignal`,
+    linkedInPoll: `POLL QUESTION:
+Which 2026 shift will matter most to pharma BD teams in 2027?
+
+OPTIONS:
+1. China as a core innovation source
+2. Milestone-heavy / staged economics
+3. Portfolio & platform partnerships
+4. Execution capability in partner selection
+
+FOLLOW-UP PLAN:
+Publish PharmaSignal’s answer 24–48 hours later and link back to the full Annual Review:
+${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026`,
+    decisionBriefEmail: `Subject: 7 Pharma BD Trends That Defined 2026
+Preheader: The year’s biggest shift was not deal volume. It was how risk, rights and execution moved into the structure.
+
+2026 produced larger licensing headlines, but the more important change happened underneath them.
+
+China became central to global sourcing. Earlier-stage assets pushed more uncertainty into milestones and options. Multi-program partnerships created portfolio-level economics. Territory splits became operational handoffs. And partner capability became increasingly inseparable from asset value.
+
+This edition of the PharmaSignal Decision Brief distils the seven shifts that most changed how BD teams should evaluate opportunities—and the mechanisms likely to remain relevant in 2027.
+
+Read the 2026 Annual Review → ${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026
+
+Get the PharmaSignal Decision Brief — every two weeks.`
+  },
   'remegen-vor-bio-rc298-portfolio-amendment': {
     slide1: {
       counterparties: {
@@ -111,9 +349,88 @@ The approximately $56 million upfront also needs separation: $10 million cash pl
 
 PharmaSignal’s read: portfolio amendments should be evaluated as both an asset plan and a relationship change. The key questions are the handoff test, shared-development accountability and how aggregate economics work when products progress differently.
 
-Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/remegen-vor-bio-rc298-portfolio-amendment
+Read the full Deal Signal and subscribe for pharma BD decision intelligence: https://pharmasignal.com/deal-signals/remegen-vor-bio-rc298-portfolio-amendment
 
-#PharmaBD #Licensing #PharmaSignal`
+#PharmaBD #Licensing #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 12 NOV 2026',
+        headline: 'Adding an asset to an existing licence rewires the whole deal',
+        contextLine: 'RemeGen & Vor Bio — RC298 Amended & Restated Licence (Vor Bio Form 8-K)',
+        points: [
+          {
+            lead: 'Pipeline entry inside an existing frame:',
+            text: 'IND-enabling dual BAFF/APRIL inhibitor RC298 joins the 2025 telitacicept ex-Greater China alliance.'
+          },
+          {
+            lead: 'Handoff moves; territory stays fixed:',
+            text: 'RemeGen leads preclinical and China Phase 1 before Vor Bio assumes ex-China development and commercialization.'
+          },
+          {
+            lead: 'Two economic layers operate at once:',
+            text: 'RC298 carries up to $300M in own milestones while sales tiers span aggregate portfolio net sales.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'REMEGEN & VOR BIO · PORTFOLIO AMENDMENT',
+        headlineDark: 'New asset, same map.',
+        headlineAccent: 'Two economic layers.',
+        subhead: 'Why adding IND-enabling RC298 changes both asset milestones and aggregate portfolio obligations.',
+        section1Tag: 'ECONOMICS',
+        section1Title: 'ASSET CONSIDERATION VS. PORTFOLIO EXPOSURE',
+        metrics: [
+          { stat: '$10M', lead: 'Cash upfront', detail: 'Hard cash within ~$56M headline consideration' },
+          { stat: '~$46M', lead: 'Pre-funded warrants', detail: '2.3M shares priced at 11 Nov close—not fixed cash' },
+          { stat: '$300M', lead: 'RC298 milestones', detail: 'Includes $20M initial dev & tech-transfer tranche' }
+        ],
+        section2Label: 'STAGE HANDOFF & PORTFOLIO PERIMETER',
+        spotlightStat: 'Phase 1',
+        spotlightBefore: 'RemeGen runs China preclinical & Phase 1; Vor Bio takes ex-China control ',
+        spotlightGold: 'after Phase 1 handoff',
+        spotlightAfter: ' while sales royalties remain portfolio-wide.',
+        proofBullets: [
+          { lead: 'Territory unchanged:', text: 'Vor Bio holds ex-Greater China; RemeGen keeps reciprocal Greater China rights.' },
+          { lead: 'Aggregate royalty base:', text: 'Existing sales milestones and royalties aggregate across all licensed products.' }
+        ],
+        closingDark: 'Portfolio amendments need two tests:',
+        closingAccent: 'the asset handoff and the aggregate economics.',
+        sourcesNote: 'Sources: Vor Bio SEC Form 8-K & release (12 Nov 2026); RemeGen filing (13 Nov 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · REMEGEN & VOR BIO',
+        headlineDark: 'Stable geography.',
+        headlineAccent: 'Open handoff & tier mechanics.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          'Avoids renegotiating Greater China vs. ex-China boundaries',
+          'Separates $10M cash from ~$46M equity-linked warrant value',
+          'Captures follow-on BAFF/APRIL asset with $20M early transfer tranche'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Objective Phase 1 data, CMC & tech-transfer exit criteria undisclosed',
+          'Shared early-stage budgets and JDC voting mechanics remain open',
+          'Cross-product royalty stacking and staggered-launch tier rules'
+        ],
+        decisionUseCase: 'Evaluate amendments twice: as a standalone asset plan and as a shift to aggregate relationship economics.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'A portfolio amendment should define the new asset’s handoff while showing which economics remain shared across the wider relationship.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'Which objective data, CMC and regulatory gates trigger the post-Phase 1 handoff?',
+          'How are shared budgets and decision rights governed while both teams contribute early?',
+          'How do aggregate sales tiers behave if one product stalls or is sublicensed?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/remegen-vor-bio-rc298-portfolio-amendment`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
   },
   'synact-hipolabor-brazil-dengue-shared-economics': {
     slide1: {
@@ -179,9 +496,88 @@ PharmaSignal’s read is that the economics are aligned at headline level—shar
 
 For BD teams, “50/50” is the start of diligence, not the end. What exactly is shared, which costs enter the calculation, and who owns each delivery decision?
 
-Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/synact-hipolabor-brazil-dengue-shared-economics
+Read the full Deal Signal and subscribe for pharma BD decision intelligence: https://pharmasignal.com/deal-signals/synact-hipolabor-brazil-dengue-shared-economics
 
-#PharmaBD #Licensing #PharmaSignal`
+#PharmaBD #Licensing #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 27 OCT 2026',
+        headline: '50/50 does not mean the whole asset is shared',
+        contextLine: 'SynAct Pharma & Hipolabor — Resomelagon Brazil Dengue Co-Dev Agreement',
+        points: [
+          {
+            lead: 'Tight indication-territory box:',
+            text: 'Equal cost and profit sharing applies strictly to resomelagon for dengue in Brazil.'
+          },
+          {
+            lead: 'Global optionality preserved:',
+            text: 'SynAct retains full control across all other indications and international territories.'
+          },
+          {
+            lead: 'Next contract still pending:',
+            text: 'Manufacturing and packaging remain subject to negotiating a separate supply agreement.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'SYNACT PHARMA & HIPOLABOR · SHARED ECONOMICS',
+        headlineDark: 'One defined boundary.',
+        headlineAccent: 'Not a blanket split.',
+        subhead: 'Equal development exposure and commercial profit share sit strictly inside Brazil dengue.',
+        section1Tag: 'SPLIT',
+        section1Title: 'BOUNDED BRAZIL DENGUE ECONOMICS',
+        metrics: [
+          { stat: '50 / 50', lead: 'Development costs', detail: 'Shared equally for Brazil regulatory approval' },
+          { stat: '50 / 50', lead: 'Commercial profit', detail: 'Equal profit split inside Brazil dengue licence' },
+          { stat: '$200M', lead: 'Net sales trigger', detail: 'Cumulative net sales threshold for added milestones' }
+        ],
+        section2Label: 'RETAINED CONTROL & SUPPLY CARVE-OUT',
+        spotlightStat: '1 Scope',
+        spotlightBefore: 'Broader resomelagon rights stay with SynAct, while ',
+        spotlightGold: 'manufacturing & packaging',
+        spotlightAfter: ' require a separate supply contract.',
+        proofBullets: [
+          { lead: 'Aligned incentives:', text: 'Both partners share approval investment and commercial outcome.' },
+          { lead: 'No asset giveaway:', text: 'SynAct keeps unencumbered global partnering optionality.' }
+        ],
+        closingDark: '50/50 is the start of diligence:',
+        closingAccent: 'profit scope and supply terms decide who keeps value.',
+        sourcesNote: 'Sources: SynAct Pharma announcement (27 Oct 2026); term sheet disclosure (19 Aug 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · SYNACT & HIPOLABOR',
+        headlineDark: 'Clear perimeter.',
+        headlineAccent: 'Three open operating definitions.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          'Pairs local Brazilian regulatory & distribution reach with originator IP',
+          'Shares clinical outlay equally while exploring non-dilutive funding',
+          'Protects ex-Brazil & non-dengue asset value for global partnering'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Net-profit definition and budget-approval governance undisclosed',
+          'Brazilian registration & filing ownership not publicly allocated',
+          'Future supply transfer price could reshape the shared profit pool'
+        ],
+        decisionUseCase: 'Shared economics work best when the same scope governs costs, profits, regulatory ownership and supply terms.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Shared economics are credible only when their scope, cost base and delivery accountability are defined together.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'Which R&D, launch and overhead costs sit above or below the 50/50 profit line?',
+          'Who holds the Brazilian registration and final regulatory filing accountability?',
+          'How will transfer pricing in the future supply agreement affect the profit pool?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/synact-hipolabor-brazil-dengue-shared-economics`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
   },
   'ocugen-roots-ocu400-mena-execution': {
     slide1: {
@@ -250,9 +646,88 @@ PharmaSignal’s read: the deal gives each partner an area of accountability. Th
 
 For BD leaders, the question is not only whether duties are allocated. Are the handoffs workable?
 
-Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/ocugen-roots-ocu400-mena-execution
+Read the full Deal Signal and subscribe for pharma BD decision intelligence: https://pharmasignal.com/deal-signals/ocugen-roots-ocu400-mena-execution
 
-#PharmaBD #Licensing #PharmaSignal`
+#PharmaBD #Licensing #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 14 OCT 2026',
+        headline: 'Regional licences need operating boundaries, not only country maps',
+        contextLine: 'Ocugen & Roots Pharmaceutical — OCU400 Exclusive MENA Licence (Form 8-K)',
+        points: [
+          {
+            lead: 'Local execution stays in-region:',
+            text: 'Roots holds sole control over MENA regulatory submissions, authority talks and commercialization.'
+          },
+          {
+            lead: 'Global controls stay centralized:',
+            text: 'Ocugen retains the global safety database and manufactures commercial gene-therapy supply.'
+          },
+          {
+            lead: 'Participation tracks commercial volume:',
+            text: 'Modest near-term fees pair with up to $255M in sales milestones and a 22% net sales royalty.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'OCUGEN & ROOTS · REGIONAL OPERATING SPLIT',
+        headlineDark: 'Local regulatory control.',
+        headlineAccent: 'Global product custody.',
+        subhead: 'Separating regional commercialization from centralized safety governance and gene-therapy supply.',
+        section1Tag: 'ECONOMICS',
+        section1Title: 'BACKLOADED TO TERRITORIAL NET SALES',
+        metrics: [
+          { stat: '22%', lead: 'Net sales royalty', detail: 'Continuing share on Roots’ territorial revenues' },
+          { stat: '$4M', lead: 'Upfront + reg cap', detail: 'Combined cap for upfront & early reg milestones' },
+          { stat: '$255M', lead: 'Sales milestones', detail: 'Contingent on MENA commercial scale-up' }
+        ],
+        section2Label: 'CONTROL ARCHITECTURE',
+        spotlightStat: 'Global / Local',
+        spotlightBefore: 'Roots leads regional filings and launch, while Ocugen owns the ',
+        spotlightGold: 'safety database & supply',
+        spotlightAfter: ' across the licensed MENA footprint.',
+        proofBullets: [
+          { lead: 'Explicit diligence covenant:', text: 'Roots accepts commercially reasonable efforts across dev & approval.' },
+          { lead: 'Two-stream participation:', text: '22% royalty plus separate commercial supply revenue.' }
+        ],
+        closingDark: 'Clear role allocation is step one;',
+        closingAccent: 'workable safety and supply handoffs decide execution.',
+        sourcesNote: 'Sources: Ocugen SEC Form 8-K (15 Oct 2026); joint licence release (14 Oct 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · OCUGEN & ROOTS',
+        headlineDark: 'Clean split of duties.',
+        headlineAccent: 'Supply & country scope untested.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          'Assigns sole local authority accountability to a regional partner',
+          'Protects global safety & vector CMC integrity with originator',
+          'Aligns upside via 22% net sales royalty and $255M sales triggers'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Exact list of covered MENA countries remains undisclosed in 8-K',
+          'Commercial supply pricing, batch capacity & SLAs not public',
+          'Remedies for missed country launch timelines require contract checks'
+        ],
+        decisionUseCase: 'Separate local regulatory execution from global safety & supply custody—then lock down SLA and quality handoffs.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Good regional licences separate local execution from global product control—and make the handoffs between them workable.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'Which safety and label changes require originator consent across borders?',
+          'Do supply SLAs lock in forecasting, batch release and disruption remedies?',
+          'Which named countries carry binding launch clocks and step-in rights?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/ocugen-roots-ocu400-mena-execution`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
   },
   'hengrui-novo-hrs1596-territorial-boundary': {
     slide1: {
@@ -321,9 +796,88 @@ PharmaSignal’s read: the licence clearly allocates ex-China control, but the p
 
 For BD teams, the question is not only where rights stop. It is which product decisions must still cross the boundary—and under whose rules.
 
-Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/hengrui-novo-hrs1596-territorial-boundary
+Read the full Deal Signal and subscribe for pharma BD decision intelligence: https://pharmasignal.com/deal-signals/hengrui-novo-hrs1596-territorial-boundary
 
-#PharmaBD #Licensing #PharmaSignal`
+#PharmaBD #Licensing #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 02 OCT 2026',
+        headline: 'The territory split locks in before Phase I even starts',
+        contextLine: 'Hengrui Pharma & Novo Nordisk — Oral GLP-1/GIP HRS-1596 Ex-China Licence',
+        points: [
+          {
+            lead: 'Full operating bundle to Novo:',
+            text: 'Exclusive global ex-Greater China development, manufacturing and commercialization rights.'
+          },
+          {
+            lead: 'Early clinical timing:',
+            text: 'Boundary is drawn at Phase I readiness, before formulation, dosing and CMC specifications mature.'
+          },
+          {
+            lead: 'High-conviction upfront capital:',
+            text: 'USD 300M cash upfront against up to USD 2.6B total potential value plus tiered royalties.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'HENGRUI & NOVO · EARLY TERRITORIAL BOUNDARY',
+        headlineDark: 'Clean map at signing.',
+        headlineAccent: 'Shared evidence challenge ahead.',
+        subhead: 'When ex-China rights transfer before Phase I, data and CMC choices still cross the border.',
+        section1Tag: 'ECONOMICS',
+        section1Title: 'PHASE I-READY ORAL INCRETIN TERMS',
+        metrics: [
+          { stat: '$300M', lead: 'Upfront payment', detail: 'Immediate committed cash for Phase I-ready asset' },
+          { stat: '$2.6B', lead: 'Milestone ceiling', detail: 'Aggregate dev, regulatory & sales potential' },
+          { stat: '1x / wk', lead: 'Oral GLP-1/GIP', detail: 'Hengrui cleared to start Phase I in China' }
+        ],
+        section2Label: 'PRE-MATURITY SPLIT ARCHITECTURE',
+        spotlightStat: 'Pre-Ph 1',
+        spotlightBefore: 'Novo takes full ex-China dev, CMC & launch control ',
+        spotlightGold: 'before clinical proof',
+        spotlightAfter: ', while Hengrui runs parallel China Phase I development.',
+        proofBullets: [
+          { lead: 'Bundled ex-China rights:', text: 'Dev, supply and commercial duties sit under one operator.' },
+          { lead: 'Strategic modality fit:', text: 'Aligns directly with Novo’s oral peptide cardiometabolic engine.' }
+        ],
+        closingDark: 'A territory map divides rights;',
+        closingAccent: 'data exchange and CMC rules protect asset value.',
+        sourcesNote: 'Sources: Hengrui Pharma release (29 Sep 2026); Novo Nordisk via GlobeNewswire.'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · HENGRUI & NOVO',
+        headlineDark: 'Strong partner fit.',
+        headlineAccent: 'Cross-border CMC & data gates open.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          'Avoids split dev/supply duties by bundling all 3 functions with Novo',
+          'Secures $300M upfront validation at Phase I readiness',
+          'Retains Greater China commercial upside for Hengrui'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Cross-territory clinical, safety & regulatory data sharing undisclosed',
+          'Global CMC comparability & formulation change authority undefined publicly',
+          'Milestone triggers and royalty rate tiers remain confidential'
+        ],
+        decisionUseCase: 'When carving out early-stage assets, codify data rights and CMC comparability rules alongside geographic maps.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'A territorial carve-out works only when the rights boundary is matched by clear rules for the evidence and product decisions that cross it.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'Does each party receive automatic regulatory access to the other’s Phase I data?',
+          'Who holds veto authority over global CMC specifications and formulation changes?',
+          'How are milestone clocks adjusted if one regional trial diverges or stalls?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/hengrui-novo-hrs1596-territorial-boundary`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
   },
   'shilpa-spimaco-mena-local-manufacturing': {
     slide1: {
@@ -615,7 +1169,86 @@ Good deal structuring gives each right, responsibility and future option a bound
 Read the complete analysis and transaction diagram on PharmaSignal:
 ${CANONICAL_ORIGIN}/deal-signals/hutchmed-gsk-deal-structure-hmpl-a830
 
-#PharmaBD #BiopharmaLicensing #Oncology #PharmaSignal`
+#PharmaBD #BiopharmaLicensing #Oncology #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 03 SEP 2026',
+        headline: 'One licensing agreement. Three independent deal boundaries.',
+        contextLine: 'HUTCHMED & GSK — KRAS-EGFR ATTC (HMPL-A830) Ex-China Licence',
+        points: [
+          {
+            lead: 'Boundary 1 — Geography:',
+            text: 'HUTCHMED retains Greater China; GSK receives exclusive ex-Greater China rights.'
+          },
+          {
+            lead: 'Boundary 2 — Stage handover:',
+            text: 'HUTCHMED leads global Phase I before GSK assumes ex-China late-stage development.'
+          },
+          {
+            lead: 'Boundary 3 — Platform access:',
+            text: 'GSK gets a single-asset ROFN rather than blanket access to the ATTC platform.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'HUTCHMED & GSK · BOUNDARY ARCHITECTURE',
+        headlineDark: 'Broader rights in one dimension,',
+        headlineAccent: 'without giving away the platform.',
+        subhead: 'How geography, clinical handover and future pipeline options are priced and fenced separately.',
+        section1Tag: 'ECONOMICS',
+        section1Title: 'HMPL-A830 EX-GREATER CHINA TERMS',
+        metrics: [
+          { stat: '$110M', lead: 'Upfront payment', detail: 'Committed cash at signing for ex-China rights' },
+          { stat: '$1.185B', lead: 'Milestone ceiling', detail: 'Development, regulatory & commercial tiers + royalties' },
+          { stat: '1-Asset', lead: 'ROFN fence', detail: 'Negotiating right on 1 earlier candidate—no platform sweep' }
+        ],
+        section2Label: 'STAGE-GATED CLINICAL TRANSFER',
+        spotlightStat: 'Ph 1 → GSK',
+        spotlightBefore: 'HUTCHMED retains domestic sovereignty and runs ',
+        spotlightGold: 'global Phase I execution',
+        spotlightAfter: ' before handing ex-China late-stage scale to GSK.',
+        proofBullets: [
+          { lead: 'Platform protected:', text: 'ROFN restricts partner optionality to a single follow-on asset.' },
+          { lead: 'Capability match:', text: 'Early translational speed stays with originator; global scale goes to GSK.' }
+        ],
+        closingDark: 'Good deal structuring fences each right',
+        closingAccent: 'to match partner capabilities—not bundle them.',
+        sourcesNote: 'Sources: HUTCHMED Press Release (03 Sep 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · HUTCHMED & GSK',
+        headlineDark: 'Three clean fences.',
+        headlineAccent: 'Governance sits under the surface.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          '$110M non-dilutive capital while preserving Greater China upside',
+          'Deploys GSK global oncology scale after Phase I de-risking',
+          'Prevents platform leakage via single-asset ROFN boundary'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Objective Phase I completion criteria for handover remain private',
+          'Cross-border CMC scale-up cost apportionment not disclosed',
+          'ROFN timing and deadlock mechanics require careful drafting'
+        ],
+        decisionUseCase: 'Deploy when originators want home-market sovereignty, Phase I leadership and strict limits on platform follow-on rights.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Good deal structuring gives each right, responsibility and future option a boundary that matches the partners’ capabilities and ambitions.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'Are Phase I completion and handover criteria objective and data-gated?',
+          'Does the ROFN clearly ring-fence one asset without blocking platform partnering?',
+          'How are global CMC scale-up and safety filing costs split across territories?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/hutchmed-gsk-deal-structure-hmpl-a830`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
   },
 
   'alvotech-lotus-selective-commercial-ownership': {
@@ -849,8 +1482,452 @@ Read the full analysis and transaction diagram on PharmaSignal:
 ${CANONICAL_ORIGIN}/deal-signals/roche-alnylam-rnai-expansion
 
 #PharmaBD #RNAi #CoCommercialization #PharmaSignal`
+  },
+  'biohaven-ono-mode-degrader-licensing': {
+    slide1: {
+      counterparties: {
+        originator: 'BIOHAVEN',
+        partner: 'ONO PHARMACEUTICAL',
+        relationshipLabel: 'EXCLUSIVE EAST ASIA & ASEAN LICENCE',
+        accessLabel: 'JAPAN, S. KOREA, TAIWAN & ASEAN',
+        tag: 'TERRITORIAL CARVE-OUT'
+      },
+      headline: 'Biohaven funds Phase 3 independence by carving out East Asia & ASEAN.',
+      metrics: [
+        { label: 'NEAR-TERM CASH', val: 'Up to $100M ($80M Upfront)' },
+        { label: 'ROYALTY TIER', val: '~20% Net Sales' },
+        { label: 'RETAINED CORE', val: 'US, Europe & China' }
+      ],
+      summary: 'Biohaven licenses its MoDE pan-IgG degrader portfolio in East Asia and ASEAN to Ono, securing non-dilutive capital while keeping 100% of Western and China rights.'
+    },
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 08 OCT 2026',
+        headline: 'A regional carve-out that funds global independence',
+        contextLine: 'Biohaven & Ono Pharmaceutical — MoDE Pan-IgG Degrader Portfolio (BHV-1300)',
+        points: [
+          {
+            lead: 'Core Western & China rights kept:',
+            text: 'Biohaven retains 100% commercial ownership in the US, Europe and China.'
+          },
+          {
+            lead: 'High-conviction near-term cash:',
+            text: '$80M upfront plus $20M 12-month milestone non-dilutively supports pivotal Phase 3.'
+          },
+          {
+            lead: 'Above-market regional royalty:',
+            text: '~20% tiered net sales royalties reflect Phase 3 maturity and autoinjector scale.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'BIOHAVEN & ONO · TERRITORIAL CAPITAL ARBITRAGE',
+        headlineDark: 'Monetize East Asia now.',
+        headlineAccent: 'Keep the US and Europe whole.',
+        subhead: 'How late-stage regional licensing replaces equity dilution with strategic non-dilutive capital.',
+        section1Tag: 'ECONOMICS',
+        section1Title: 'PHASE 3 MODE PAN-IGG DEGRADER TERMS',
+        metrics: [
+          { stat: '$80M', lead: 'Closing upfront', detail: 'Plus $20M development milestone within 12 months' },
+          { stat: '~20%', lead: 'Net sales royalty', detail: 'Well above typical 10–15% East Asia regional tiers' },
+          { stat: '3 Markets', lead: 'Retained core', detail: 'US, Europe & China stay 100% with Biohaven' }
+        ],
+        section2Label: 'CAPABILITY-TO-OBLIGATION FIT',
+        spotlightStat: 'Ph 3 Core',
+        spotlightBefore: 'Ono deploys PMDA, MFDS & specialist immunology teams in Asia, while Biohaven preserves ',
+        spotlightGold: '100% Western upside',
+        spotlightAfter: ' for Graves’ disease.',
+        proofBullets: [
+          { lead: 'Zero equity dilution:', text: '$100M near-term cash funds pivotal global trials cleanly.' },
+          { lead: 'Platform breadth:', text: 'Covers lead BHV-1300 plus follow-ons BHV-1310 and BHV-1320.' }
+        ],
+        closingDark: 'Regional carve-outs work best',
+        closingAccent: 'when they finance control of the highest-margin markets.',
+        sourcesNote: 'Sources: Biohaven Ltd. & Ono Pharmaceutical corporate disclosures (08 Oct 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · BIOHAVEN & ONO',
+        headlineDark: 'Clean geographic fence.',
+        headlineAccent: 'Device & bridging rules matter next.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          'Funds Phase 3 Graves’ disease execution without issuing equity',
+          'Captures ~20% royalties from an established Japanese & APAC leader',
+          'Covers both lead BHV-1300 and next-gen MoDE degraders'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Bridging rules between PMDA/MFDS and US FDA/EMA Phase 3 files',
+          'Autoinjector device CMC control and supply allocation across regions',
+          'Gating triggers for BHV-1310/1320 and regional indication sequencing'
+        ],
+        decisionUseCase: 'Use when late-stage originators need non-dilutive capital while keeping US and European commercial independence.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'A successful regional carve-out does not dilute the global asset; it funds the independence needed to commercialize it.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'How do regional Japan/Korea trial readouts integrate with global FDA/EMA filings?',
+          'Who controls autoinjector CMC specifications and commercial supply security?',
+          'What gates govern activation of follow-on degraders BHV-1310 and BHV-1320?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/biohaven-ono-mode-degrader-licensing`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
+  },
+  'sk-biopharm-biohaven-epilepsy-platform': {
+    slide1: {
+      counterparties: {
+        originator: 'BIOHAVEN',
+        partner: 'SK BIOPHARMACEUTICALS',
+        relationshipLabel: 'WORLDWIDE PLATFORM ACQUISITION',
+        accessLabel: 'GLOBAL KV7 ION CHANNEL RIGHTS',
+        tag: 'COMMERCIAL INFRASTRUCTURE ADVANTAGE'
+      },
+      headline: 'SK deploys its XCOPRI sales engine to buy global Kv7 platform rights.',
+      metrics: [
+        { label: 'NEAR-TERM CASH', val: '$400M ($350M Close + $50M ’27)' },
+        { label: 'PLATFORM CEILING', val: 'Up to $795M + Royalties' },
+        { label: 'LEAD ASSET', val: 'Opakalim (BHV-7000 Ph II/III)' }
+      ],
+      summary: 'Rather than licensing regional Asia rights, SK Biopharma leverages its established US/global epilepsy franchise to acquire worldwide rights ahead of pivotal readout.'
+    },
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 26 AUG 2026',
+        headline: 'Commercial infrastructure is now an acquisition weapon',
+        contextLine: 'SK Biopharma & Biohaven — Worldwide Kv7 Epilepsy Platform (Opakalim)',
+        points: [
+          {
+            lead: 'Beyond regional in-licensing:',
+            text: 'SK acquires worldwide rights—not just Korea or APAC—ahead of RISE3 Phase II/III readout.'
+          },
+          {
+            lead: 'XCOPRI engine lowers launch cost:',
+            text: 'Existing epilepsy field force and regulatory footprint remove greenfield commercialization overhead.'
+          },
+          {
+            lead: 'High-conviction upfront structure:',
+            text: '$350M at close plus $50M in 2027, up to $795M total plus assumed dev costs.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'SK BIOPHARM & BIOHAVEN · GLOBAL PLATFORM BID',
+        headlineDark: 'Asian specialty pharma isn’t just regional.',
+        headlineAccent: 'It is buying worldwide rights.',
+        subhead: 'Why an established US epilepsy sales organization lets SK outbid for global Kv7 innovation.',
+        section1Tag: 'ECONOMICS',
+        section1Title: 'WORLDWIDE KV7 PLATFORM CONSIDERATION',
+        metrics: [
+          { stat: '$350M', lead: 'Closing cash', detail: 'Paid upfront by SK ahead of H2 2026 RISE3 readout' },
+          { stat: '$400M', lead: 'Near-term total', detail: 'Includes additional $50M guaranteed payment in 2027' },
+          { stat: '$795M', lead: 'Platform ceiling', detail: 'Plus tiered royalties & assumed programme dev costs' }
+        ],
+        section2Label: 'FRANCHISE ADJACENCY LEVERAGE',
+        spotlightStat: 'Global',
+        spotlightBefore: 'Established cenobamate (XCOPRI) neurology infrastructure turns ',
+        spotlightGold: 'launch readiness',
+        spotlightAfter: ' into a valuation edge for global asset acquisitions.',
+        proofBullets: [
+          { lead: 'Zero duplicate SG&A:', text: 'Opakalim plugs directly into SK’s specialist epilepsy channels.' },
+          { lead: 'Regional supply shrinks:', text: 'Global buys by specialty players lock out later APAC carve-outs.' }
+        ],
+        closingDark: 'Commercial infrastructure isn’t just for launch;',
+        closingAccent: 'once built, it becomes an acquisition advantage.',
+        sourcesNote: 'Sources: Biohaven Investor Relations & SK Biopharmaceuticals announcement (26 Aug 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · SK BIOPHARM & BIOHAVEN',
+        headlineDark: 'Global franchise leverage.',
+        headlineAccent: 'Pre-readout clinical risk absorbed.',
+        valueHeader: 'VALUE DRIVERS',
+        valuePoints: [
+          'Amortizes XCOPRI commercial team across next-gen Kv7 pipeline',
+          'Secures whole platform before competitive pivotal readout bidding',
+          'Delivers $400M near-term liquidity + cost relief to Biohaven'
+        ],
+        riskHeader: 'OPEN DILIGENCE GATES',
+        riskPoints: [
+          'Assumes clinical risk prior to pivotal RISE3 epilepsy data readout',
+          'Absorbs ongoing R&D spend and legacy programme obligations',
+          'Requires smooth multi-indication portfolio prioritization post-close'
+        ],
+        decisionUseCase: 'Evaluate specialty acquirers with active field infrastructure as credible bidders for global—not just regional—rights.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Commercial infrastructure is not merely a launch capability. Once established, it becomes an acquisition advantage.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'Does the buyer’s active field force meaningfully compress incremental launch SG&A?',
+          'How much pre-readout clinical & legacy obligation risk transfers at closing?',
+          'Are follow-on Kv7 molecules gated cleanly against opakalim milestones?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/sk-biopharm-biohaven-epilepsy-platform`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
+  },
+  'bms-terminates-cellares-manufacturing-scale-deficit': {
+    slide1: {
+      counterparties: {
+        originator: 'CELLARES',
+        partner: 'BRISTOL MYERS SQUIBB',
+        relationshipLabel: 'AUTOMATED CAR-T ALLIANCE TERMINATED',
+        accessLabel: 'GLOBAL COMMERCIAL SUPPLY (BREYANZI)',
+        tag: 'EXECUTION DEFICIT'
+      },
+      headline: 'Clinical GMP feasibility does not equal commercial manufacturing scale',
+      metrics: [
+        { label: 'ALLIANCE VALUE', val: 'Up to $380M (Terminated)' },
+        { label: 'THERAPY', val: 'Breyanzi Autologous CAR-T' },
+        { label: 'CONSTRAINT', val: 'Commercial Throughput & Cost' }
+      ],
+      summary: 'BMS ended its automated Cell Shuttle manufacturing alliance with Cellares after concluding the platform could not satisfy commercial-scale reliability standards.'
+    },
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 25 AUG 2026',
+        headline: 'Manufacturing risk hides at clinical scale until commercial volume arrives',
+        contextLine: 'Bristol Myers Squibb & Cellares — Termination of $380M Automated CAR-T Deal',
+        points: [
+          {
+            lead: 'Alliance ended by BMS:',
+            text: 'Collaboration worth up to $380M for automated Breyanzi manufacturing terminated in Aug 2026.'
+          },
+          {
+            lead: 'Throughput & cost deficit:',
+            text: 'Automated Cell Shuttle platform did not meet BMS commercial reliability and scale benchmarks.'
+          },
+          {
+            lead: 'BD diligence lesson:',
+            text: 'Complex modality deals require stress-testing commercial failure rates before signing.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal anatomy →'
+      },
+      slide2: {
+        kicker: 'BMS & CELLARES · COMMERCIAL SCALE CONSTRAINT',
+        headlineDark: 'Clinical batches worked.',
+        headlineAccent: 'Commercial throughput did not.',
+        subhead: 'Why automated cell therapy platforms can pass early feasibility yet miss commercial reliability standards.',
+        section1Tag: 'TERMINATION',
+        section1Title: 'BREYANZI AUTOMATION ALLIANCE BREAKDOWN',
+        metrics: [
+          { stat: '$380M', lead: 'Original deal cap', detail: 'Collaboration scope terminated in August 2026' },
+          { stat: 'CAR-T', lead: 'Autologous Breyanzi', detail: 'High-complexity vein-to-vein batch reliability' },
+          { stat: 'Scale Gap', lead: 'Commercial hurdle', detail: 'Throughput & unit cost failed operational test' }
+        ],
+        section2Label: 'CLINICAL VS. COMMERCIAL MANUFACTURING DIVIDE',
+        spotlightStat: 'Scale Test',
+        spotlightBefore: 'Passing early GMP demonstration did not guarantee ',
+        spotlightGold: 'continuous commercial throughput',
+        spotlightAfter: ', forcing BMS to exit and protect supply reliability.',
+        proofBullets: [
+          { lead: 'Stress-test volume early:', text: 'Audit failure rates, batch turnaround and cost per dose at peak load.' },
+          { lead: 'Preserve Plan B:', text: 'Never tie commercial launch supply to a single unvalidated automation tech.' }
+        ],
+        closingDark: 'In complex modalities, CMC feasibility at signing',
+        closingAccent: 'often breaks when real commercial volume arrives.',
+        sourcesNote: 'Sources: Reuters reporting on BMS & Cellares termination (25 Aug 2026).'
+      },
+      slide3: {
+        kicker: 'ARCHITECTURE · BMS & CELLARES',
+        headlineDark: 'Automation promise.',
+        headlineAccent: 'Execution deficit exposed at scale.',
+        valueHeader: 'INITIAL RATIONALE',
+        valuePoints: [
+          'Targeted automated closed-system throughput for autologous CAR-T',
+          'Aimed to compress cleanroom footprint and per-dose labor cost',
+          'Structured staged validation gates prior to commercial lock-in'
+        ],
+        riskHeader: 'EXPOSED SCALE FRICTIONS',
+        riskPoints: [
+          'Automated platform fell short on sustained commercial reliability',
+          'Clinical-batch success masked commercial failure rate sensitivity',
+          'Late termination creates timeline rework and fallback supply cost'
+        ],
+        decisionUseCase: 'In CAR-T, ADC and biologic alliances, tie milestone release to sustained peak-throughput stress tests and maintain secondary supply.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Manufacturing risk often appears solved at clinical scale—until commercial demand exposes the constraint.',
+        checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+        checkpoints: [
+          'What batch failure rates and cycle times hold under full commercial throughput?',
+          'Are upfront and milestone tranches gated behind multi-lot commercial stress tests?',
+          'Does the supply plan keep an independent backup site active during scale-up?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL ANALYSIS',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/bms-terminates-cellares-manufacturing-scale-deficit`,
+        cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+      }
+    }
   }
 };
+
+function splitHeadlineForTwoTone(text: string): { dark: string; accent: string } {
+  const clean = (text || '').trim();
+  const colonIdx = clean.indexOf(':');
+  if (colonIdx > 4 && colonIdx < clean.length - 6) {
+    return {
+      dark: clean.slice(0, colonIdx + 1).trim(),
+      accent: clean.slice(colonIdx + 1).trim()
+    };
+  }
+  const periodIdx = clean.indexOf('. ');
+  if (periodIdx > 6 && periodIdx < clean.length - 8) {
+    return {
+      dark: clean.slice(0, periodIdx + 1).trim(),
+      accent: clean.slice(periodIdx + 2).trim()
+    };
+  }
+  const words = clean.split(/\s+/);
+  if (words.length <= 4) {
+    return { dark: clean, accent: '' };
+  }
+  const splitAt = Math.ceil(words.length * 0.55);
+  return {
+    dark: words.slice(0, splitAt).join(' '),
+    accent: words.slice(splitAt).join(' ')
+  };
+}
+
+function buildFallbackBroadsheet(
+  article: Article,
+  s1: DealSlideData['slide1'],
+  s2: DealSlideData['slide2'],
+  s3: DealSlideData['slide3'],
+  s4: DealSlideData['slide4']
+): BroadsheetDeckData {
+  const isDeal = !!article.isDealSignal;
+  const dateTag = (article.date || '2026').toUpperCase();
+  const kickerLabel = isDeal ? `DEAL SIGNAL · ${dateTag}` : `DECISION LENS · ${dateTag}`;
+
+  const rawPoints = (article.pharmaSignalTake || '')
+    .split(/\n+/)
+    .map(p => p.trim())
+    .filter(Boolean);
+
+  const fallbackBullets = [
+    s1.summary,
+    ...s2.takeaways,
+    ...s3.valuePoints
+  ].filter(Boolean);
+
+  const slide1Points: BroadsheetBulletItem[] = [0, 1, 2].map((idx) => {
+    const raw = rawPoints[idx] || fallbackBullets[idx] || 'Clear allocation of territorial rights, governance and execution obligations.';
+    return { text: raw };
+  });
+
+  const twoTone = splitHeadlineForTwoTone(s1.headline || article.shortTitle || article.title);
+  const punchTwoTone = splitHeadlineForTwoTone(s3.decisionContext || s4.quote);
+
+  const m0 = s1.metrics[0] || { label: 'ASSET', val: article.assetClass || 'Biopharma Asset' };
+  const m1 = s1.metrics[1] || { label: 'STRUCTURE', val: article.dealStructure || 'Licensing & Co-Dev' };
+  const m2 = s1.metrics[2] || { label: 'TERRITORY', val: article.geographicScope || 'Regional Scope' };
+
+  const shortenCleanly = (input: string, maxLen: number): string => {
+    const clean = (input || '').trim();
+    if (clean.length <= maxLen) return clean;
+    const firstSentence = clean.split(/(?<=[.!?])\s+/)[0] || clean;
+    if (firstSentence.length <= maxLen && firstSentence.length >= 36) return firstSentence;
+    const cut = clean.slice(0, maxLen - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\s]+$/, '')}.`;
+  };
+
+  const toTitleLabel = (raw: string): string => {
+    const clean = (raw || '').trim().toLowerCase();
+    return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Detail';
+  };
+
+  const compactStat = (val: string, fallback: string): string => {
+    const dollarMatch = val.match(/(?:US)?\$[\d,.]+[MBK]?/i);
+    if (dollarMatch) return dollarMatch[0];
+    const pctMatch = val.match(/~?\d+%/);
+    if (pctMatch) return pctMatch[0];
+    const ratioMatch = val.match(/\d+\/\d+/);
+    if (ratioMatch) return ratioMatch[0];
+    const base = val.split('(')[0].split('+')[0].trim();
+    if (base.length <= 15) return base;
+    if (/small molecule/i.test(base)) return 'Small Molecule';
+    if (/monoclonal|antibody/i.test(base)) return 'Biologic mAb';
+    if (/gene therapy/i.test(base)) return 'Gene Therapy';
+    if (/biosimilar/i.test(base)) return 'Biosimilar';
+    if (/ex-china/i.test(base)) return 'Ex-China';
+    if (/global/i.test(base)) return 'Global';
+    if (/newco/i.test(base)) return 'Newco';
+    if (/royalt/i.test(base)) return 'Royalties';
+    const words = base.split(/\s+/).filter(Boolean);
+    return words.slice(0, 2).join(' ') || fallback;
+  };
+
+  return {
+    slide1: {
+      kicker: kickerLabel,
+      headline: s1.headline || article.shortTitle || article.title,
+      contextLine: `${s1.counterparties.originator} & ${s1.counterparties.partner} — ${s1.counterparties.relationshipLabel}`,
+      points: slide1Points,
+      footerLeft: isDeal ? 'PharmaSignal · Deal Desk' : 'PharmaSignal · Decision Lens',
+      footerRight: 'Swipe for deal anatomy →'
+    },
+    slide2: {
+      kicker: `${s1.counterparties.originator} & ${s1.counterparties.partner}`,
+      headlineDark: twoTone.dark,
+      headlineAccent: twoTone.accent || (isDeal ? 'Execution sits in the structure.' : 'Execution closes the gap.'),
+      subhead: shortenCleanly(article.featuredSummary || s1.summary || article.description, 118),
+      section1Tag: isDeal ? 'STRUCTURE' : 'FRAMEWORK',
+      section1Title: isDeal ? 'CORE TRANSACTION PARAMETERS' : 'DECISION ARCHITECTURE PARAMETERS',
+      metrics: [
+        { stat: compactStat(m0.val, 'Asset'), lead: toTitleLabel(m0.label), detail: m0.val },
+        { stat: compactStat(m1.val, 'Terms'), lead: toTitleLabel(m1.label), detail: m1.val },
+        { stat: compactStat(m2.val, 'Scope'), lead: toTitleLabel(m2.label), detail: m2.val }
+      ],
+      section2Label: 'PRIMARY STRUCTURAL MECHANISM',
+      spotlightStat: isDeal ? 'Architecture' : 'Lens',
+      spotlightBefore: `${s3.mechanismTitle}: `,
+      spotlightGold: s1.counterparties.accessLabel || article.geographicScope || 'Operating Boundary',
+      spotlightAfter: ` — ${shortenCleanly(s3.mechanismSummary, 130)}`,
+      proofBullets: [
+        { lead: 'Value lever:', text: s3.valuePoints[0] || 'Aligns rights with verified operational capability.' },
+        { lead: 'Boundary check:', text: s3.frictionPoints[0] || 'Defines objective clinical, CMC and supply handoffs.' }
+      ],
+      closingDark: punchTwoTone.dark,
+      closingAccent: punchTwoTone.accent,
+      sourcesNote: article.sourceNote || article.sourceLabel || 'Sources: Official company announcements and public regulatory disclosures.'
+    },
+    slide3: {
+      kicker: `ARCHITECTURE · ${s1.counterparties.tag || (isDeal ? 'DEAL SIGNAL' : 'DECISION LENS')}`,
+      headlineDark: 'Transaction architecture:',
+      headlineAccent: 'value drivers vs. diligence gates.',
+      valueHeader: s3.valueHeader || 'VALUE DRIVERS',
+      valuePoints: s3.valuePoints.slice(0, 3),
+      riskHeader: s3.frictionHeader || 'OPEN DILIGENCE GATES',
+      riskPoints: s3.frictionPoints.slice(0, 3),
+      decisionUseCase: s3.decisionContext
+    },
+    slide4: {
+      kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+      quote: s4.quote,
+      checklistHeader: 'WHAT BD LEADERS MUST VERIFY',
+      checkpoints: s4.checkpoints.slice(0, 3),
+      ctaLabel: isDeal ? 'READ THE FULL DEAL SIGNAL ANALYSIS' : 'READ THE FULL DECISION LENS',
+      canonicalUrl: s4.canonicalUrl,
+      cadenceLine: 'PharmaSignal Decision Brief — published every two weeks.'
+    }
+  };
+}
 
 /**
  * Derives verified, executive-grade intelligence data for any Deal Signal or Explainer.
@@ -864,7 +1941,6 @@ export function getDealSlideData(article: Article): DealSlideData {
   // Extract counterparties from title or tags
   let originator = 'ORIGINATOR';
   let partner = 'PARTNER';
-  const titleParts = article.title.split(/[:—–-]/);
   const words = article.title.split(' ');
 
   if (article.tags && article.tags.length > 2) {
@@ -976,11 +2052,26 @@ ${canonicalUrl}
 
 #PharmaBD #BiopharmaLicensing #LifeSciences #PharmaSignal`;
 
+  const resolvedSlide1 = custom?.slide1 ? { ...defaultSlide1, ...custom.slide1 } : defaultSlide1;
+  const resolvedSlide2 = custom?.slide2 ? { ...defaultSlide2, ...custom.slide2 } : defaultSlide2;
+  const resolvedSlide3 = custom?.slide3 ? { ...defaultSlide3, ...custom.slide3 } : defaultSlide3;
+  const resolvedSlide4 = custom?.slide4 ? { ...defaultSlide4, ...custom.slide4 } : defaultSlide4;
+
   return {
-    slide1: custom?.slide1 ? { ...defaultSlide1, ...custom.slide1 } : defaultSlide1,
-    slide2: custom?.slide2 ? { ...defaultSlide2, ...custom.slide2 } : defaultSlide2,
-    slide3: custom?.slide3 ? { ...defaultSlide3, ...custom.slide3 } : defaultSlide3,
-    slide4: custom?.slide4 ? { ...defaultSlide4, ...custom.slide4 } : defaultSlide4,
-    linkedInPost: custom?.linkedInPost || defaultPost
+    slide1: resolvedSlide1,
+    slide2: resolvedSlide2,
+    slide3: resolvedSlide3,
+    slide4: resolvedSlide4,
+    broadsheet: custom?.broadsheet || buildFallbackBroadsheet(
+      article,
+      resolvedSlide1,
+      resolvedSlide2,
+      resolvedSlide3,
+      resolvedSlide4
+    ),
+    linkedInPost: custom?.linkedInPost || defaultPost,
+    customSlides: custom?.customSlides,
+    linkedInPoll: custom?.linkedInPoll,
+    decisionBriefEmail: custom?.decisionBriefEmail
   };
 }

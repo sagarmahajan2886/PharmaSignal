@@ -863,6 +863,198 @@ function buildCapabilityToObligationSvg(isLight: boolean): string {
   });
 }
 
+// ============================================================================
+// 8. 7 PHARMA BD TRENDS 2026 — Architectural Blueprint / Control Room Diagram
+// ============================================================================
+function buildBdTrends2026Svg(isLight: boolean): string {
+  const p = getPalette(isLight);
+  const gridColor = isLight ? 'rgba(15, 23, 42, 0.045)' : 'rgba(197, 160, 89, 0.055)';
+
+  // Subtle blueprint grid lines inside main stage (1420x495)
+  const gridLines: string[] = [];
+  for (let gx = 40; gx < 1420; gx += 40) {
+    gridLines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="495" stroke="${gridColor}" stroke-width="1"/>`);
+  }
+  for (let gy = 40; gy < 495; gy += 40) {
+    gridLines.push(`<line x1="0" y1="${gy}" x2="1420" y2="${gy}" stroke="${gridColor}" stroke-width="1"/>`);
+  }
+
+  const diagramSvg = `
+  <g transform="translate(90, 245)">
+    <rect width="1420" height="495" rx="6" fill="${p.cardBg}" stroke="${p.cardBorder}" stroke-width="1.5" filter="url(#boxShadow)"/>
+    <g>${gridLines.join('')}</g>
+
+    <!-- Blueprint Alignment Axes -->
+    <line x1="710" y1="22" x2="710" y2="473" stroke="${p.gold}" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="404" y1="248" x2="1016" y2="248" stroke="${p.gold}" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- Orthogonal Blueprint Connectors (Left 01-04 -> Core) -->
+    <path d="M 404 79 L 472 79 L 472 178 L 530 178" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <path d="M 404 189 L 448 189 L 448 225 L 530 225" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <path d="M 404 299 L 448 299 L 448 272 L 530 272" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <path d="M 404 409 L 472 409 L 472 320 L 530 320" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+    <!-- Orthogonal Blueprint Connectors (Right 05-07 -> Core) -->
+    <path d="M 1016 116 L 948 116 L 948 186 L 890 186" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <path d="M 1016 248 L 890 248" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <path d="M 1016 380 L 948 380 L 948 310 L 890 310" fill="none" stroke="${p.gold}" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+    <!-- CENTER CONTROL CORE: 2026 DEAL ARCHITECTURE -->
+    <g transform="translate(536, 98)">
+      <!-- Reticle Outer Rings -->
+      <circle cx="174" cy="150" r="158" fill="none" stroke="${p.gold}" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <rect width="348" height="300" rx="6" fill="${p.subBg}" stroke="${p.gold}" stroke-width="2.2"/>
+      <rect x="8" y="8" width="332" height="284" rx="4" fill="none" stroke="${p.gold}" stroke-opacity="0.35" stroke-width="1"/>
+
+      <!-- Control Core Tag -->
+      <rect x="74" y="24" width="200" height="24" rx="2" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1"/>
+      <text x="174" y="40" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="${p.gold}" text-anchor="middle">2026 CONTROL BLUEPRINT</text>
+
+      <!-- Architectural Emblem -->
+      <g transform="translate(174, 86)">
+        <polygon points="0,-24 22,-11 22,11 0,24 -22,11 -22,-11" fill="${p.cardBg}" stroke="${p.gold}" stroke-width="2"/>
+        <circle cx="0" cy="0" r="8" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="3" fill="${p.gold}"/>
+      </g>
+
+      <text x="174" y="138" font-family="Georgia, serif" font-size="24" font-weight="700" fill="${p.textPrimary}" text-anchor="middle">Deal Architecture</text>
+      <text x="174" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}" text-anchor="middle">Where value creation moved in 2026</text>
+
+      <!-- Three Core Pillars Inside Control Core -->
+      <rect x="28" y="178" width="292" height="28" rx="3" fill="${p.cardBg}" stroke="${p.cardBorder}" stroke-width="1"/>
+      <circle cx="44" cy="192" r="4" fill="${p.gold}"/>
+      <text x="58" y="197" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${p.textPrimary}">RISK &amp; CAPITAL CONTINGENCY</text>
+
+      <rect x="28" y="214" width="292" height="28" rx="3" fill="${p.cardBg}" stroke="${p.cardBorder}" stroke-width="1"/>
+      <circle cx="44" cy="228" r="4" fill="${p.gold}"/>
+      <text x="58" y="233" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${p.textPrimary}">STAGED RIGHTS &amp; TERRITORY</text>
+
+      <rect x="28" y="250" width="292" height="28" rx="3" fill="${p.cardBg}" stroke="${p.cardBorder}" stroke-width="1"/>
+      <circle cx="44" cy="264" r="4" fill="${p.gold}"/>
+      <text x="58" y="269" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${p.textPrimary}">EXECUTION ACCOUNTABILITY</text>
+    </g>
+
+    <!-- LEFT COLUMN: PATHWAYS 01 - 04 -->
+    <!-- 01. China Pipeline Innovation -->
+    <g transform="translate(44, 34)">
+      <rect width="360" height="90" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect width="5" height="90" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 45)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <circle cx="-5" cy="0" r="8" fill="none" stroke="${p.gold}" stroke-width="1.6"/>
+        <path d="M 3 0 H 12 M 8 -4 L 12 0 L 8 4" fill="none" stroke="${p.gold}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="80" y="26" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">01 · CROSS-BORDER SOURCING</text>
+      <text x="80" y="50" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">China Pipeline Core</text>
+      <text x="80" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">51% of $50M+ upfront deals (Q3)</text>
+    </g>
+
+    <!-- 02. Selective Concentration -->
+    <g transform="translate(44, 144)">
+      <rect width="360" height="90" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect width="5" height="90" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 45)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <polygon points="-11,-10 11,-10 4,2 4,11 -4,11 -4,2" fill="none" stroke="${p.gold}" stroke-width="1.7" stroke-linejoin="round"/>
+      </g>
+      <text x="80" y="26" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">02 · CONCENTRATED CAPITAL</text>
+      <text x="80" y="50" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">Fewer, Larger Bets</text>
+      <text x="80" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">$221.1B value across fewer deals</text>
+    </g>
+
+    <!-- 03. Upfront vs Headline Gap -->
+    <g transform="translate(44, 254)">
+      <rect width="360" height="90" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect width="5" height="90" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 45)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <rect x="-12" y="4" width="6" height="8" fill="${p.gold}"/>
+        <rect x="-3" y="-3" width="6" height="15" fill="none" stroke="${p.gold}" stroke-width="1.5"/>
+        <rect x="6" y="-11" width="6" height="23" fill="none" stroke="${p.gold}" stroke-width="1.5" stroke-dasharray="2 2"/>
+      </g>
+      <text x="80" y="26" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">03 · COMMITTED VS HEADLINE</text>
+      <text x="80" y="50" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">~6% Upfront Ratio</text>
+      <text x="80" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">Biobucks defer technical exposure</text>
+    </g>
+
+    <!-- 04. Earlier-Stage Risk Gates -->
+    <g transform="translate(44, 364)">
+      <rect width="360" height="90" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect width="5" height="90" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 45)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <line x1="-11" y1="-6" x2="11" y2="-6" stroke="${p.gold}" stroke-width="1.8"/>
+        <circle cx="-3" cy="-6" r="3.5" fill="${p.gold}"/>
+        <line x1="-11" y1="6" x2="11" y2="6" stroke="${p.gold}" stroke-width="1.8"/>
+        <circle cx="4" cy="6" r="3.5" fill="${p.cardBg}" stroke="${p.gold}" stroke-width="1.8"/>
+      </g>
+      <text x="80" y="26" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">04 · CONTRACTUAL OPTIONS</text>
+      <text x="80" y="50" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">Earlier Risk Gates</text>
+      <text x="80" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">17% opt-in &amp; staged handoffs</text>
+    </g>
+
+    <!-- RIGHT COLUMN: PATHWAYS 05 - 07 -->
+    <!-- 05. Portfolio & Platform Relationships -->
+    <g transform="translate(1016, 66)">
+      <rect width="360" height="100" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect x="355" width="5" height="100" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 50)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <circle cx="-7" cy="-5" r="4" fill="${p.gold}"/>
+        <circle cx="7" cy="-5" r="4" fill="none" stroke="${p.gold}" stroke-width="1.7"/>
+        <circle cx="0" cy="7" r="4" fill="none" stroke="${p.gold}" stroke-width="1.7"/>
+        <line x1="-4" y1="-3" x2="4" y2="-3" stroke="${p.gold}" stroke-width="1.3"/>
+        <line x1="-5" y1="-1" x2="-1" y2="4" stroke="${p.gold}" stroke-width="1.3"/>
+        <line x1="5" y1="-1" x2="1" y2="4" stroke="${p.gold}" stroke-width="1.3"/>
+      </g>
+      <text x="80" y="30" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">05 · MULTI-ASSET SCOPE</text>
+      <text x="80" y="55" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">Portfolio Alliances</text>
+      <text x="80" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">8–13 asset platform deals</text>
+    </g>
+
+    <!-- 06. Territory Operating Architecture -->
+    <g transform="translate(1016, 198)">
+      <rect width="360" height="100" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect x="355" width="5" height="100" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 50)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <rect x="-11" y="-9" width="22" height="18" rx="2" fill="none" stroke="${p.gold}" stroke-width="1.6"/>
+        <line x1="0" y1="-9" x2="0" y2="9" stroke="${p.gold}" stroke-width="1.6" stroke-dasharray="2 2"/>
+        <circle cx="-5.5" cy="0" r="2.5" fill="${p.gold}"/>
+        <circle cx="5.5" cy="0" r="2.5" fill="none" stroke="${p.gold}" stroke-width="1.5"/>
+      </g>
+      <text x="80" y="30" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">06 · RESPONSIBILITY MAP</text>
+      <text x="80" y="55" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">Territory Architecture</text>
+      <text x="80" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">Reg, CMC &amp; supply handoffs</text>
+    </g>
+
+    <!-- 07. Execution Capability -->
+    <g transform="translate(1016, 330)">
+      <rect width="360" height="100" rx="4" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.4"/>
+      <rect x="355" width="5" height="100" rx="2" fill="${p.gold}"/>
+      <g transform="translate(44, 50)">
+        <circle cx="0" cy="0" r="22" fill="${p.goldBg}" stroke="${p.gold}" stroke-width="1.6"/>
+        <path d="M -9 -8 L 0 -11 L 9 -8 V 1 C 9 7 0 11 0 11 C 0 11 -9 7 -9 1 Z" fill="none" stroke="${p.gold}" stroke-width="1.7"/>
+        <path d="M -4 0 L -1 3 L 5 -3" fill="none" stroke="${p.gold}" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <text x="80" y="30" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${p.gold}">07 · PROVEN PARTNER FIT</text>
+      <text x="80" y="55" font-family="Georgia, serif" font-size="18" font-weight="700" fill="${p.textPrimary}">Execution Capability</text>
+      <text x="80" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="${p.textMuted}">Capability matched to duties</text>
+    </g>
+  </g>`;
+
+  return wrapVisualShell({
+    isLight,
+    headerCenter: 'ANNUAL REVIEW · 2026',
+    headerRight: 'DECISION INTELLIGENCE',
+    headline: '7 Pharma BD Trends That Defined 2026',
+    subtitle: 'Risk, rights and execution moved into the deal structure.',
+    diagramSvg,
+    bottomTag: 'ANNUAL PRINCIPLE',
+    bottomText: 'The more flexible the deal becomes, the more explicit its operating architecture must become',
+  });
+}
+
 interface ExplainerSpec {
   slug: string;
   title: string;
@@ -870,6 +1062,11 @@ interface ExplainerSpec {
 }
 
 const EXPLAINER_SPECS: ExplainerSpec[] = [
+  {
+    slug: 'bd_trends_2026',
+    title: '7 Pharma BD Trends That Defined 2026',
+    builder: buildBdTrends2026Svg,
+  },
   {
     slug: 'capability_to_obligation',
     title: 'Capability-to-Obligation Lens',

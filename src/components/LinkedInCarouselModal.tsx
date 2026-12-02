@@ -132,11 +132,682 @@ function loadImageAsync(src: string): Promise<HTMLImageElement> {
   });
 }
 
+type CarouselTemplateStyle = 'broadsheet' | 'classic';
+
+interface RichSpan {
+  text: string;
+  color: string;
+  font: string;
+}
+
+// Helper: Draw uppercase tracked text in Canvas 2D without letterSpacing compatibility issues
+function drawTrackedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  tracking: number,
+  align: 'left' | 'right' = 'left'
+) {
+  const chars = Array.from(text);
+  let totalW = 0;
+  for (let i = 0; i < chars.length; i++) {
+    totalW += ctx.measureText(chars[i]).width + (i < chars.length - 1 ? tracking : 0);
+  }
+  let cursor = align === 'right' ? x - totalW : x;
+  for (let i = 0; i < chars.length; i++) {
+    ctx.fillText(chars[i], cursor, y);
+    cursor += ctx.measureText(chars[i]).width + tracking;
+  }
+  return totalW;
+}
+
+// Helper: Wrap and render mixed-style inline text spans cleanly across lines
+function drawWrappedRichSpans(
+  ctx: CanvasRenderingContext2D,
+  spans: RichSpan[],
+  x: number,
+  startY: number,
+  maxWidth: number,
+  lineHeight: number,
+  maxLines: number = 10
+): number {
+  const tokens: { text: string; color: string; font: string }[] = [];
+  for (const sp of spans) {
+    if (!sp.text) continue;
+    const parts = sp.text.split(/(\s+)/).filter(Boolean);
+    for (const p of parts) {
+      tokens.push({ text: p, color: sp.color, font: sp.font });
+    }
+  }
+
+  const lines: Array<Array<{ text: string; color: string; font: string; width: number }>> = [];
+  let currentLine: Array<{ text: string; color: string; font: string; width: number }> = [];
+  let currentWidth = 0;
+
+  for (const tok of tokens) {
+    ctx.font = tok.font;
+    const w = ctx.measureText(tok.text).width;
+    const isWhitespace = /^\s+$/.test(tok.text);
+
+    if (currentLine.length === 0 && isWhitespace) {
+      continue;
+    }
+
+    if (currentWidth + w > maxWidth && currentLine.length > 0 && !isWhitespace) {
+      while (currentLine.length > 0 && /^\s+$/.test(currentLine[currentLine.length - 1].text)) {
+        currentLine.pop();
+      }
+      lines.push(currentLine);
+      currentLine = [{ ...tok, width: w }];
+      currentWidth = w;
+    } else {
+      currentLine.push({ ...tok, width: w });
+      currentWidth += w;
+    }
+  }
+  if (currentLine.length > 0) {
+    while (currentLine.length > 0 && /^\s+$/.test(currentLine[currentLine.length - 1].text)) {
+      currentLine.pop();
+    }
+    if (currentLine.length > 0) lines.push(currentLine);
+  }
+
+  let y = startY;
+  const visibleLines = lines.slice(0, maxLines);
+  for (const line of visibleLines) {
+    let cursorX = x;
+    for (const item of line) {
+      ctx.font = item.font;
+      ctx.fillStyle = item.color;
+      ctx.fillText(item.text, cursorX, y);
+      cursorX += item.width;
+    }
+    y += lineHeight;
+  }
+  return y;
+}
+
+/**
+ * Editorial Broadsheet 1080 × 1350 Portrait Renderer
+ * Combines Deep Sapphire executive hook/verdict slides (1 & 4) with
+ * Warm Alabaster Economist-style broadsheet cards & navy spotlight bands (2 & 3).
+ */
+async function renderBroadsheetSlideToCanvas(
+  article: Article,
+  slideIndex: number,
+  intel: DealSlideData
+): Promise<HTMLCanvasElement> {
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {
+      // Ignore font-loading timeout
+    }
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context not available');
+
+  const b = intel.broadsheet!;
+  const W = 1080;
+  const H = 1350;
+
+  // Palette constants
+  const sapphireTop = '#142370';
+  const sapphireBottom = '#0B154A';
+  const goldAccent = '#E5B94C';
+  const inkOnGold = '#0C174C';
+  const softIce = '#CBD5E1';
+  const mutedIce = '#B4C0E0';
+
+  const paperBg = '#F8F4EC';
+  const terracotta = '#A34E2D';
+  const terracottaPill = '#9E472A';
+  const inkDark = '#111827';
+  const inkSlate = '#475569';
+  const inkFoot = '#64748B';
+  const cardStroke = '#E4DDD0';
+  const navySpotlight = '#14213D';
+  const sandBg = '#EFE9DC';
+  const sandStroke = '#DDD3C0';
+  const emerald = '#15803D';
+
+  const drawSapphireBackdrop = () => {
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, sapphireTop);
+    grad.addColorStop(1, sapphireBottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+  };
+
+  if (slideIndex === 0) {
+    // SLIDE 1: Deep Sapphire Executive Hook
+    drawSapphireBackdrop();
+    const marginX = 82;
+    const contentW = W - marginX * 2;
+
+    // Gold tracked kicker
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 18px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+    drawTrackedText(ctx, b.slide1.kicker.toUpperCase(), marginX, 146, 2.8);
+
+    // Gold accent bar
+    ctx.fillStyle = goldAccent;
+    ctx.fillRect(marginX, 178, 66, 5);
+
+    // Dominant white serif headline
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 54px "Playfair Display", Georgia, serif';
+    const headLines = getWrappedLines(ctx, b.slide1.headline, contentW);
+    let hy = 266;
+    for (const hl of headLines.slice(0, 4)) {
+      ctx.fillText(hl, marginX, hy);
+      hy += 66;
+    }
+
+    // Italic context line
+    ctx.fillStyle = softIce;
+    ctx.font = 'italic 25px "Newsreader", Georgia, serif';
+    const ctxLines = getWrappedLines(ctx, b.slide1.contextLine, contentW);
+    let cy = hy + 12;
+    for (const cl of ctxLines.slice(0, 2)) {
+      ctx.fillText(cl, marginX, cy);
+      cy += 36;
+    }
+
+    // 3 Numbered Circular Gold Badges
+    let itemY = Math.max(cy + 58, 640);
+    b.slide1.points.slice(0, 3).forEach((pt, idx) => {
+      const badgeRadius = 22;
+      const badgeCenterX = marginX + badgeRadius;
+      const badgeCenterY = itemY - 9;
+
+      ctx.beginPath();
+      ctx.arc(badgeCenterX, badgeCenterY, badgeRadius, 0, Math.PI * 2);
+      ctx.fillStyle = goldAccent;
+      ctx.fill();
+
+      ctx.fillStyle = inkOnGold;
+      ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+      const digit = String(idx + 1);
+      const dw = ctx.measureText(digit).width;
+      ctx.fillText(digit, badgeCenterX - dw / 2, badgeCenterY + 7);
+
+      const spans: RichSpan[] = pt.lead
+        ? [
+            { text: `${pt.lead} `, color: '#FFFFFF', font: '700 25px "Plus Jakarta Sans", sans-serif' },
+            { text: pt.text, color: '#E2E8F0', font: '400 25px "Plus Jakarta Sans", sans-serif' }
+          ]
+        : [
+            { text: pt.text, color: '#FFFFFF', font: '500 25px "Plus Jakarta Sans", sans-serif' }
+          ];
+
+      const nextY = drawWrappedRichSpans(ctx, spans, marginX + 70, itemY, contentW - 70, 36, 3);
+      itemY = Math.max(nextY + 28, itemY + 124);
+    });
+
+    // Hairline bottom divider & attribution
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(marginX, 1214);
+    ctx.lineTo(W - marginX, 1214);
+    ctx.stroke();
+
+    const parts = b.slide1.footerLeft.split('·');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+    const leftLead = parts[0].trim();
+    ctx.fillText(leftLead, marginX, 1262);
+    const leftLeadW = ctx.measureText(leftLead).width;
+
+    if (parts[1]) {
+      ctx.fillStyle = mutedIce;
+      ctx.font = '400 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(` · ${parts[1].trim()}`, marginX + leftLeadW, 1262);
+    }
+
+    ctx.fillStyle = mutedIce;
+    ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+    const rw = ctx.measureText(b.slide1.footerRight).width;
+    ctx.fillText(b.slide1.footerRight, W - marginX - rw, 1262);
+
+    return canvas;
+  }
+
+  if (slideIndex === 1) {
+    // SLIDE 2: Warm Paper Editorial Broadsheet Anatomy
+    ctx.fillStyle = paperBg;
+    ctx.fillRect(0, 0, W, H);
+
+    const marginX = 64;
+    const contentW = W - marginX * 2; // 952
+
+    // Top terracotta kicker
+    ctx.fillStyle = terracotta;
+    ctx.font = '700 16px "JetBrains Mono", "Courier New", monospace';
+    drawTrackedText(ctx, b.slide2.kicker.toUpperCase(), marginX, 82, 2.2);
+
+    // Two-tone headline (dark ink + terracotta accent)
+    const hSpans: RichSpan[] = [
+      { text: `${b.slide2.headlineDark} `, color: inkDark, font: '700 44px "Playfair Display", Georgia, serif' },
+      { text: b.slide2.headlineAccent, color: terracotta, font: '700 44px "Playfair Display", Georgia, serif' }
+    ];
+    const afterHeadY = drawWrappedRichSpans(ctx, hSpans, marginX, 144, contentW, 54, 3);
+
+    // Muted subhead
+    ctx.fillStyle = inkSlate;
+    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+    const subLines = getWrappedLines(ctx, b.slide2.subhead, contentW);
+    let sy = afterHeadY + 6;
+    for (const sl of subLines.slice(0, 2)) {
+      ctx.fillText(sl, marginX, sy);
+      sy += 31;
+    }
+
+    // Section 1 Pill + Title
+    const sec1Y = Math.max(sy + 18, 326);
+    ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+    const tagTxt = b.slide2.section1Tag.toUpperCase();
+    const pillW = ctx.measureText(tagTxt).width + 28;
+    drawRoundedRect(ctx, marginX, sec1Y, pillW, 30, 8, terracottaPill);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(tagTxt, marginX + 14, sec1Y + 20);
+
+    ctx.fillStyle = inkDark;
+    ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+    drawTrackedText(ctx, b.slide2.section1Title.toUpperCase(), marginX + pillW + 14, sec1Y + 21, 1.8);
+
+    // 3-Column KPI Stat Cards
+    const cardY = sec1Y + 44;
+    const cardH = 224;
+    const gap = 18;
+    const cardW = (contentW - gap * 2) / 3;
+
+    b.slide2.metrics.forEach((m, idx) => {
+      const cx = marginX + idx * (cardW + gap);
+      drawRoundedRect(ctx, cx, cardY, cardW, cardH, 14, '#FFFFFF', cardStroke, 1.5);
+
+      let statSize = 40;
+      ctx.fillStyle = terracotta;
+      while (statSize > 24) {
+        ctx.font = `700 ${statSize}px "Plus Jakarta Sans", sans-serif`;
+        if (ctx.measureText(m.stat).width <= cardW - 44) break;
+        statSize -= 2;
+      }
+      ctx.fillText(m.stat, cx + 22, cardY + 58);
+
+      const mSpans: RichSpan[] = [
+        { text: `${m.lead}: `, color: inkDark, font: '700 18.5px "Plus Jakarta Sans", sans-serif' },
+        { text: m.detail, color: inkSlate, font: '400 18.5px "Plus Jakarta Sans", sans-serif' }
+      ];
+      drawWrappedRichSpans(ctx, mSpans, cx + 22, cardY + 100, cardW - 44, 26, 4);
+    });
+
+    // Section 2 Label
+    const sec2Y = cardY + cardH + 38;
+    ctx.fillStyle = inkDark;
+    ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+    drawTrackedText(ctx, b.slide2.section2Label.toUpperCase(), marginX, sec2Y, 1.8);
+
+    // Deep Navy Spotlight Band
+    const spotY = sec2Y + 18;
+    const spotH = 180;
+    drawRoundedRect(ctx, marginX, spotY, contentW, spotH, 16, navySpotlight);
+
+    let spotStatFontSize = 42;
+    ctx.fillStyle = goldAccent;
+    while (spotStatFontSize > 26) {
+      ctx.font = `700 ${spotStatFontSize}px "Plus Jakarta Sans", sans-serif`;
+      if (ctx.measureText(b.slide2.spotlightStat).width <= 216) break;
+      spotStatFontSize -= 2;
+    }
+    const spotStatW = ctx.measureText(b.slide2.spotlightStat).width;
+    ctx.fillText(b.slide2.spotlightStat, marginX + Math.max(24, (266 - spotStatW) / 2), spotY + 104);
+
+    // Subtle divider inside spotlight
+    ctx.strokeStyle = 'rgba(229, 185, 76, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(marginX + 266, spotY + 28);
+    ctx.lineTo(marginX + 266, spotY + spotH - 28);
+    ctx.stroke();
+
+    const spotSpans: RichSpan[] = [
+      { text: b.slide2.spotlightBefore, color: '#FFFFFF', font: '400 22px "Plus Jakarta Sans", sans-serif' },
+      { text: b.slide2.spotlightGold, color: goldAccent, font: '700 22px "Plus Jakarta Sans", sans-serif' },
+      { text: b.slide2.spotlightAfter, color: '#FFFFFF', font: '400 22px "Plus Jakarta Sans", sans-serif' }
+    ];
+    drawWrappedRichSpans(ctx, spotSpans, marginX + 292, spotY + 56, contentW - 322, 32, 4);
+
+    // Warm Cream/Sand Proof Box
+    const boxY = spotY + spotH + 22;
+    const boxH = 184;
+    drawRoundedRect(ctx, marginX, boxY, contentW, boxH, 14, sandBg, sandStroke, 1.5);
+
+    let pY = boxY + 52;
+    b.slide2.proofBullets.slice(0, 2).forEach((pb) => {
+      ctx.fillStyle = emerald;
+      ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('✓', marginX + 28, pY);
+
+      const pbSpans: RichSpan[] = pb.lead
+        ? [
+            { text: `${pb.lead} `, color: inkDark, font: '700 20px "Plus Jakarta Sans", sans-serif' },
+            { text: pb.text, color: '#334155', font: '400 20px "Plus Jakarta Sans", sans-serif' }
+          ]
+        : [{ text: pb.text, color: inkDark, font: '500 20px "Plus Jakarta Sans", sans-serif' }];
+      const nextPy = drawWrappedRichSpans(ctx, pbSpans, marginX + 60, pY, contentW - 92, 28, 2);
+      pY = Math.max(nextPy + 16, pY + 72);
+    });
+
+    // Bottom Two-Tone Punchline
+    const punchY = boxY + boxH + 46;
+    const punchSpans: RichSpan[] = [
+      { text: `${b.slide2.closingDark} `, color: inkDark, font: '700 28px "Playfair Display", Georgia, serif' },
+      { text: b.slide2.closingAccent, color: terracotta, font: '700 28px "Playfair Display", Georgia, serif' }
+    ];
+    drawWrappedRichSpans(ctx, punchSpans, marginX, punchY, contentW, 38, 2);
+
+    // Hairline divider & quiet sources footer
+    ctx.strokeStyle = '#DDD5C7';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(marginX, 1218);
+    ctx.lineTo(W - marginX, 1218);
+    ctx.stroke();
+
+    ctx.fillStyle = inkFoot;
+    ctx.font = '400 14px "Plus Jakarta Sans", sans-serif';
+    const srcLines = getWrappedLines(ctx, b.slide2.sourcesNote, 640);
+    let srcY = 1248;
+    for (const sl of srcLines.slice(0, 2)) {
+      ctx.fillText(sl, marginX, srcY);
+      srcY += 20;
+    }
+
+    ctx.fillStyle = inkDark;
+    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    const psLabel = 'PharmaSignal';
+    ctx.fillText(psLabel, W - marginX - ctx.measureText(psLabel).width, 1248);
+
+    ctx.fillStyle = inkFoot;
+    ctx.font = '400 14px "Plus Jakarta Sans", sans-serif';
+    const subAttr = 'Deal Desk · Verified filing';
+    ctx.fillText(subAttr, W - marginX - ctx.measureText(subAttr).width, 1270);
+
+    return canvas;
+  }
+
+  if (slideIndex === 2) {
+    // SLIDE 3: Warm Paper Diagram & Value vs. Diligence Split
+    ctx.fillStyle = paperBg;
+    ctx.fillRect(0, 0, W, H);
+
+    const marginX = 64;
+    const contentW = W - marginX * 2; // 952
+
+    ctx.fillStyle = terracotta;
+    ctx.font = '700 16px "JetBrains Mono", "Courier New", monospace';
+    drawTrackedText(ctx, b.slide3.kicker.toUpperCase(), marginX, 82, 2.2);
+
+    const h3Spans: RichSpan[] = [
+      { text: `${b.slide3.headlineDark} `, color: inkDark, font: '700 38px "Playfair Display", Georgia, serif' },
+      { text: b.slide3.headlineAccent, color: terracotta, font: '700 38px "Playfair Display", Georgia, serif' }
+    ];
+    const afterH3Y = drawWrappedRichSpans(ctx, h3Spans, marginX, 140, contentW, 48, 2);
+
+    // Light Hero Diagram Card
+    const diagY = Math.max(afterH3Y + 12, 224);
+    const diagH = 516;
+    drawRoundedRect(ctx, marginX, diagY, contentW, diagH, 16, '#FFFFFF', cardStroke, 1.5);
+
+    const diagramSrc = article.imageUrlLight || article.imageUrl;
+    if (diagramSrc) {
+      try {
+        const loadedImg = await loadImageAsync(diagramSrc);
+        const imgAspect = loadedImg.width / loadedImg.height;
+        const frameAspect = (contentW - 28) / (diagH - 28);
+        let dw = contentW - 28;
+        let dh = diagH - 28;
+        let dx = marginX + 14;
+        let dy = diagY + 14;
+        if (imgAspect > frameAspect) {
+          dh = dw / imgAspect;
+          dy = diagY + (diagH - dh) / 2;
+        } else {
+          dw = dh * imgAspect;
+          dx = marginX + (contentW - dw) / 2;
+        }
+        ctx.drawImage(loadedImg, dx, dy, dw, dh);
+      } catch {
+        ctx.fillStyle = terracotta;
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(intel.slide2.diagramLabel, marginX + 36, diagY + 80);
+      }
+    }
+
+    // Two Side-by-Side Rounded Cards: Value Drivers vs. Diligence Gates
+    const colY = diagY + diagH + 24;
+    const colGap = 24;
+    const colW = (contentW - colGap) / 2;
+    const colH = 312;
+
+    // Left Card (Value Drivers)
+    drawRoundedRect(ctx, marginX, colY, colW, colH, 16, '#FFFFFF', cardStroke, 1.5);
+    ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+    const valTagW = ctx.measureText(b.slide3.valueHeader.toUpperCase()).width + 30;
+    drawRoundedRect(ctx, marginX + 24, colY + 22, Math.min(colW - 48, valTagW), 28, 7, '#15803D');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(b.slide3.valueHeader.toUpperCase(), marginX + 38, colY + 41);
+
+    let vY = colY + 82;
+    b.slide3.valuePoints.slice(0, 3).forEach((vp) => {
+      ctx.fillStyle = emerald;
+      ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('✓', marginX + 24, vY);
+      const nextVy = drawWrappedRichSpans(
+        ctx,
+        [{ text: vp, color: inkDark, font: '500 18px "Plus Jakarta Sans", sans-serif' }],
+        marginX + 52,
+        vY,
+        colW - 76,
+        24,
+        3
+      );
+      vY = Math.max(nextVy + 14, vY + 62);
+    });
+
+    // Right Card (Diligence Gates)
+    const rx = marginX + colW + colGap;
+    drawRoundedRect(ctx, rx, colY, colW, colH, 16, '#FFFFFF', cardStroke, 1.5);
+    ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+    const riskTagW = ctx.measureText(b.slide3.riskHeader.toUpperCase()).width + 30;
+    drawRoundedRect(ctx, rx + 24, colY + 22, Math.min(colW - 48, riskTagW), 28, 7, terracottaPill);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(b.slide3.riskHeader.toUpperCase(), rx + 38, colY + 41);
+
+    let rY = colY + 82;
+    b.slide3.riskPoints.slice(0, 3).forEach((rp) => {
+      ctx.fillStyle = terracotta;
+      ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('!', rx + 26, rY);
+      const nextRy = drawWrappedRichSpans(
+        ctx,
+        [{ text: rp, color: inkDark, font: '500 18px "Plus Jakarta Sans", sans-serif' }],
+        rx + 52,
+        rY,
+        colW - 76,
+        24,
+        3
+      );
+      rY = Math.max(nextRy + 14, rY + 62);
+    });
+
+    // Bottom Warm Sand Decision Strip
+    const stripY = colY + colH + 20;
+    const stripH = 104;
+    drawRoundedRect(ctx, marginX, stripY, contentW, stripH, 12, sandBg, sandStroke, 1.25);
+
+    ctx.fillStyle = terracotta;
+    ctx.font = '700 12px "JetBrains Mono", monospace';
+    drawTrackedText(ctx, 'BD DECISION RULE', marginX + 24, stripY + 30, 1.8);
+
+    drawWrappedRichSpans(
+      ctx,
+      [{ text: b.slide3.decisionUseCase, color: inkDark, font: '600 18.5px "Plus Jakarta Sans", sans-serif' }],
+      marginX + 24,
+      stripY + 60,
+      contentW - 48,
+      25,
+      2
+    );
+
+    // Hairline Footer
+    ctx.strokeStyle = '#DDD5C7';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(marginX, 1236);
+    ctx.lineTo(W - marginX, 1236);
+    ctx.stroke();
+
+    ctx.fillStyle = inkDark;
+    ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('PHARMASIGNAL.COM', marginX, 1278);
+
+    ctx.fillStyle = inkFoot;
+    ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
+    const nextTxt = 'Swipe for BD Checklist →';
+    ctx.fillText(nextTxt, W - marginX - ctx.measureText(nextTxt).width, 1278);
+
+    return canvas;
+  }
+
+  // SLIDE 4: Deep Sapphire Executive Principle & Diligence Checklist (Bookend)
+  drawSapphireBackdrop();
+  const marginX = 82;
+  const contentW = W - marginX * 2;
+
+  ctx.fillStyle = goldAccent;
+  ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+  drawTrackedText(ctx, b.slide4.kicker.toUpperCase(), marginX, 134, 2.6);
+
+  ctx.fillStyle = goldAccent;
+  ctx.fillRect(marginX, 166, 66, 5);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'italic 700 38px "Playfair Display", Georgia, serif';
+  const qLines = getWrappedLines(ctx, `“${b.slide4.quote}”`, contentW);
+  let qy = 248;
+  for (const ql of qLines.slice(0, 5)) {
+    ctx.fillText(ql, marginX, qy);
+    qy += 52;
+  }
+
+  const ruleY = Math.max(qy + 22, 480);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.moveTo(marginX, ruleY);
+  ctx.lineTo(W - marginX, ruleY);
+  ctx.stroke();
+
+  ctx.fillStyle = goldAccent;
+  ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+  drawTrackedText(ctx, b.slide4.checklistHeader.toUpperCase(), marginX, ruleY + 46, 2.2);
+
+  let cpY = ruleY + 106;
+  b.slide4.checkpoints.slice(0, 3).forEach((cp, idx) => {
+    const badgeRadius = 21;
+    const bx = marginX + badgeRadius;
+    const by = cpY - 8;
+
+    ctx.beginPath();
+    ctx.arc(bx, by, badgeRadius, 0, Math.PI * 2);
+    ctx.fillStyle = goldAccent;
+    ctx.fill();
+
+    ctx.fillStyle = inkOnGold;
+    ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+    const d = String(idx + 1);
+    ctx.fillText(d, bx - ctx.measureText(d).width / 2, by + 7);
+
+    const nextCpY = drawWrappedRichSpans(
+      ctx,
+      [{ text: cp, color: '#F8FAFC', font: '500 24px "Plus Jakarta Sans", sans-serif' }],
+      marginX + 66,
+      cpY,
+      contentW - 66,
+      34,
+      3
+    );
+    cpY = Math.max(nextCpY + 26, cpY + 106);
+  });
+
+  // High-contrast Sapphire CTA Pill Box
+  const ctaY = 1020;
+  const ctaH = 156;
+  drawRoundedRect(ctx, marginX, ctaY, contentW, ctaH, 16, 'rgba(255, 255, 255, 0.08)', 'rgba(229, 185, 76, 0.72)', 1.5);
+
+  ctx.fillStyle = goldAccent;
+  ctx.font = '700 15px "JetBrains Mono", monospace';
+  drawTrackedText(ctx, b.slide4.ctaLabel.toUpperCase(), marginX + 34, ctaY + 44, 2.0);
+
+  ctx.fillStyle = '#FFFFFF';
+  const cleanUrl = b.slide4.canonicalUrl.replace(/^https?:\/\//, '');
+  const maxUrlW = contentW - 68;
+  let urlFontSize = 21;
+  while (urlFontSize > 13) {
+    ctx.font = `700 ${urlFontSize}px "JetBrains Mono", monospace`;
+    if (ctx.measureText(cleanUrl).width <= maxUrlW) break;
+    urlFontSize -= 1;
+  }
+  ctx.fillText(cleanUrl, marginX + 34, ctaY + 86);
+
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = 'italic 20px "Newsreader", Georgia, serif';
+  ctx.fillText(b.slide4.cadenceLine, marginX + 34, ctaY + 126);
+
+  // Bottom divider & footer
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.moveTo(marginX, 1214);
+  ctx.lineTo(W - marginX, 1214);
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('PharmaSignal', marginX, 1262);
+  const psW = ctx.measureText('PharmaSignal').width;
+  ctx.fillStyle = mutedIce;
+  ctx.font = '400 19px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(' · Deal Desk', marginX + psW, 1262);
+
+  const shareText = 'Save & share with your BD team';
+  const sw = ctx.measureText(shareText).width;
+  ctx.fillText(shareText, W - marginX - sw, 1262);
+
+  return canvas;
+}
+
 /**
  * Pure Canvas 2D Portrait Slide Renderer (1080 × 1350px 4:5 Portrait)
  * Conforms to executive BD standard: verified company anchors, no marketing hype, max 35 words/slide.
  */
-async function renderSlideToCanvas(article: Article, slideIndex: number, intel: DealSlideData): Promise<HTMLCanvasElement> {
+async function renderSlideToCanvas(
+  article: Article,
+  slideIndex: number,
+  intel: DealSlideData,
+  templateStyle: CarouselTemplateStyle = 'broadsheet'
+): Promise<HTMLCanvasElement> {
+  if (templateStyle === 'broadsheet' && (!intel.customSlides || intel.customSlides.length === 0) && intel.broadsheet) {
+    return renderBroadsheetSlideToCanvas(article, slideIndex, intel);
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1350;
@@ -198,9 +869,11 @@ async function renderSlideToCanvas(article: Article, slideIndex: number, intel: 
   ctx.fillText(isDeal ? 'PHARMASIGNAL · DEAL DESK' : 'PHARMASIGNAL · DECISION LENS', marginX + 26, 74);
 
   // Slide Counter
+  const customSlides = intel.customSlides;
+  const totalSlides = customSlides && customSlides.length > 0 ? customSlides.length : 4;
   ctx.fillStyle = inkMuted;
   ctx.font = 'bold 13px "Courier New", Courier, monospace';
-  const slideText = `SLIDE ${slideIndex + 1} OF 4`;
+  const slideText = `SLIDE ${slideIndex + 1} OF ${totalSlides}`;
   const slideTextWidth = ctx.measureText(slideText).width;
   ctx.fillText(slideText, W - marginX - slideTextWidth, 74);
 
@@ -224,13 +897,199 @@ async function renderSlideToCanvas(article: Article, slideIndex: number, intel: 
   ctx.font = 'bold 13px "Courier New", Courier, monospace';
   ctx.fillText('PHARMASIGNAL.COM · BD DECISION INTELLIGENCE', marginX, 1278);
 
-  const footerRightText = slideIndex === 3
+  const footerRightText = slideIndex === totalSlides - 1
     ? 'Follow PharmaSignal on LinkedIn'
     : `Swipe for Slide ${slideIndex + 2} →`;
   ctx.fillStyle = inkMuted;
   ctx.font = '13px "Courier New", Courier, monospace';
   const footerRightW = ctx.measureText(footerRightText).width;
   ctx.fillText(footerRightText, W - marginX - footerRightW, 1278);
+
+  // --- CUSTOM MULTI-SLIDE DECK RENDERER (LIGHT MODE) ---
+  if (customSlides && customSlides[slideIndex]) {
+    const cs = customSlides[slideIndex];
+
+    // Top Kicker Badge
+    ctx.font = 'bold 13px "Courier New", Courier, monospace';
+    const kickerW = Math.min(contentW, ctx.measureText(cs.kicker).width + 32);
+    drawRoundedRect(ctx, marginX, 130, kickerW, 34, 0, goldSoft, goldBorderStrong);
+    ctx.fillStyle = goldDark;
+    ctx.fillText(cs.kicker, marginX + 16, 152);
+
+    if (cs.isCover) {
+      // Cover Headline
+      ctx.fillStyle = inkPrimary;
+      ctx.font = 'bold 46px Georgia, serif';
+      const headLines = getWrappedLines(ctx, cs.headline, contentW);
+      let hy = 228;
+      for (const hl of headLines.slice(0, 3)) {
+        ctx.fillText(hl, marginX, hy);
+        hy += 58;
+      }
+
+      // Cover Lead Card
+      const leadY = hy + 10;
+      const leadH = 148;
+      drawRoundedRect(ctx, marginX, leadY, contentW, leadH, 0, cardBg, goldBorderStrong, 1.5);
+      ctx.fillStyle = gold;
+      ctx.fillRect(marginX, leadY, 8, leadH);
+      ctx.fillStyle = inkBody;
+      ctx.font = '24px Georgia, serif';
+      const bodyLines = getWrappedLines(ctx, cs.body, contentW - 56);
+      let by = leadY + 46;
+      for (const bl of bodyLines.slice(0, 3)) {
+        ctx.fillText(bl, marginX + 28, by);
+        by += 36;
+      }
+
+      // Embedded Light Blueprint Visual
+      const imgFrameY = leadY + leadH + 26;
+      const imgFrameH = 490;
+      drawRoundedRect(ctx, marginX, imgFrameY, contentW, imgFrameH, 0, cardBg, goldBorder);
+      const diagramSrc = article.imageUrlLight || article.imageUrl;
+      if (diagramSrc) {
+        try {
+          const loadedImg = await loadImageAsync(diagramSrc);
+          const imgAspect = loadedImg.width / loadedImg.height;
+          const frameAspect = (contentW - 24) / (imgFrameH - 24);
+          let dw = contentW - 24;
+          let dh = imgFrameH - 24;
+          let dx = marginX + 12;
+          let dy = imgFrameY + 12;
+          if (imgAspect > frameAspect) {
+            dh = dw / imgAspect;
+            dy = imgFrameY + (imgFrameH - dh) / 2;
+          } else {
+            dw = dh * imgAspect;
+            dx = marginX + (contentW - dw) / 2;
+          }
+          ctx.drawImage(loadedImg, dx, dy, dw, dh);
+        } catch {
+          // Ignore image load error
+        }
+      }
+
+      if (cs.highlightText) {
+        const footY = imgFrameY + imgFrameH + 26;
+        drawRoundedRect(ctx, marginX, footY, contentW, 110, 0, subCardBg, goldBorder);
+        ctx.fillStyle = goldDark;
+        ctx.font = 'bold 12px "Courier New", Courier, monospace';
+        ctx.fillText(cs.highlightLabel || 'THESIS', marginX + 24, footY + 34);
+        ctx.fillStyle = inkPrimary;
+        ctx.font = 'bold 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const hLines = getWrappedLines(ctx, cs.highlightText, contentW - 48);
+        let hty = footY + 68;
+        for (const htl of hLines.slice(0, 2)) {
+          ctx.fillText(htl, marginX + 24, hty);
+          hty += 28;
+        }
+      }
+      return canvas;
+    }
+
+    if (cs.isClosing) {
+      // Closing Principle Card
+      const qY = 210;
+      const qH = 380;
+      drawRoundedRect(ctx, marginX, qY, contentW, qH, 0, cardBg, goldBorderStrong, 2);
+      ctx.fillStyle = gold;
+      ctx.fillRect(marginX, qY, contentW, 8);
+
+      ctx.fillStyle = inkPrimary;
+      ctx.font = 'bold italic 38px Georgia, serif';
+      const qLines = getWrappedLines(ctx, cs.headline, contentW - 88);
+      let qyPos = qY + 110;
+      for (const ql of qLines.slice(0, 5)) {
+        const qw = ctx.measureText(ql).width;
+        ctx.fillText(ql, (W - qw) / 2, qyPos);
+        qyPos += 52;
+      }
+
+      // Meta-trend Body Box
+      const bY = qY + qH + 40;
+      const bH = 220;
+      drawRoundedRect(ctx, marginX, bY, contentW, bH, 0, subCardBg, goldBorder);
+      ctx.fillStyle = inkBody;
+      ctx.font = '25px Georgia, serif';
+      const bLines = getWrappedLines(ctx, cs.body, contentW - 80);
+      let byPos = bY + 78;
+      for (const bl of bLines.slice(0, 3)) {
+        const bw = ctx.measureText(bl).width;
+        ctx.fillText(bl, (W - bw) / 2, byPos);
+        byPos += 40;
+      }
+
+      // High-contrast Navy CTA Block
+      const ctaY = bY + bH + 44;
+      const ctaH = 210;
+      drawRoundedRect(ctx, marginX, ctaY, contentW, ctaH, 0, inkPrimary, gold, 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 21px "Courier New", Courier, monospace';
+      const ctaLines = getWrappedLines(ctx, cs.ctaLine || `Read on PharmaSignal`, contentW - 60);
+      let cyPos = ctaY + 64;
+      for (const cl of ctaLines.slice(0, 2)) {
+        const cw = ctx.measureText(cl).width;
+        ctx.fillText(cl, (W - cw) / 2, cyPos);
+        cyPos += 34;
+      }
+
+      ctx.fillStyle = '#E5C368';
+      ctx.font = 'bold 20px Georgia, serif';
+      const cadence = cs.cadenceLine || 'Get the PharmaSignal Decision Brief — every two weeks.';
+      const cadW = ctx.measureText(cadence).width;
+      ctx.fillText(cadence, (W - cadW) / 2, ctaY + 162);
+
+      return canvas;
+    }
+
+    // Standard Numbered Trend Slide (Slides 2–8)
+    ctx.fillStyle = inkPrimary;
+    ctx.font = 'bold 40px Georgia, serif';
+    const headLines = getWrappedLines(ctx, cs.headline, contentW);
+    let hy = 235;
+    for (const hl of headLines.slice(0, 3)) {
+      ctx.fillText(hl, marginX, hy);
+      hy += 54;
+    }
+
+    // Main Evidence / Insight Card
+    const cardY = Math.max(hy + 20, 380);
+    const cardH = 420;
+    drawRoundedRect(ctx, marginX, cardY, contentW, cardH, 0, cardBg, goldBorderStrong, 1.5);
+    ctx.fillStyle = gold;
+    ctx.fillRect(marginX, cardY, 8, cardH);
+
+    ctx.fillStyle = inkBody;
+    ctx.font = '29px Georgia, serif';
+    const bLines = getWrappedLines(ctx, cs.body, contentW - 72);
+    let by = cardY + 95;
+    for (const bl of bLines.slice(0, 6)) {
+      ctx.fillText(bl, marginX + 36, by);
+      by += 46;
+    }
+
+    // Bottom Highlight Mechanism / BD Question Card
+    if (cs.highlightText) {
+      const hlY = cardY + cardH + 36;
+      const hlH = 260;
+      drawRoundedRect(ctx, marginX, hlY, contentW, hlH, 0, subCardBg, goldBorder, 1.5);
+
+      ctx.fillStyle = goldDark;
+      ctx.font = 'bold 15px "Courier New", Courier, monospace';
+      ctx.fillText(cs.highlightLabel || 'STRUCTURAL TAKEAWAY', marginX + 36, hlY + 52);
+
+      ctx.fillStyle = inkPrimary;
+      ctx.font = 'bold 27px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const hLines = getWrappedLines(ctx, cs.highlightText, contentW - 72);
+      let hty = hlY + 114;
+      for (const htl of hLines.slice(0, 3)) {
+        ctx.fillText(htl, marginX + 36, hty);
+        hty += 40;
+      }
+    }
+
+    return canvas;
+  }
 
   // --- SLIDE SPECIFIC CONTENT (y: 120 - 1220) ---
   if (slideIndex === 0) {
@@ -632,6 +1491,8 @@ export default function LinkedInCarouselModal({
   darkMode = true
 }: LinkedInCarouselModalProps) {
   const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [templateStyle, setTemplateStyle] = useState<CarouselTemplateStyle>('broadsheet');
+  const [activeCopyTab, setActiveCopyTab] = useState<'post' | 'poll' | 'brief'>('post');
   const [pdfProgress, setPdfProgress] = useState<string | null>(null);
   const [isGeneratingPng, setIsGeneratingPng] = useState<boolean>(false);
   const [copiedPost, setCopiedPost] = useState<boolean>(false);
@@ -643,6 +1504,8 @@ export default function LinkedInCarouselModal({
     // Reset to slide 0 whenever opened
     if (isOpen) {
       setActiveSlide(0);
+      setTemplateStyle('broadsheet');
+      setActiveCopyTab('post');
       setDownloadError(null);
       setDownloadSuccess(null);
     }
@@ -650,8 +1513,9 @@ export default function LinkedInCarouselModal({
 
   if (!isOpen || !article) return null;
 
-  const totalSlides = 4;
   const intel = getDealSlideData(article);
+  const customSlides = intel.customSlides;
+  const totalSlides = customSlides && customSlides.length > 0 ? customSlides.length : 4;
   const isDeal = !!article.isDealSignal;
   const canonicalUrl = intel.slide4.canonicalUrl;
   const isMissingCanonical = !canonicalUrl || 
@@ -659,7 +1523,8 @@ export default function LinkedInCarouselModal({
     canonicalUrl.includes('ADD AFTER PUBLICATION') || 
     canonicalUrl.includes('CANONICAL') ||
     canonicalUrl.includes('placeholder') ||
-    !canonicalUrl.startsWith('https://pharmasignal.com/deal-signals/');
+    (!canonicalUrl.startsWith('https://pharmasignal.com/deal-signals/') &&
+     !canonicalUrl.startsWith('https://pharmasignal.com/explainers/'));
 
   const handleNext = () => {
     setActiveSlide((prev) => (prev + 1) % totalSlides);
@@ -669,9 +1534,15 @@ export default function LinkedInCarouselModal({
     setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
 
-  // Copy Executive LinkedIn Post Text
+  const activeCopyText = activeCopyTab === 'poll' && intel.linkedInPoll
+    ? intel.linkedInPoll
+    : activeCopyTab === 'brief' && intel.decisionBriefEmail
+      ? intel.decisionBriefEmail
+      : intel.linkedInPost;
+
+  // Copy Executive LinkedIn Post / Poll / Brief Text
   const handleCopyPostText = () => {
-    const postCopy = intel.linkedInPost;
+    const postCopy = activeCopyText;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(postCopy);
     } else {
@@ -701,6 +1572,10 @@ export default function LinkedInCarouselModal({
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
+  const effectiveTemplate: CarouselTemplateStyle = (!customSlides || customSlides.length === 0) && intel.broadsheet
+    ? templateStyle
+    : 'classic';
+
   // Export 4-Page PDF Carousel (1080 × 1350 portrait)
   const handleExportPDF = async () => {
     setPdfProgress('Rendering slides...');
@@ -718,7 +1593,7 @@ export default function LinkedInCarouselModal({
 
       for (let i = 0; i < totalSlides; i++) {
         setPdfProgress(`Rendering Slide ${i + 1} of ${totalSlides}...`);
-        const slideCanvas = await renderSlideToCanvas(article, i, intel);
+        const slideCanvas = await renderSlideToCanvas(article, i, intel, effectiveTemplate);
         const imgData = slideCanvas.toDataURL('image/jpeg', 0.94);
 
         if (i > 0) {
@@ -728,7 +1603,25 @@ export default function LinkedInCarouselModal({
         // Add selectable text layer stream before visual raster
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(12);
-        if (i === 0) {
+        if (customSlides && customSlides[i]) {
+          pdf.text(customSlides[i].headline, 64, 100);
+          pdf.text(customSlides[i].body, 64, 130);
+        } else if (effectiveTemplate === 'broadsheet' && intel.broadsheet) {
+          const b = intel.broadsheet;
+          if (i === 0) {
+            pdf.text(b.slide1.headline, 64, 100);
+            pdf.text(b.slide1.points.map((p) => p.text).join(' '), 64, 130);
+          } else if (i === 1) {
+            pdf.text(`${b.slide2.headlineDark} ${b.slide2.headlineAccent}`, 64, 100);
+            pdf.text(b.slide2.subhead, 64, 130);
+          } else if (i === 2) {
+            pdf.text(`${b.slide3.headlineDark} ${b.slide3.headlineAccent}`, 64, 100);
+            pdf.text(b.slide3.decisionUseCase, 64, 130);
+          } else if (i === 3) {
+            pdf.text(b.slide4.quote, 64, 100);
+            pdf.text(b.slide4.canonicalUrl, 64, 130);
+          }
+        } else if (i === 0) {
           pdf.text(intel.slide1.headline, 64, 100);
           pdf.text(intel.slide1.summary, 64, 130);
         } else if (i === 1) {
@@ -747,7 +1640,8 @@ export default function LinkedInCarouselModal({
       }
 
       setPdfProgress('Finalizing PDF package...');
-      const fileName = `pharmasignal-${article.id}-linkedin-carousel.pdf`;
+      const styleSuffix = effectiveTemplate === 'broadsheet' ? '-broadsheet' : '';
+      const fileName = `pharmasignal-${article.id}${styleSuffix}-linkedin-carousel.pdf`;
       const blob = pdf.output('blob');
       triggerFileDownload(blob, fileName);
 
@@ -769,10 +1663,11 @@ export default function LinkedInCarouselModal({
     setDownloadSuccess(null);
 
     try {
-      const slideCanvas = await renderSlideToCanvas(article, activeSlide, intel);
+      const slideCanvas = await renderSlideToCanvas(article, activeSlide, intel, effectiveTemplate);
       slideCanvas.toBlob((blob) => {
         if (blob) {
-          const fileName = `pharmasignal-${article.id}-slide-${activeSlide + 1}.png`;
+          const styleSuffix = effectiveTemplate === 'broadsheet' ? '-broadsheet' : '';
+          const fileName = `pharmasignal-${article.id}${styleSuffix}-slide-${activeSlide + 1}.png`;
           triggerFileDownload(blob, fileName);
           setDownloadSuccess(`Slide #${activeSlide + 1} PNG downloaded!`);
           setTimeout(() => setDownloadSuccess(null), 3000);
@@ -795,19 +1690,20 @@ export default function LinkedInCarouselModal({
     setDownloadError(null);
 
     try {
+      const styleSuffix = effectiveTemplate === 'broadsheet' ? '-broadsheet' : '';
       for (let i = 0; i < totalSlides; i++) {
-        const slideCanvas = await renderSlideToCanvas(article, i, intel);
+        const slideCanvas = await renderSlideToCanvas(article, i, intel, effectiveTemplate);
         await new Promise<void>((resolve) => {
           slideCanvas.toBlob((blob) => {
             if (blob) {
-              const fileName = `pharmasignal-${article.id}-slide-${i + 1}.png`;
+              const fileName = `pharmasignal-${article.id}${styleSuffix}-slide-${i + 1}.png`;
               triggerFileDownload(blob, fileName);
             }
             setTimeout(resolve, 500);
           }, 'image/png');
         });
       }
-      setDownloadSuccess('All 4 slides downloaded successfully!');
+      setDownloadSuccess(`All ${totalSlides} slides downloaded successfully!`);
       setTimeout(() => setDownloadSuccess(null), 4000);
     } catch (err) {
       console.error('Error exporting all PNGs:', err);
@@ -848,7 +1744,9 @@ export default function LinkedInCarouselModal({
                     LINKEDIN CAROUSEL EXPORTER
                   </span>
                   <span className="text-[9px] font-mono px-2 py-0.5 bg-[#9A7426]/10 text-[#805F1C] border border-[#9A7426]/30 uppercase">
-                    4:5 Portrait Standard (1080 × 1350 · Light Mode)
+                    {effectiveTemplate === 'broadsheet'
+                      ? '4:5 Portrait (1080 × 1350 · Editorial Broadsheet)'
+                      : '4:5 Portrait (1080 × 1350 · Classic Blueprint)'}
                   </span>
                 </div>
                 <h2 className="font-serif text-sm sm:text-base font-bold text-[#061426] leading-none line-clamp-1 mt-0.5">
@@ -918,280 +1816,696 @@ export default function LinkedInCarouselModal({
             {/* Left Column: Carousel Visual Slide Screen (7 cols) */}
             <div className="w-full lg:col-span-7 flex flex-col items-center">
 
-              {/* Slide Screen Frame - Exact 4:5 Portrait Light Mode Preview */}
-              <div
-                className="w-full max-w-[420px] aspect-[4/5] bg-[#F8F9FA] border-2 border-[#9A7426]/50 shadow-xl relative overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none"
-              >
-                {/* Subtle Grid Background */}
-                <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#9A7426_1px,transparent_1px)] [background-size:16px_16px]" />
-
-                {/* Top Bar of Slide */}
-                <div className="relative z-10 flex items-center justify-between border-b border-[#9A7426]/30 pb-2">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 bg-[#9A7426]" />
-                    <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-[#805F1C] uppercase">
-                      PHARMASIGNAL · {isDeal ? 'DEAL DESK' : 'DECISION LENS'}
-                    </span>
-                  </div>
-                  <span className="font-mono text-[9px] sm:text-[10px] text-slate-600 tracking-wider uppercase font-semibold">
-                    SLIDE {activeSlide + 1} OF {totalSlides}
-                  </span>
+              {/* Template Switcher (when using standard 4-slide deck) */}
+              {(!customSlides || customSlides.length === 0) && intel.broadsheet && (
+                <div className="w-full max-w-[420px] flex items-center justify-between gap-2 mb-3 bg-white border border-[#D9C8A4] p-1">
+                  <button
+                    type="button"
+                    onClick={() => setTemplateStyle('broadsheet')}
+                    className={`flex-1 py-1.5 px-2.5 text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                      templateStyle === 'broadsheet'
+                        ? 'bg-[#101D5E] text-[#E5B94C]'
+                        : 'text-slate-600 hover:text-[#061426] hover:bg-slate-50'
+                    }`}
+                  >
+                    Editorial Broadsheet
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTemplateStyle('classic')}
+                    className={`flex-1 py-1.5 px-2.5 text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                      templateStyle === 'classic'
+                        ? 'bg-[#061426] text-[#E5C368]'
+                        : 'text-slate-600 hover:text-[#061426] hover:bg-slate-50'
+                    }`}
+                  >
+                    Classic Blueprint
+                  </button>
                 </div>
+              )}
 
-                {/* Slide Dynamic Content */}
-                <div className="relative z-10 my-auto py-1 sm:py-2 overflow-hidden flex-1 flex flex-col justify-center">
+              {/* Slide Screen Frame - Exact 4:5 Portrait Preview */}
+              {effectiveTemplate === 'broadsheet' && intel.broadsheet ? (
+                <div
+                  className={`w-full max-w-[420px] aspect-[4/5] shadow-xl relative overflow-hidden flex flex-col justify-between select-none ${
+                    activeSlide === 0 || activeSlide === 3
+                      ? 'bg-gradient-to-b from-[#142370] to-[#0B154A] text-white p-6 sm:p-7'
+                      : 'bg-[#F8F4EC] text-[#111827] border border-[#DDD3C0] p-5 sm:p-6'
+                  }`}
+                >
                   <AnimatePresence mode="wait">
                     {activeSlide === 0 && (
-                      /* SLIDE 1: Executive Deal Brief & Counterparty Anchors */
                       <motion.div
-                        key="slide-0"
-                        initial={{ opacity: 0, x: 20 }}
+                        key="broadsheet-0"
+                        initial={{ opacity: 0, x: 18 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-2 sm:space-y-2.5"
+                        exit={{ opacity: 0, x: -18 }}
+                        className="flex-1 flex flex-col justify-between h-full"
                       >
-                        <div className="inline-block px-2 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
-                          {intel.slide1.counterparties.tag || 'DEAL SIGNAL'} · {article.date?.toUpperCase()}
-                        </div>
-
-                        {/* Verified Counterparty Anchors */}
-                        <div className="p-2 sm:p-2.5 bg-white border border-[#9A7426]/45 flex flex-col gap-1.5 shadow-sm">
-                          <div className="grid grid-cols-2 gap-1.5">
-                            <div className="p-1.5 bg-slate-50 border border-[#9A7426]/35">
-                              <span className="text-[7px] font-mono text-[#805F1C] block font-bold">ORIGINATOR</span>
-                              <span className="text-[10px] sm:text-[11px] font-serif font-bold text-[#061426] leading-tight block">
-                                {intel.slide1.counterparties.originator}
-                              </span>
-                            </div>
-                            <div className="p-1.5 bg-slate-50 border border-[#9A7426]/35">
-                              <span className="text-[7px] font-mono text-[#805F1C] block font-bold">PARTNER</span>
-                              <span className="text-[10px] sm:text-[11px] font-serif font-bold text-[#061426] leading-tight block">
-                                {intel.slide1.counterparties.partner}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="text-center pt-0.5 border-t border-[#9A7426]/25">
-                            <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#805F1C] block">
-                              {intel.slide1.counterparties.relationshipLabel}
+                        <div className="space-y-3 pt-1">
+                          <div>
+                            <span className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#E5B94C] uppercase block">
+                              {intel.broadsheet.slide1.kicker}
                             </span>
-                            <div className="flex items-center justify-center gap-1 text-[8px] font-mono text-[#061426]">
-                              <span>↓</span>
-                              <span className="font-bold">{intel.slide1.counterparties.accessLabel}</span>
-                            </div>
-                            {intel.slide1.counterparties.tag && (
-                              <span className="text-[7px] font-mono text-[#9A7426] tracking-widest block uppercase">
-                                {intel.slide1.counterparties.tag}
-                              </span>
-                            )}
+                            <div className="w-10 h-[3px] bg-[#E5B94C] mt-2" />
                           </div>
+
+                          <h3 className="font-serif text-[21px] sm:text-[23px] font-bold text-white leading-[1.18] tracking-tight">
+                            {intel.broadsheet.slide1.headline}
+                          </h3>
+
+                          <p className="font-serif italic text-[11px] sm:text-[11.5px] text-[#CBD5E1] leading-snug">
+                            {intel.broadsheet.slide1.contextLine}
+                          </p>
                         </div>
 
-                        <h3 className="font-serif text-xs sm:text-sm font-bold text-[#061426] leading-snug line-clamp-2">
-                          {intel.slide1.headline}
-                        </h3>
-
-                        {/* 3 Parameter Chips */}
-                        <div className="grid grid-cols-3 gap-1">
-                          {intel.slide1.metrics.map((m, idx) => (
-                            <div key={idx} className="p-1 sm:p-1.5 bg-white border border-[#D9C8A4]">
-                              <span className="text-[6.5px] font-mono text-[#805F1C] block uppercase font-bold">
-                                {m.label}
+                        <div className="space-y-3 my-auto py-2">
+                          {intel.broadsheet.slide1.points.slice(0, 3).map((pt, idx) => (
+                            <div key={idx} className="flex items-start gap-2.5">
+                              <span className="w-5 h-5 rounded-full bg-[#E5B94C] text-[#0C174C] font-sans font-bold text-[10.5px] flex items-center justify-center shrink-0 mt-0.5">
+                                {idx + 1}
                               </span>
-                              <span className="text-[8.5px] sm:text-[9px] font-sans font-semibold text-[#061426] block line-clamp-1">
-                                {m.val}
-                              </span>
+                              <p className="font-sans text-[10.5px] sm:text-[11px] leading-[1.4] text-[#E2E8F0]">
+                                {pt.lead && <strong className="text-white font-bold">{pt.lead} </strong>}
+                                {pt.text}
+                              </p>
                             </div>
                           ))}
                         </div>
 
-                        {/* Summary Brief */}
-                        <div className="p-2 bg-white border border-[#D9C8A4] border-l-2 border-l-[#9A7426]">
-                          <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block mb-0.5">
-                            Executive Deal Brief
+                        <div className="border-t border-white/25 pt-2.5 flex items-center justify-between text-[9px] font-sans">
+                          <span className="text-[#B4C0E0]">
+                            <strong className="text-white font-bold">
+                              {intel.broadsheet.slide1.footerLeft.split('·')[0].trim()}
+                            </strong>
+                            {intel.broadsheet.slide1.footerLeft.includes('·')
+                              ? ` · ${intel.broadsheet.slide1.footerLeft.split('·')[1].trim()}`
+                              : ''}
                           </span>
-                          <p className="font-serif text-[9.5px] sm:text-[10.5px] text-slate-800 italic leading-relaxed line-clamp-3">
-                            "{intel.slide1.summary}"
-                          </p>
+                          <span className="text-[#B4C0E0] font-medium">
+                            {intel.broadsheet.slide1.footerRight}
+                          </span>
                         </div>
                       </motion.div>
                     )}
 
                     {activeSlide === 1 && (
-                      /* SLIDE 2: Transaction Architecture */
                       <motion.div
-                        key="slide-1"
-                        initial={{ opacity: 0, x: 20 }}
+                        key="broadsheet-1"
+                        initial={{ opacity: 0, x: 18 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-2 sm:space-y-2.5"
+                        exit={{ opacity: 0, x: -18 }}
+                        className="flex-1 flex flex-col justify-between h-full"
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="text-[8.5px] sm:text-[9.5px] font-mono tracking-widest text-[#805F1C] font-bold uppercase">
-                            {intel.slide2.title}
+                        <div className="space-y-1.5">
+                          <span className="font-mono text-[8.5px] font-bold tracking-[0.16em] text-[#A34E2D] uppercase block">
+                            {intel.broadsheet.slide2.kicker}
                           </span>
-                          <span className="text-[7.5px] font-mono text-slate-600 uppercase">
-                            {intel.slide2.subtitle}
-                          </span>
+                          <h3 className="font-serif text-[16.5px] sm:text-[18px] font-bold leading-[1.15] text-[#111827]">
+                            {intel.broadsheet.slide2.headlineDark}{' '}
+                            <span className="text-[#A34E2D]">{intel.broadsheet.slide2.headlineAccent}</span>
+                          </h3>
+                          <p className="font-sans text-[9.5px] text-[#475569] font-medium leading-snug line-clamp-2">
+                            {intel.broadsheet.slide2.subhead}
+                          </p>
                         </div>
 
-                        {/* Diagram Viewport (Light Hero Image) */}
-                        <div className="w-full aspect-[16/10] overflow-hidden border border-[#9A7426]/45 bg-white flex items-center justify-center relative shadow-sm">
-                          {(article.imageUrlLight || article.imageUrl) ? (
-                            <img
-                              src={article.imageUrlLight || article.imageUrl}
-                              alt={article.title}
-                              className="w-full h-full object-contain object-center"
-                              crossOrigin="anonymous"
-                            />
-                          ) : (
-                            <div className="p-3 text-center">
-                              <span className="text-xs font-mono text-[#805F1C] block font-bold">
-                                {intel.slide2.diagramLabel}
+                        {/* Section 1 Pill + 3 KPI Cards */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-1.5">
+                            <span className="px-2 py-0.5 rounded bg-[#9E472A] text-white font-sans font-bold text-[7.5px] uppercase tracking-wider shrink-0">
+                              {intel.broadsheet.slide2.section1Tag}
+                            </span>
+                            <span className="font-sans font-bold text-[7.5px] tracking-[0.1em] text-[#111827] uppercase truncate">
+                              {intel.broadsheet.slide2.section1Title}
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {intel.broadsheet.slide2.metrics.map((m, idx) => (
+                              <div
+                                key={idx}
+                                className="bg-white border border-[#E4DDD0] rounded-lg p-2 flex flex-col justify-start"
+                              >
+                                <span className="font-sans font-bold text-[13px] sm:text-[14px] text-[#A34E2D] leading-none mb-1 block">
+                                  {m.stat}
+                                </span>
+                                <p className="font-sans text-[8px] leading-[1.3] text-[#475569] line-clamp-3">
+                                  <strong className="text-[#111827] font-bold">{m.lead}:</strong> {m.detail}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Section 2 Deep Navy Spotlight Band + Warm Sand Proof Box */}
+                        <div className="space-y-1.5">
+                          <span className="font-sans font-bold text-[7.5px] tracking-[0.12em] text-[#111827] uppercase block">
+                            {intel.broadsheet.slide2.section2Label}
+                          </span>
+
+                          <div className="bg-[#14213D] rounded-lg px-3 py-2.5 flex items-center gap-2.5 text-white">
+                            <div className="w-[74px] shrink-0 text-center border-r border-[#E5B94C]/30 pr-2">
+                              <span className="font-sans font-bold text-[12px] sm:text-[13px] text-[#E5B94C] leading-tight block">
+                                {intel.broadsheet.slide2.spotlightStat}
                               </span>
                             </div>
-                          )}
+                            <p className="font-sans text-[8.5px] leading-[1.35] text-white line-clamp-3">
+                              {intel.broadsheet.slide2.spotlightBefore}
+                              <strong className="text-[#E5B94C] font-bold">
+                                {intel.broadsheet.slide2.spotlightGold}
+                              </strong>
+                              {intel.broadsheet.slide2.spotlightAfter}
+                            </p>
+                          </div>
+
+                          <div className="bg-[#EFE9DC] border border-[#DDD3C0] rounded-lg px-2.5 py-2 space-y-1">
+                            {intel.broadsheet.slide2.proofBullets.slice(0, 2).map((pb, idx) => (
+                              <div key={idx} className="flex items-start gap-1.5 text-[8.5px] leading-[1.3]">
+                                <span className="text-[#15803D] font-bold shrink-0">✓</span>
+                                <p className="font-sans text-[#334155] line-clamp-2">
+                                  {pb.lead && <strong className="text-[#111827] font-bold">{pb.lead} </strong>}
+                                  {pb.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
 
-                        {/* Structural Boundaries */}
-                        <div className="p-2 sm:p-2.5 bg-white border border-[#D9C8A4] space-y-1.5">
-                          <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block">
-                            Key Transaction Boundaries
-                          </span>
-                          {intel.slide2.takeaways.map((takeaway, idx) => (
-                            <div key={idx} className="flex items-start gap-1 text-[8.5px] sm:text-[9.5px] text-slate-800 leading-tight">
-                              <span className="text-[#9A7426] font-mono">▪</span>
-                              <p className="line-clamp-2">{takeaway}</p>
+                        <div className="space-y-1.5">
+                          <p className="font-serif text-[11px] font-bold leading-snug text-[#111827]">
+                            {intel.broadsheet.slide2.closingDark}{' '}
+                            <span className="text-[#A34E2D]">{intel.broadsheet.slide2.closingAccent}</span>
+                          </p>
+                          <div className="border-t border-[#DDD5C7] pt-1.5 flex items-center justify-between gap-2">
+                            <span className="font-sans text-[6.5px] text-[#64748B] line-clamp-2 leading-tight">
+                              {intel.broadsheet.slide2.sourcesNote}
+                            </span>
+                            <div className="text-right shrink-0">
+                              <span className="font-sans font-bold text-[8px] text-[#111827] block leading-none">
+                                PharmaSignal
+                              </span>
+                              <span className="font-sans text-[6.5px] text-[#64748B] block">
+                                Deal Desk · Verified filing
+                              </span>
                             </div>
-                          ))}
+                          </div>
                         </div>
                       </motion.div>
                     )}
 
                     {activeSlide === 2 && (
-                      /* SLIDE 3: The PharmaSignal Read */
                       <motion.div
-                        key="slide-2"
-                        initial={{ opacity: 0, x: 20 }}
+                        key="broadsheet-2"
+                        initial={{ opacity: 0, x: 18 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-2 sm:space-y-2.5"
+                        exit={{ opacity: 0, x: -18 }}
+                        className="flex-1 flex flex-col justify-between h-full"
                       >
-                        <div className="inline-block px-2 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
-                          THE PHARMASIGNAL READ
-                        </div>
-
-                        <div className="p-2 bg-white border border-[#D9C8A4] border-l-2 border-l-[#9A7426]">
-                          <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block">
-                            PRIMARY MECHANISM
+                        <div className="space-y-1">
+                          <span className="font-mono text-[8.5px] font-bold tracking-[0.16em] text-[#A34E2D] uppercase block">
+                            {intel.broadsheet.slide3.kicker}
                           </span>
-                          <h4 className="font-serif text-xs font-bold text-[#061426] leading-snug">
-                            {intel.slide3.mechanismTitle}
-                          </h4>
-                          <p className="text-[8.5px] sm:text-[9px] text-slate-600 font-sans mt-0.5 line-clamp-2">
-                            {intel.slide3.mechanismSummary}
-                          </p>
+                          <h3 className="font-serif text-[15px] sm:text-[16.5px] font-bold leading-[1.16] text-[#111827]">
+                            {intel.broadsheet.slide3.headlineDark}{' '}
+                            <span className="text-[#A34E2D]">{intel.broadsheet.slide3.headlineAccent}</span>
+                          </h3>
                         </div>
 
-                        {/* Value Driver vs Risk Cards */}
-                        <div className="grid grid-cols-2 gap-1.5 text-left">
-                          <div className="p-1.5 sm:p-2 bg-white border border-[#D9C8A4]">
-                            <span className="text-[7px] font-mono text-[#805F1C] uppercase block font-bold mb-1">
-                              {intel.slide3.valueHeader}
+                        <div className="w-full aspect-[16/9] rounded-lg bg-white border border-[#E4DDD0] p-1.5 flex items-center justify-center overflow-hidden">
+                          {(article.imageUrlLight || article.imageUrl) && (
+                            <img
+                              src={article.imageUrlLight || article.imageUrl}
+                              alt={article.title}
+                              className="w-full h-full object-contain"
+                            />
+                          )}
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="bg-white border border-[#E4DDD0] rounded-lg p-2 space-y-1.5">
+                            <span className="inline-block px-1.5 py-0.5 rounded bg-[#15803D] text-white font-sans font-bold text-[7px] uppercase tracking-wider">
+                              {intel.broadsheet.slide3.valueHeader}
                             </span>
                             <ul className="space-y-1">
-                              {intel.slide3.valuePoints.slice(0, 2).map((vp, i) => (
-                                <li key={i} className="text-[7.5px] sm:text-[8.5px] text-slate-800 leading-tight flex items-start gap-1">
-                                  <span className="text-emerald-700 font-bold">✓</span>
+                              {intel.broadsheet.slide3.valuePoints.slice(0, 3).map((vp, idx) => (
+                                <li key={idx} className="flex items-start gap-1 text-[7.5px] leading-[1.3] text-[#111827]">
+                                  <span className="text-[#15803D] font-bold shrink-0">✓</span>
                                   <span className="line-clamp-2">{vp}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
 
-                          <div className="p-1.5 sm:p-2 bg-white border border-[#D9C8A4]">
-                            <span className="text-[7px] font-mono text-[#805F1C] uppercase block font-bold mb-1">
-                              {intel.slide3.frictionHeader}
+                          <div className="bg-white border border-[#E4DDD0] rounded-lg p-2 space-y-1.5">
+                            <span className="inline-block px-1.5 py-0.5 rounded bg-[#9E472A] text-white font-sans font-bold text-[7px] uppercase tracking-wider">
+                              {intel.broadsheet.slide3.riskHeader}
                             </span>
                             <ul className="space-y-1">
-                              {intel.slide3.frictionPoints.slice(0, 2).map((fp, i) => (
-                                <li key={i} className="text-[7.5px] sm:text-[8.5px] text-slate-800 leading-tight flex items-start gap-1">
-                                  <span className="text-amber-700 font-bold">!</span>
-                                  <span className="line-clamp-2">{fp}</span>
+                              {intel.broadsheet.slide3.riskPoints.slice(0, 3).map((rp, idx) => (
+                                <li key={idx} className="flex items-start gap-1 text-[7.5px] leading-[1.3] text-[#111827]">
+                                  <span className="text-[#A34E2D] font-bold shrink-0">!</span>
+                                  <span className="line-clamp-2">{rp}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
                         </div>
 
-                        {/* Decision Context */}
-                        <div className="p-1.5 bg-slate-100 border border-[#D9C8A4]">
-                          <span className="text-[7px] font-mono text-[#805F1C] uppercase block font-bold">
-                            DECISION CONTEXT:
+                        <div className="bg-[#EFE9DC] border border-[#DDD3C0] rounded-lg px-2.5 py-1.5">
+                          <span className="font-mono text-[6.5px] font-bold tracking-widest text-[#A34E2D] uppercase block">
+                            BD DECISION RULE
                           </span>
-                          <p className="text-[8px] sm:text-[8.5px] text-slate-800 font-sans leading-tight line-clamp-2">
-                            {intel.slide3.decisionContext}
+                          <p className="font-sans font-semibold text-[8px] text-[#111827] leading-snug line-clamp-2">
+                            {intel.broadsheet.slide3.decisionUseCase}
                           </p>
+                        </div>
+
+                        <div className="border-t border-[#DDD5C7] pt-1.5 flex items-center justify-between text-[7.5px] font-sans">
+                          <span className="font-bold text-[#111827]">PHARMASIGNAL.COM</span>
+                          <span className="text-[#64748B]">Swipe for BD Checklist →</span>
                         </div>
                       </motion.div>
                     )}
 
                     {activeSlide === 3 && (
-                      /* SLIDE 4: Strategic Principle & Call to Action */
                       <motion.div
-                        key="slide-3"
-                        initial={{ opacity: 0, x: 20 }}
+                        key="broadsheet-3"
+                        initial={{ opacity: 0, x: 18 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-2.5 sm:space-y-3 text-center"
+                        exit={{ opacity: 0, x: -18 }}
+                        className="flex-1 flex flex-col justify-between h-full"
                       >
-                        <div className="inline-block px-2.5 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-widest">
-                          PHARMASIGNAL PRINCIPLE
+                        <div className="space-y-2.5">
+                          <div>
+                            <span className="font-sans text-[9px] font-bold tracking-[0.18em] text-[#E5B94C] uppercase block">
+                              {intel.broadsheet.slide4.kicker}
+                            </span>
+                            <div className="w-10 h-[3px] bg-[#E5B94C] mt-1.5" />
+                          </div>
+
+                          <blockquote className="font-serif italic font-bold text-[15px] sm:text-[16.5px] text-white leading-[1.3]">
+                            “{intel.broadsheet.slide4.quote}”
+                          </blockquote>
                         </div>
 
-                        <blockquote className="font-serif text-xs sm:text-sm font-bold text-[#061426] italic leading-snug px-1">
-                          "{intel.slide4.quote}"
-                        </blockquote>
-
-                        <div className="text-left p-2 bg-white border border-[#D9C8A4] space-y-1">
-                          <span className="text-[7px] font-mono text-[#805F1C] uppercase font-bold block">
-                            WHAT BD LEADERS MUST VERIFY:
+                        <div className="border-t border-white/20 pt-2.5 space-y-2">
+                          <span className="font-sans text-[8.5px] font-bold tracking-[0.16em] text-[#E5B94C] uppercase block">
+                            {intel.broadsheet.slide4.checklistHeader}
                           </span>
-                          {intel.slide4.checkpoints.slice(0, 2).map((cp, idx) => (
-                            <div key={idx} className="text-[7.5px] sm:text-[8.5px] text-slate-800 leading-tight flex items-start gap-1">
-                              <span className="text-[#9A7426] font-mono font-bold">0{idx + 1}.</span>
-                              <span className="line-clamp-2">{cp}</span>
-                            </div>
-                          ))}
+                          <div className="space-y-2">
+                            {intel.broadsheet.slide4.checkpoints.slice(0, 3).map((cp, idx) => (
+                              <div key={idx} className="flex items-start gap-2">
+                                <span className="w-4 h-4 rounded-full bg-[#E5B94C] text-[#0C174C] font-sans font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">
+                                  {idx + 1}
+                                </span>
+                                <p className="font-sans text-[9.5px] text-slate-100 leading-[1.35] line-clamp-2">
+                                  {cp}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
 
-                        <div className="p-2 bg-[#061426] text-white border border-[#9A7426] text-center font-mono">
-                          <span className="text-[7.5px] tracking-wider uppercase block font-bold text-[#D8BE9B]">
-                            READ FULL DEAL SIGNAL ON PHARMASIGNAL:
+                        <div className="rounded-xl bg-white/10 border border-[#E5B94C]/70 px-3 py-2.5 space-y-0.5">
+                          <span className="font-mono text-[7px] font-bold tracking-[0.14em] text-[#E5B94C] uppercase block">
+                            {intel.broadsheet.slide4.ctaLabel}
                           </span>
-                          <span className="text-[9px] sm:text-[10px] font-bold underline block mt-0.5 text-white">
-                            {canonicalUrl.replace(/^https?:\/\//, '')}
+                          <span className="font-mono font-bold text-[7.5px] sm:text-[8px] text-white block break-all leading-tight">
+                            {intel.broadsheet.slide4.canonicalUrl.replace(/^https?:\/\//, '')}
                           </span>
+                          <span className="font-serif italic text-[8.5px] text-slate-200 block">
+                            {intel.broadsheet.slide4.cadenceLine}
+                          </span>
+                        </div>
+
+                        <div className="border-t border-white/25 pt-2 flex items-center justify-between text-[8.5px] font-sans">
+                          <span className="text-[#B4C0E0]">
+                            <strong className="text-white font-bold">PharmaSignal</strong> · Deal Desk
+                          </span>
+                          <span className="text-[#B4C0E0]">Save & share with your BD team</span>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
+              ) : (
+                <div
+                  className="w-full max-w-[420px] aspect-[4/5] bg-[#F8F9FA] border-2 border-[#9A7426]/50 shadow-xl relative overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none"
+                >
+                  {/* Subtle Grid Background */}
+                  <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#9A7426_1px,transparent_1px)] [background-size:16px_16px]" />
 
-                {/* Bottom Footer of Slide */}
-                <div className="relative z-10 flex items-center justify-between border-t border-[#9A7426]/30 pt-2">
-                  <span className="font-mono text-[8px] text-[#805F1C] uppercase tracking-widest font-semibold">
-                    PHARMASIGNAL.COM
-                  </span>
-                  <span className="font-mono text-[8px] text-slate-500 tracking-wider">
-                    {article.id}
-                  </span>
+                  {/* Top Bar of Slide */}
+                  <div className="relative z-10 flex items-center justify-between border-b border-[#9A7426]/30 pb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2.5 h-2.5 bg-[#9A7426]" />
+                      <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-[#805F1C] uppercase">
+                        PHARMASIGNAL · {isDeal ? 'DEAL DESK' : 'DECISION LENS'}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[9px] sm:text-[10px] text-slate-600 tracking-wider uppercase font-semibold">
+                      SLIDE {activeSlide + 1} OF {totalSlides}
+                    </span>
+                  </div>
+
+                  {/* Slide Dynamic Content */}
+                  <div className="relative z-10 my-auto py-1 sm:py-2 overflow-hidden flex-1 flex flex-col justify-center">
+                    <AnimatePresence mode="wait">
+                      {customSlides && customSlides[activeSlide] ? (
+                        <motion.div
+                          key={`custom-slide-${activeSlide}`}
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -20 }}
+                          className="space-y-2.5 sm:space-y-3"
+                        >
+                          <div className="inline-block px-2 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
+                            {customSlides[activeSlide].kicker}
+                          </div>
+
+                          {customSlides[activeSlide].isCover ? (
+                            <>
+                              <h3 className="font-serif text-base sm:text-lg font-bold text-[#061426] leading-snug">
+                                {customSlides[activeSlide].headline}
+                              </h3>
+                              <div className="p-2 bg-white border border-[#D9C8A4] border-l-2 border-l-[#9A7426]">
+                                <p className="font-serif text-[10px] sm:text-[11px] text-slate-800 leading-relaxed">
+                                  {customSlides[activeSlide].body}
+                                </p>
+                              </div>
+                              {(article.imageUrlLight || article.imageUrl) && (
+                                <div className="w-full aspect-[16/9] overflow-hidden border border-[#9A7426]/45 bg-white">
+                                  <img
+                                    src={article.imageUrlLight || article.imageUrl}
+                                    alt={article.title}
+                                    className="w-full h-full object-contain"
+                                  />
+                                </div>
+                              )}
+                              {customSlides[activeSlide].highlightText && (
+                                <div className="p-2 bg-slate-100 border border-[#D9C8A4]">
+                                  <span className="text-[7px] font-mono text-[#805F1C] uppercase font-bold block">
+                                    {customSlides[activeSlide].highlightLabel}
+                                  </span>
+                                  <p className="text-[9px] sm:text-[9.5px] font-sans font-semibold text-[#061426] leading-snug">
+                                    {customSlides[activeSlide].highlightText}
+                                  </p>
+                                </div>
+                              )}
+                            </>
+                          ) : customSlides[activeSlide].isClosing ? (
+                            <div className="space-y-2.5 text-center">
+                              <blockquote className="p-3 bg-white border border-[#9A7426]/60 border-t-2 border-t-[#9A7426] font-serif text-xs sm:text-sm font-bold text-[#061426] italic leading-snug">
+                                {customSlides[activeSlide].headline}
+                              </blockquote>
+                              <p className="font-serif text-[10px] sm:text-[11px] text-slate-700 px-1 leading-relaxed">
+                                {customSlides[activeSlide].body}
+                              </p>
+                              <div className="p-2.5 bg-[#061426] text-white border border-[#9A7426] font-mono space-y-1">
+                                <span className="text-[8.5px] sm:text-[9.5px] font-bold block text-white leading-tight">
+                                  {customSlides[activeSlide].ctaLine}
+                                </span>
+                                <span className="text-[8.5px] font-serif italic block text-[#E5C368]">
+                                  {customSlides[activeSlide].cadenceLine}
+                                </span>
+                              </div>
+                            </div>
+                          ) : (
+                            <>
+                              <h3 className="font-serif text-sm sm:text-base font-bold text-[#061426] leading-snug">
+                                {customSlides[activeSlide].headline}
+                              </h3>
+                              <div className="p-2.5 sm:p-3 bg-white border border-[#9A7426]/45 border-l-2 border-l-[#9A7426] shadow-xs">
+                                <p className="font-serif text-[10.5px] sm:text-[11.5px] text-slate-800 leading-relaxed">
+                                  {customSlides[activeSlide].body}
+                                </p>
+                              </div>
+                              {customSlides[activeSlide].highlightText && (
+                                <div className="p-2 sm:p-2.5 bg-slate-100 border border-[#D9C8A4]">
+                                  <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block mb-0.5">
+                                    {customSlides[activeSlide].highlightLabel}
+                                  </span>
+                                  <p className="text-[9.5px] sm:text-[10.5px] font-sans font-semibold text-[#061426] leading-snug">
+                                    {customSlides[activeSlide].highlightText}
+                                  </p>
+                                </div>
+                              )}
+                            </>
+                          )}
+                        </motion.div>
+                      ) : activeSlide === 0 && (
+                        /* SLIDE 1: Executive Deal Brief & Counterparty Anchors */
+                        <motion.div
+                          key="slide-0"
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -20 }}
+                          className="space-y-2 sm:space-y-2.5"
+                        >
+                          <div className="inline-block px-2 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
+                            {intel.slide1.counterparties.tag || 'DEAL SIGNAL'} · {article.date?.toUpperCase()}
+                          </div>
+
+                          {/* Verified Counterparty Anchors */}
+                          <div className="p-2 sm:p-2.5 bg-white border border-[#9A7426]/45 flex flex-col gap-1.5 shadow-sm">
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <div className="p-1.5 bg-slate-50 border border-[#9A7426]/35">
+                                <span className="text-[7px] font-mono text-[#805F1C] block font-bold">ORIGINATOR</span>
+                                <span className="text-[10px] sm:text-[11px] font-serif font-bold text-[#061426] leading-tight block">
+                                  {intel.slide1.counterparties.originator}
+                                </span>
+                              </div>
+                              <div className="p-1.5 bg-slate-50 border border-[#9A7426]/35">
+                                <span className="text-[7px] font-mono text-[#805F1C] block font-bold">PARTNER</span>
+                                <span className="text-[10px] sm:text-[11px] font-serif font-bold text-[#061426] leading-tight block">
+                                  {intel.slide1.counterparties.partner}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="text-center pt-0.5 border-t border-[#9A7426]/25">
+                              <span className="text-[8px] sm:text-[9px] font-mono font-bold text-[#805F1C] block">
+                                {intel.slide1.counterparties.relationshipLabel}
+                              </span>
+                              <div className="flex items-center justify-center gap-1 text-[8px] font-mono text-[#061426]">
+                                <span>↓</span>
+                                <span className="font-bold">{intel.slide1.counterparties.accessLabel}</span>
+                              </div>
+                              {intel.slide1.counterparties.tag && (
+                                <span className="text-[7px] font-mono text-[#9A7426] tracking-widest block uppercase">
+                                  {intel.slide1.counterparties.tag}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <h3 className="font-serif text-xs sm:text-sm font-bold text-[#061426] leading-snug line-clamp-2">
+                            {intel.slide1.headline}
+                          </h3>
+
+                          {/* 3 Parameter Chips */}
+                          <div className="grid grid-cols-3 gap-1">
+                            {intel.slide1.metrics.map((m, idx) => (
+                              <div key={idx} className="p-1 sm:p-1.5 bg-white border border-[#D9C8A4]">
+                                <span className="text-[6.5px] font-mono text-[#805F1C] block uppercase font-bold">
+                                  {m.label}
+                                </span>
+                                <span className="text-[8.5px] sm:text-[9px] font-sans font-semibold text-[#061426] block line-clamp-1">
+                                  {m.val}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Summary Brief */}
+                          <div className="p-2 bg-white border border-[#D9C8A4] border-l-2 border-l-[#9A7426]">
+                            <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block mb-0.5">
+                              Executive Deal Brief
+                            </span>
+                            <p className="font-serif text-[9.5px] sm:text-[10.5px] text-slate-800 italic leading-relaxed line-clamp-3">
+                              "{intel.slide1.summary}"
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {!customSlides && activeSlide === 1 && (
+                        /* SLIDE 2: Transaction Architecture */
+                        <motion.div
+                          key="slide-1"
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -20 }}
+                          className="space-y-2 sm:space-y-2.5"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-[8.5px] sm:text-[9.5px] font-mono tracking-widest text-[#805F1C] font-bold uppercase">
+                              {intel.slide2.title}
+                            </span>
+                            <span className="text-[7.5px] font-mono text-slate-600 uppercase">
+                              {intel.slide2.subtitle}
+                            </span>
+                          </div>
+
+                          {/* Diagram Viewport (Light Hero Image) */}
+                          <div className="w-full aspect-[16/10] overflow-hidden border border-[#9A7426]/45 bg-white flex items-center justify-center relative shadow-sm">
+                            {(article.imageUrlLight || article.imageUrl) ? (
+                              <img
+                                src={article.imageUrlLight || article.imageUrl}
+                                alt={article.title}
+                                className="w-full h-full object-contain object-center"
+                                crossOrigin="anonymous"
+                              />
+                            ) : (
+                              <div className="p-3 text-center">
+                                <span className="text-xs font-mono text-[#805F1C] block font-bold">
+                                  {intel.slide2.diagramLabel}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Structural Boundaries */}
+                          <div className="p-2 sm:p-2.5 bg-white border border-[#D9C8A4] space-y-1.5">
+                            <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block">
+                              Key Transaction Boundaries
+                            </span>
+                            {intel.slide2.takeaways.map((takeaway, idx) => (
+                              <div key={idx} className="flex items-start gap-1 text-[8.5px] sm:text-[9.5px] text-slate-800 leading-tight">
+                                <span className="text-[#9A7426] font-mono">▪</span>
+                                <p className="line-clamp-2">{takeaway}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {!customSlides && activeSlide === 2 && (
+                        /* SLIDE 3: The PharmaSignal Read */
+                        <motion.div
+                          key="slide-2"
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -20 }}
+                          className="space-y-2 sm:space-y-2.5"
+                        >
+                          <div className="inline-block px-2 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider">
+                            THE PHARMASIGNAL READ
+                          </div>
+
+                          <div className="p-2 bg-white border border-[#D9C8A4] border-l-2 border-l-[#9A7426]">
+                            <span className="text-[7.5px] font-mono text-[#805F1C] uppercase font-bold block">
+                              PRIMARY MECHANISM
+                            </span>
+                            <h4 className="font-serif text-xs font-bold text-[#061426] leading-snug">
+                              {intel.slide3.mechanismTitle}
+                            </h4>
+                            <p className="text-[8.5px] sm:text-[9px] text-slate-600 font-sans mt-0.5 line-clamp-2">
+                              {intel.slide3.mechanismSummary}
+                            </p>
+                          </div>
+
+                          {/* Value Driver vs Risk Cards */}
+                          <div className="grid grid-cols-2 gap-1.5 text-left">
+                            <div className="p-1.5 sm:p-2 bg-white border border-[#D9C8A4]">
+                              <span className="text-[7px] font-mono text-[#805F1C] uppercase block font-bold mb-1">
+                                {intel.slide3.valueHeader}
+                              </span>
+                              <ul className="space-y-1">
+                                {intel.slide3.valuePoints.slice(0, 2).map((vp, i) => (
+                                  <li key={i} className="text-[7.5px] sm:text-[8.5px] text-slate-800 leading-tight flex items-start gap-1">
+                                    <span className="text-emerald-700 font-bold">✓</span>
+                                    <span className="line-clamp-2">{vp}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="p-1.5 sm:p-2 bg-white border border-[#D9C8A4]">
+                              <span className="text-[7px] font-mono text-[#805F1C] uppercase block font-bold mb-1">
+                                {intel.slide3.frictionHeader}
+                              </span>
+                              <ul className="space-y-1">
+                                {intel.slide3.frictionPoints.slice(0, 2).map((fp, i) => (
+                                  <li key={i} className="text-[7.5px] sm:text-[8.5px] text-slate-800 leading-tight flex items-start gap-1">
+                                    <span className="text-amber-700 font-bold">!</span>
+                                    <span className="line-clamp-2">{fp}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          {/* Decision Context */}
+                          <div className="p-1.5 bg-slate-100 border border-[#D9C8A4]">
+                            <span className="text-[7px] font-mono text-[#805F1C] uppercase block font-bold">
+                              DECISION CONTEXT:
+                            </span>
+                            <p className="text-[8px] sm:text-[8.5px] text-slate-800 font-sans leading-tight line-clamp-2">
+                              {intel.slide3.decisionContext}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {!customSlides && activeSlide === 3 && (
+                        /* SLIDE 4: Strategic Principle & Call to Action */
+                        <motion.div
+                          key="slide-3"
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -20 }}
+                          className="space-y-2.5 sm:space-y-3 text-center"
+                        >
+                          <div className="inline-block px-2.5 py-0.5 bg-[#9A7426]/10 border border-[#9A7426]/55 text-[#805F1C] font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-widest">
+                            PHARMASIGNAL PRINCIPLE
+                          </div>
+
+                          <blockquote className="font-serif text-xs sm:text-sm font-bold text-[#061426] italic leading-snug px-1">
+                            "{intel.slide4.quote}"
+                          </blockquote>
+
+                          <div className="text-left p-2 bg-white border border-[#D9C8A4] space-y-1">
+                            <span className="text-[7px] font-mono text-[#805F1C] uppercase font-bold block">
+                              WHAT BD LEADERS MUST VERIFY:
+                            </span>
+                            {intel.slide4.checkpoints.slice(0, 2).map((cp, idx) => (
+                              <div key={idx} className="text-[7.5px] sm:text-[8.5px] text-slate-800 leading-tight flex items-start gap-1">
+                                <span className="text-[#9A7426] font-mono font-bold">0{idx + 1}.</span>
+                                <span className="line-clamp-2">{cp}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-2 bg-[#061426] text-white border border-[#9A7426] text-center font-mono">
+                            <span className="text-[7.5px] tracking-wider uppercase block font-bold text-[#D8BE9B]">
+                              READ FULL DEAL SIGNAL ON PHARMASIGNAL:
+                            </span>
+                            <span className="text-[9px] sm:text-[10px] font-bold underline block mt-0.5 text-white">
+                              {canonicalUrl.replace(/^https?:\/\//, '')}
+                            </span>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Bottom Footer of Slide */}
+                  <div className="relative z-10 flex items-center justify-between border-t border-[#9A7426]/30 pt-2">
+                    <span className="font-mono text-[8px] text-[#805F1C] uppercase tracking-widest font-semibold">
+                      PHARMASIGNAL.COM
+                    </span>
+                    <span className="font-mono text-[8px] text-slate-500 tracking-wider">
+                      {article.id}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Slider Controls */}
               <div className="w-full max-w-[420px] flex items-center justify-between mt-3">
-                <div className="flex items-center gap-1.5">
-                  {[0, 1, 2, 3].map((i) => (
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {Array.from({ length: totalSlides }).map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setActiveSlide(i)}
@@ -1240,7 +2554,8 @@ export default function LinkedInCarouselModal({
                   </h3>
                 </div>
                 <p className="text-xs text-slate-600 font-sans leading-relaxed">
-                  Generates a crisp 4-slide 1080×1350 light-mode portrait document PDF ready to upload directly as a LinkedIn document carousel.
+                  Generates a crisp {totalSlides}-slide 1080×1350{' '}
+                  {effectiveTemplate === 'broadsheet' ? 'Editorial Broadsheet' : 'light-mode'} portrait PDF ready to upload directly as a LinkedIn document carousel.
                 </p>
 
                 <button
@@ -1251,7 +2566,7 @@ export default function LinkedInCarouselModal({
                       ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                       : 'bg-[#061426] hover:bg-[#102642] text-white border border-[#9A7426]/60 cursor-pointer disabled:opacity-60'
                   }`}
-                  title={isMissingCanonical ? 'Final PDF export is disabled until canonical article URL is assigned' : 'Download 4-Slide PDF'}
+                  title={isMissingCanonical ? 'Final PDF export is disabled until canonical article URL is assigned' : `Download ${totalSlides}-Slide PDF`}
                 >
                   {pdfProgress ? (
                     <>
@@ -1261,7 +2576,7 @@ export default function LinkedInCarouselModal({
                   ) : (
                     <>
                       <Download size={14} />
-                      <span>{isMissingCanonical ? 'PDF Export Disabled (URL Pending)' : 'Download 4-Slide PDF'}</span>
+                      <span>{isMissingCanonical ? 'PDF Export Disabled (URL Pending)' : `Download ${totalSlides}-Slide PDF`}</span>
                     </>
                   )}
                 </button>
@@ -1290,25 +2605,25 @@ export default function LinkedInCarouselModal({
 
                 <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                   <span className="text-[11px] text-slate-600 font-sans">
-                    Export all 4 slides as separate images:
+                    Export all {totalSlides} slides as separate images:
                   </span>
                   <button
                     onClick={handleExportAllPngs}
                     disabled={isGeneratingPng}
                     className="text-[11px] font-mono text-[#805F1C] font-semibold underline hover:text-[#061426] transition-colors cursor-pointer"
                   >
-                    Download All 4 PNGs
+                    Download All {totalSlides} PNGs
                   </button>
                 </div>
               </div>
 
-              {/* Copy LinkedIn Post Text */}
+              {/* Copy LinkedIn Post Text (+ Poll & Decision Brief when available) */}
               <div className="p-4 sm:p-5 bg-white border border-[#D9C8A4] flex flex-col space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Linkedin size={16} className="text-[#0A66C2] shrink-0" />
                     <h3 className="font-serif text-sm font-bold text-[#061426]">
-                      LinkedIn Post Text
+                      LinkedIn Copy Kit
                     </h3>
                   </div>
                   <span className="text-[9px] font-mono text-[#805F1C] uppercase font-bold">
@@ -1316,12 +2631,58 @@ export default function LinkedInCarouselModal({
                   </span>
                 </div>
 
+                {(intel.linkedInPoll || intel.decisionBriefEmail) && (
+                  <div className="flex items-center gap-1 border-b border-slate-200 pb-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveCopyTab('post')}
+                      className={`px-2 py-1 text-[10px] font-mono uppercase font-bold cursor-pointer border ${
+                        activeCopyTab === 'post'
+                          ? 'bg-[#061426] text-white border-[#061426]'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#9A7426]'
+                      }`}
+                    >
+                      Company Post
+                    </button>
+                    {intel.linkedInPoll && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveCopyTab('poll')}
+                        className={`px-2 py-1 text-[10px] font-mono uppercase font-bold cursor-pointer border ${
+                          activeCopyTab === 'poll'
+                            ? 'bg-[#061426] text-white border-[#061426]'
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#9A7426]'
+                        }`}
+                      >
+                        Poll Follow-Up
+                      </button>
+                    )}
+                    {intel.decisionBriefEmail && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveCopyTab('brief')}
+                        className={`px-2 py-1 text-[10px] font-mono uppercase font-bold cursor-pointer border ${
+                          activeCopyTab === 'brief'
+                            ? 'bg-[#061426] text-white border-[#061426]'
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#9A7426]'
+                        }`}
+                      >
+                        Decision Brief
+                      </button>
+                    )}
+                  </div>
+                )}
+
                 <p className="text-xs text-slate-600 font-sans leading-relaxed">
-                  Tailored senior BD&L post with deal signal, strategic mechanism, execution questions, and canonical link. No emojis or marketing hype.
+                  {activeCopyTab === 'poll'
+                    ? '24–48 hour LinkedIn poll follow-up prompt linking back to the Annual Review.'
+                    : activeCopyTab === 'brief'
+                      ? 'Biweekly Decision Brief newsletter dispatch (every two weeks).'
+                      : 'Tailored senior BD&L post with strategic mechanism, takeaways, and canonical link. No emojis or marketing hype.'}
                 </p>
 
                 <div className="max-h-28 overflow-y-auto p-2.5 bg-slate-50 border border-slate-200 text-[10px] font-mono text-slate-800 whitespace-pre-wrap leading-relaxed">
-                  {intel.linkedInPost}
+                  {activeCopyText}
                 </div>
 
                 <button
@@ -1332,17 +2693,25 @@ export default function LinkedInCarouselModal({
                       ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
                       : 'border-slate-300 hover:border-[#9A7426] text-[#061426] hover:text-[#805F1C] bg-slate-50 cursor-pointer'
                   }`}
-                  title={isMissingCanonical ? 'Post copy disabled while canonical URL is missing' : 'Copy LinkedIn Post Text'}
+                  title={isMissingCanonical ? 'Post copy disabled while canonical URL is missing' : 'Copy selected LinkedIn Kit text'}
                 >
                   {copiedPost ? (
                     <>
                       <Check size={14} className="text-emerald-700" />
-                      <span className="text-emerald-700 font-bold">Post Copied to Clipboard!</span>
+                      <span className="text-emerald-700 font-bold">Copied to Clipboard!</span>
                     </>
                   ) : (
                     <>
                       <Copy size={14} />
-                      <span>{isMissingCanonical ? 'Post Copy Disabled (URL Pending)' : 'Copy LinkedIn Post Text'}</span>
+                      <span>
+                        {isMissingCanonical
+                          ? 'Copy Disabled (URL Pending)'
+                          : activeCopyTab === 'poll'
+                            ? 'Copy LinkedIn Poll'
+                            : activeCopyTab === 'brief'
+                              ? 'Copy Decision Brief'
+                              : 'Copy LinkedIn Post Text'}
+                      </span>
                     </>
                   )}
                 </button>

@@ -259,3 +259,46 @@
   background: rgba(197, 160, 89, 0.08);
 }
 
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0 2.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  border: 1px solid #CBD5E1;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.markdown-body th {
+  background-color: #F4F1EA;
+  color: #061426;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.dark .markdown-body table {
+  border-color: #1E3A55;
+}
+
+.dark .markdown-body th {
+  background-color: #0A1A2B;
+  color: #C5A059;
+  border-bottom-color: #1E3A55;
+}
+
+.dark .markdown-body td {
+  border-bottom-color: #1E3A55;
+  color: #E2E8F0;
+}
+
+
