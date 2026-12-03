@@ -1925,6 +1925,715 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
 
                 </div>
               </>
+            ) : article.id === '7-pharma-bd-trends-that-defined-2026' ? (
+              <>
+                {/* Editorial Broadsheet Masthead (Zero-Pill Unboxed Typographic Discipline) */}
+                <div className={`pb-6 mb-8 border-b ${darkMode ? 'border-white/15' : 'border-[#DDD3C0]'}`}>
+                  <p className={`font-mono text-[11px] tracking-[0.2em] uppercase font-bold mb-3 ${
+                    darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                  }`}>
+                    DECISION INTELLIGENCE · 2026 ANNUAL REVIEW
+                  </p>
+
+                  <h1 className={`font-serif text-3xl sm:text-4xl md:text-[46px] font-bold leading-[1.08] tracking-tight mb-4 ${
+                    darkMode ? 'text-white' : 'text-[#111827]'
+                  }`}>
+                    7 Pharma BD Trends That Defined 2026
+                  </h1>
+
+                  <p className={`font-serif text-lg sm:text-xl italic leading-relaxed mb-6 ${
+                    darkMode ? 'text-[#CBD5E1]' : 'text-[#475569]'
+                  }`}>
+                    The biggest shift wasn&apos;t simply where capital moved. It was how risk, rights and execution moved into the deal structure.
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-dashed border-current/15">
+                    <div className={`font-mono text-[11px] uppercase tracking-[0.12em] tabular-nums flex flex-wrap items-center gap-x-2.5 gap-y-1 ${
+                      darkMode ? 'text-white/65' : 'text-[#475569]'
+                    }`}>
+                      <span className={`font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>PharmaSignal Desk</span>
+                      <span>·</span>
+                      <span>November 27, 2026</span>
+                      <span>·</span>
+                      <span>12 Min Read</span>
+                      <span>·</span>
+                      <span>Cut-off: 27 Nov 2026</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setCarouselOpen(true)}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#142370] hover:bg-[#1B2F8F] text-[#E5B94C] font-mono text-[11px] font-bold tracking-[0.12em] uppercase transition-colors cursor-pointer"
+                    >
+                      <Linkedin size={13} fill="currentColor" />
+                      <span>Open 9-Slide Broadsheet Carousel</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Archival Figure 1 Plate */}
+                {(article.imageUrlLight || article.imageUrlDark || article.imageUrl) && (
+                  <figure className={`my-8 border p-3 sm:p-4 ${
+                    darkMode ? 'bg-[#081322] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <img
+                      src={darkMode ? (article.imageUrlDark || article.imageUrl) : (article.imageUrlLight || article.imageUrl)}
+                      alt={article.imageAlt || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-contain mx-auto block"
+                    />
+                    <figcaption className={`mt-3 pt-2.5 border-t font-mono text-[10px] tracking-[0.08em] uppercase flex flex-wrap justify-between gap-2 ${
+                      darkMode ? 'border-white/10 text-white/55' : 'border-[#DDD3C0] text-[#64748B]'
+                    }`}>
+                      <span>Figure 01 · 2026 Deal Architecture Blueprint</span>
+                      <span>Risk, Rights &amp; Execution Allocation</span>
+                    </figcaption>
+                  </figure>
+                )}
+
+                <div className={`space-y-12 ${darkMode ? 'text-white/90' : 'text-[#111827]'}`}>
+
+                  {/* Executive Read */}
+                  <section id="executive-read" className="space-y-5">
+                    <div className="flex items-baseline justify-between border-b pb-2.5 border-current/15">
+                      <h2 className={`font-serif text-2xl sm:text-3xl font-bold tracking-tight ${
+                        darkMode ? 'text-white' : 'text-[#111827]'
+                      }`}>
+                        Executive Read
+                      </h2>
+                      <span className={`font-mono text-[10px] tracking-[0.16em] uppercase ${
+                        darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                      }`}>
+                        ANNUAL THESIS
+                      </span>
+                    </div>
+
+                    <p className="font-sans text-base sm:text-[17px] leading-[1.75] first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.88] first-letter:text-[#A34E2D] dark:first-letter:text-[#E5B94C]">
+                      If 2026 is remembered only for bigger licensing headlines, the more important change will be missed. Across the year, biopharma business development became more structural. China moved from an alternative sourcing geography to a central source of global pipeline innovation. Large transactions became more selective. Headline values separated further from committed capital. Earlier-stage assets were increasingly wrapped in milestones, options and staged handoffs. Single-asset licences expanded into portfolio and platform relationships. Territory splits became operating architectures. And as deal structures became more complex, partner capability and post-signature execution became part of the value thesis itself.
+                    </p>
+
+                    <p className={`font-sans text-base leading-relaxed ${darkMode ? 'text-white/75' : 'text-[#475569]'}`}>
+                      That matters because the practical BD question is changing. It is no longer only <em>“Is this a good asset?”</em> It is increasingly:
+                    </p>
+
+                    <blockquote className={`my-8 py-6 px-6 sm:px-8 border-y text-center ${
+                      darkMode ? 'border-[#E5B94C]/40 bg-white/[0.02]' : 'border-[#A34E2D]/35 bg-[#F8F4EC]'
+                    }`}>
+                      <p className={`font-serif text-xl sm:text-2xl font-bold italic leading-snug ${
+                        darkMode ? 'text-[#E5B94C]' : 'text-[#111827]'
+                      }`}>
+                        “Has the deal allocated risk, rights and execution responsibility in a way that can actually convert the asset into value?”
+                      </p>
+                    </blockquote>
+                  </section>
+
+                  {/* Selection Criteria */}
+                  <section id="selection-criteria" className={`p-6 sm:p-8 border ${
+                    darkMode ? 'bg-[#0F1D32] border-white/10' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+                      <h2 className={`font-serif text-xl sm:text-2xl font-bold tracking-tight ${
+                        darkMode ? 'text-white' : 'text-[#111827]'
+                      }`}>
+                        How PharmaSignal Selected the Trends
+                      </h2>
+                      <span className={`font-mono text-[10px] tracking-[0.14em] uppercase font-bold ${
+                        darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                      }`}>
+                        4 EMPIRICAL FILTERS
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                      {[
+                        { num: '01', text: 'They repeated across multiple transactions or independent market datasets.' },
+                        { num: '02', text: 'They changed how a BD team should evaluate or structure an opportunity.' },
+                        { num: '03', text: 'They revealed a mechanism of value creation or value leakage—not merely an event.' },
+                        { num: '04', text: 'They could be connected to a reusable decision lens rather than a one-off headline.' }
+                      ].map((item) => (
+                        <div key={item.num} className={`p-4 border ${
+                          darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'
+                        }`}>
+                          <span className={`font-mono text-xs font-bold block mb-1.5 ${
+                            darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                          }`}>
+                            FILTER {item.num}
+                          </span>
+                          <p className={`font-sans text-sm leading-relaxed ${
+                            darkMode ? 'text-white/85' : 'text-[#1E293B]'
+                          }`}>
+                            {item.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <p className={`font-sans text-xs sm:text-sm leading-relaxed ${
+                      darkMode ? 'text-white/70' : 'text-[#475569]'
+                    }`}>
+                      Broad themes such as “AI is growing,” “the patent cliff is coming” or “GLP-1 remains hot” do not appear as standalone trends. They are important drivers. The PharmaSignal question is what those drivers are doing to deal architecture.
+                    </p>
+                  </section>
+
+                  {/* 7 Structural Shifts Header */}
+                  <div className="pt-2">
+                    <p className={`font-mono text-[10px] tracking-[0.18em] uppercase font-bold mb-1 ${
+                      darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                    }`}>
+                      STRUCTURAL BREAKDOWN · 01 THROUGH 07
+                    </p>
+                    <h2 className={`font-serif text-2xl sm:text-3xl font-bold tracking-tight ${
+                      darkMode ? 'text-white' : 'text-[#111827]'
+                    }`}>
+                      The Seven Shifts Defining 2026 Biopharma BD
+                    </h2>
+                  </div>
+
+                  {/* TREND 01: China */}
+                  <section id="trend-01" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>01</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          China became a core source of global pipeline innovation
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Visual KPI Bar */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="bg-[#14213D] text-white p-4">
+                        <span className="font-sans text-3xl font-bold text-[#E5B94C] tabular-nums block">51%</span>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-white/75 block mt-1">
+                          Large big-pharma deals (≥$50M upfront) through Q3 2026 (vs. 39% in 2025)
+                        </span>
+                      </div>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                        <span className={`font-sans text-3xl font-bold tabular-nums block ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>65%</span>
+                        <span className={`font-mono text-[10px] uppercase tracking-wider block mt-1 ${darkMode ? 'text-white/70' : 'text-[#475569]'}`}>
+                          Share of upfront capital captured by Chinese biopharma companies
+                        </span>
+                      </div>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                        <span className={`font-sans text-3xl font-bold tabular-nums block ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>~$92B</span>
+                        <span className={`font-mono text-[10px] uppercase tracking-wider block mt-1 ${darkMode ? 'text-white/70' : 'text-[#475569]'}`}>
+                          H1 2026 China-origin in-licensing value (88% of full-year 2025)
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p className={`text-xs font-mono ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                        SOURCES: J.P. Morgan / DealForma (Q3 2026) · IQVIA Mid-Year 2026
+                      </p>
+                      <p>
+                        <strong className={darkMode ? 'text-white' : 'text-[#111827]'}>The mechanism:</strong> Global pharma is not simply buying lower-cost science. It is accessing an ecosystem that can generate differentiated assets quickly, advance them into the clinic and package them for global or ex-China partnerships. Competition for the strongest assets is therefore pushing China sourcing into mainstream global portfolio strategy.
+                      </p>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#EFE9DC] border-[#DDD3C0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold tracking-widest uppercase block mb-1 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          BD IMPLICATION
+                        </span>
+                        <p className="font-medium">
+                          China scouting can no longer sit outside the core global search strategy. Cross-border execution capability, regulatory data portability, CMC transfer and geopolitical risk now belong in the same evaluation.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Lens:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('opportunity-creation-processing')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Opportunity Creation
+                        </button>
+                        <span>+</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('biggest-partner-not-always-best-partner')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Partner Capability Gap
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* TREND 02: Selectivity */}
+                  <section id="trend-02" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>02</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          Capital concentrated into fewer, larger and more selective bets
+                        </h3>
+                      </div>
+                      <span className={`font-mono text-sm font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                        $221.1B R&amp;D VALUE (Q3 2026)
+                      </span>
+                    </div>
+
+                    {/* Visual Causal Chain */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+                      <div className={`p-4 border flex flex-col justify-between ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>01 · DRIVER</span>
+                        <p className="font-serif font-bold text-base mt-1">Pipeline pressure</p>
+                      </div>
+                      <div className={`p-4 border flex flex-col justify-between ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>02 · CONSTRAINT</span>
+                        <p className="font-serif font-bold text-base mt-1">Scarce differentiated assets</p>
+                      </div>
+                      <div className="p-4 bg-[#14213D] text-white flex flex-col justify-between">
+                        <span className="font-mono text-[10px] font-bold text-[#E5B94C]">03 · OUTCOME</span>
+                        <p className="font-serif font-bold text-base text-[#E5B94C] mt-1">Higher strategic-fit threshold</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p className={`text-xs font-mono ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                        SOURCES: McKinsey (2026) · BCG Biopharma Trends 2026 · J.P. Morgan / DealForma ($221.1B through Q3 2026)
+                      </p>
+                      <p>
+                        <strong className={darkMode ? 'text-white' : 'text-[#111827]'}>The mechanism:</strong> Pipeline gaps and loss-of-exclusivity pressure create urgency, but asset scarcity prevents buyers from solving that problem with volume alone. The result is a higher bar for strategic fit: differentiated biology, scalable platform optionality, clear portfolio adjacency and credible execution pathways matter more.
+                      </p>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#EFE9DC] border-[#DDD3C0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold tracking-widest uppercase block mb-1 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          BD IMPLICATION
+                        </span>
+                        <p className="font-medium">
+                          Ask whether the opportunity changes portfolio position—not only whether its standalone NPV works.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Lens:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('opportunity-creation-processing')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Opportunity Creation
+                        </button>
+                        <span>+</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('the-approval-gap')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          The Approval Gap
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* TREND 03: Economics */}
+                  <section id="trend-03" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>03</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          Headline value became a weaker proxy for committed capital
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+                      <div className={`md:col-span-5 p-5 border flex flex-col justify-center ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                        <span className={`font-sans text-4xl font-bold tabular-nums block ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>~6%</span>
+                        <p className="font-sans text-sm mt-2 leading-relaxed">
+                          Upfront cash represented only about <strong>6%</strong> of announced biopharma licensing R&amp;D value through Q3 2026.
+                        </p>
+                      </div>
+                      <div className="md:col-span-7 bg-[#14213D] text-white p-5 flex flex-col justify-center items-center text-center">
+                        <div className="flex flex-wrap items-center justify-center gap-3 font-serif font-bold text-lg sm:text-xl">
+                          <span>Headline value</span>
+                          <span className="text-[#E5B94C]">≠</span>
+                          <span className="text-white/80">cash at signing</span>
+                          <span className="text-[#E5B94C]">≠</span>
+                          <span className="text-[#E5B94C]">capital at risk</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p className={`text-xs font-mono ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                        SOURCES: J.P. Morgan / DealForma (Q3 2026) · EY Firepower 2026 · Goodwin Licensing Review
+                      </p>
+                      <p>
+                        <strong className={darkMode ? 'text-white' : 'text-[#111827]'}>The mechanism:</strong> Milestones, options, contingent payments and royalties are risk-allocation instruments. They allow the buyer to reserve strategic access while deferring capital until technical, regulatory or commercial uncertainty resolves.
+                      </p>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#EFE9DC] border-[#DDD3C0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold tracking-widest uppercase block mb-1 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          BD QUESTION
+                        </span>
+                        <p className="font-medium">
+                          How much value is actually committed before the next evidence inflection? Investment committees must separate headline value, committed capital, near-term contingent capital and long-dated success payments.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Case:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('novartis-boomray-preclinical-radioligand-licensing')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Novartis–BoomRay Preclinical Option Structure →
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* TREND 04: Earlier Partnering */}
+                  <section id="trend-04" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>04</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          Earlier-stage partnering moved risk management into the contract
+                        </h3>
+                      </div>
+                      <span className={`font-mono text-sm font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                        17% OPT-IN MECHANISMS (GOODWIN)
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                      {['Milestones', 'Options', 'Staged Handoffs', 'Decision Gates', 'Reversion Rights'].map((lever, idx) => (
+                        <div key={lever} className={`p-3 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                          <span className={`font-mono text-[10px] font-bold block ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>0{idx + 1}</span>
+                          <span className="font-serif font-bold text-sm mt-1 block">{lever}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p className={`text-xs font-mono ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                        SOURCES: BCG Biopharma Trends 2026 · Goodwin Licensing Dataset · Cross-Border Legal Benchmarks
+                      </p>
+                      <p>
+                        <strong className={darkMode ? 'text-white' : 'text-[#111827]'}>The mechanism:</strong> Contract architecture increasingly substitutes for information that does not yet exist. When evidence maturity is lower, more of the economic and operating logic has to sit inside development milestones, option exercises, decision gates, staged handoffs and reversion rights.
+                      </p>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#EFE9DC] border-[#DDD3C0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold tracking-widest uppercase block mb-1 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          BD IMPLICATION
+                        </span>
+                        <p className="font-medium">
+                          Evaluate early-stage opportunities twice: first for scientific attractiveness, then for whether the contract gives both parties enough flexibility to respond when original development assumptions change.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Lens:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('deal-failures')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Governance Debt &amp; Structural Deal Failure →
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* TREND 05: Portfolio Relationships */}
+                  <section id="trend-05" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>05</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          Single-asset licensing expanded into portfolio and platform relationships
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {[
+                        { deal: 'AstraZeneca – CSPC', count: '8 Programmes' },
+                        { deal: 'Pfizer – Innovent', count: '12 Oncology Programmes' },
+                        { deal: 'BMS – Hengrui', count: '13 Early-Stage Programmes' }
+                      ].map((row) => (
+                        <div key={row.deal} className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                          <span className={`font-mono text-[10px] font-bold uppercase block ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                            {row.deal}
+                          </span>
+                          <span className="font-serif text-lg font-bold mt-1 block">{row.count}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="bg-[#14213D] text-white p-4 text-center font-serif font-bold text-base sm:text-lg">
+                      Asset economics <span className="text-[#E5B94C]">+</span> portfolio economics <span className="text-[#E5B94C]">+</span> shared governance <span className="text-[#E5B94C] italic">must work together.</span>
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p className={`text-xs font-mono ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                        SOURCES: IQVIA Mid-Year 2026 · Frost &amp; Sullivan Strategic Alliance Review
+                      </p>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#EFE9DC] border-[#DDD3C0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold tracking-widest uppercase block mb-1 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          BD IMPLICATION
+                        </span>
+                        <p className="font-medium">
+                          Evaluate an added asset as both a standalone opportunity and a change to the wider relationship, governance load and aggregate economics.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Case:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('remegen-vor-bio-rc298-portfolio-amendment')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          RemeGen &amp; Vor Bio RC298 Portfolio Amendment →
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* TREND 06: Territory */}
+                  <section id="trend-06" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>06</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          Territory became an operating architecture—not just a geography
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {['RIGHTS', 'DEVELOPMENT', 'REGULATORY', 'CMC / SUPPLY', 'MARKET ACCESS', 'COMMERCIALIZATION'].map((dim) => (
+                        <div key={dim} className={`p-3.5 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                          <div className={`w-6 h-[2px] mb-2 ${darkMode ? 'bg-[#E5B94C]' : 'bg-[#A34E2D]'}`} />
+                          <span className="font-mono text-xs font-bold tracking-wider block">{dim}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p>
+                        <strong className={darkMode ? 'text-white' : 'text-[#111827]'}>The mechanism:</strong> A geographic boundary does not automatically define an execution boundary. Rights, development, regulatory, CMC/supply, market access and commercialization can cross the boundary at different times.
+                      </p>
+                      <div className={`p-4 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#EFE9DC] border-[#DDD3C0]'}`}>
+                        <span className={`font-mono text-[10px] font-bold tracking-widest uppercase block mb-1 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          BD IMPLICATION
+                        </span>
+                        <p className="font-medium">
+                          Map responsibilities—not only countries. Every territorial licence should specify development, regulatory, CMC/supply, pricing/access, commercialization, governance and data transfer across the boundary.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Cases:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('hengrui-novo-hrs1596-territorial-boundary')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Hengrui–Novo
+                        </button>
+                        <button type="button" onClick={() => onSelectArticleId?.('hutchmed-gsk-deal-structure-hmpl-a830')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          HUTCHMED–GSK
+                        </button>
+                        <button type="button" onClick={() => onSelectArticleId?.('shilpa-spimaco-mena-local-manufacturing')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Shilpa–SPIMACO
+                        </button>
+                        <button type="button" onClick={() => onSelectArticleId?.('biocon-brazil-pertuzumab-market-access')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          Biocon–Bahiafarma
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* TREND 07: Partner Capability */}
+                  <section id="trend-07" className={`p-6 sm:p-8 border space-y-5 ${
+                    darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                  }`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3 border-current/10">
+                      <div className="flex items-baseline gap-3">
+                        <span className={`font-mono text-xl font-bold tabular-nums ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>07</span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                          Execution capability became part of the deal thesis
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className={`p-5 border ${darkMode ? 'bg-[#081322] border-white/10' : 'bg-white border-[#E4DDD0]'}`}>
+                        <span className="font-mono text-[10px] font-bold tracking-widest uppercase text-[#64748B] block mb-2">
+                          DO NOT ASK
+                        </span>
+                        <p className={`font-serif text-lg font-semibold ${darkMode ? 'text-white/70' : 'text-[#475569]'}`}>
+                          Who is the strongest partner overall?
+                        </p>
+                      </div>
+                      <div className="p-5 bg-[#14213D] text-white">
+                        <span className="font-mono text-[10px] font-bold tracking-widest uppercase text-[#E5B94C] block mb-2">
+                          ASK INSTEAD
+                        </span>
+                        <p className="font-serif text-lg font-bold text-white">
+                          Who is proven at the obligations that determine value in this deal?
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 font-sans text-sm sm:text-base leading-relaxed">
+                      <p className={`text-xs font-mono ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                        SOURCES: McKinsey (2026) · Cooley Cross-Border Partnering · BCG Manufacturing Complexity
+                      </p>
+                      <p>
+                        <strong className={darkMode ? 'text-white' : 'text-[#111827]'}>The mechanism:</strong> Licensing transfers obligations as well as rights. Regulatory filings, clinical development, CMC scale-up, supply, market access, commercialization and governance all require specific capabilities. A large partner can therefore be the wrong partner if its strengths do not match the responsibilities transferred.
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+                        <span className="opacity-70 uppercase">PharmaSignal Explainer:</span>
+                        <button type="button" onClick={() => onSelectArticleId?.('biggest-partner-not-always-best-partner')} className={`underline underline-offset-4 font-bold cursor-pointer ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                          The Biggest Partner Is Not Always the Best Partner (Capability-to-Obligation Fit) →
+                        </button>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Meta-Trend & 4-Layer Architecture Matrix */}
+                  <section id="meta-trend-2026" className="space-y-6 pt-4">
+                    <div>
+                      <span className={`font-mono text-[10px] font-bold tracking-[0.18em] uppercase block mb-2 ${
+                        darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                      }`}>
+                        THE 2026 META-TREND
+                      </span>
+                      <h2 className={`font-serif text-2xl sm:text-3xl font-bold tracking-tight ${
+                        darkMode ? 'text-white' : 'text-[#111827]'
+                      }`}>
+                        Deal quality is moving from “what is being licensed?” toward “how are uncertainty and execution allocated?”
+                      </h2>
+                    </div>
+
+                    <p className="font-sans text-base leading-relaxed">
+                      China-origin sourcing, milestone-heavy economics, earlier-stage partnerships, platform alliances and territory splits can look like separate trends. They are connected by the same mechanism: biopharma is trying to access innovation faster while avoiding the cost of owning every uncertainty from day one.
+                    </p>
+
+                    <div className={`overflow-x-auto border ${darkMode ? 'border-white/15 bg-[#0F1D32]' : 'border-[#DDD3C0] bg-white'}`}>
+                      <table className="w-full text-left border-collapse">
+                        <thead>
+                          <tr className={`border-b font-mono text-[11px] uppercase tracking-wider ${
+                            darkMode ? 'border-white/15 bg-[#081322] text-[#E5B94C]' : 'border-[#DDD3C0] bg-[#F8F4EC] text-[#A34E2D]'
+                          }`}>
+                            <th className="py-3.5 px-5 font-bold w-40">Layer</th>
+                            <th className="py-3.5 px-5 font-bold">Core Diligence Question</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-current/10 font-sans text-sm sm:text-base">
+                          {[
+                            { layer: 'Asset', q: 'Is the science and commercial opportunity attractive?' },
+                            { layer: 'Economics', q: 'What capital is actually committed, and what remains contingent?' },
+                            { layer: 'Architecture', q: 'Who owns which rights, decisions and responsibilities—and when?' },
+                            { layer: 'Execution', q: 'Can each party perform the obligations that determine realized value?' }
+                          ].map((row) => (
+                            <tr key={row.layer}>
+                              <td className={`py-4 px-5 font-serif font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                                {row.layer}
+                              </td>
+                              <td className={`py-4 px-5 ${darkMode ? 'text-white/85' : 'text-[#334155]'}`}>
+                                {row.q}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+
+                  {/* What to Watch in 2027 */}
+                  <section id="watch-2027" className="space-y-4">
+                    <h2 className={`font-serif text-2xl sm:text-3xl font-bold tracking-tight ${
+                      darkMode ? 'text-white' : 'text-[#111827]'
+                    }`}>
+                      What to Watch in 2027
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {[
+                        {
+                          title: 'China-Origin Licensing',
+                          body: 'Does China sourcing remain above half of high-upfront big-pharma transactions?'
+                        },
+                        {
+                          title: 'Portfolio Alliances',
+                          body: 'Do multi-program platform relationships continue expanding relative to one-asset structures?'
+                        },
+                        {
+                          title: 'Execution Diligence',
+                          body: 'Do CMC/supply, regulatory handoffs, governance and partner capability move earlier into valuation and approval?'
+                        }
+                      ].map((item) => (
+                        <div key={item.title} className={`p-5 border ${darkMode ? 'bg-[#0F1D32] border-white/15' : 'bg-[#F8F4EC] border-[#DDD3C0]'}`}>
+                          <h3 className={`font-serif font-bold text-lg mb-2 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                            {item.title}
+                          </h3>
+                          <p className={`font-sans text-sm leading-relaxed ${darkMode ? 'text-white/80' : 'text-[#334155]'}`}>
+                            {item.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  {/* PharmaSignal Principle Sapphire Monument */}
+                  <section id="principle-2026" className="bg-gradient-to-b from-[#142370] to-[#0B154A] text-white p-7 sm:p-10 space-y-6 border border-[#E5B94C]/40">
+                    <div>
+                      <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#E5B94C] uppercase block">
+                        PHARMASIGNAL PRINCIPLE
+                      </span>
+                      <div className="w-12 h-[3px] bg-[#E5B94C] mt-2" />
+                    </div>
+                    <blockquote className="font-serif text-xl sm:text-2xl md:text-3xl font-bold italic leading-snug text-white">
+                      “The more flexible the deal becomes, the more explicit its operating architecture must become.”
+                    </blockquote>
+                    <div className="pt-4 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <span className="font-serif italic text-sm sm:text-base text-[#E5B94C]">
+                        Share this 9-slide Editorial Broadsheet review with your BD team.
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setCarouselOpen(true)}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#E5B94C] hover:bg-[#F0C860] text-[#0B154A] font-mono text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer shrink-0"
+                      >
+                        <Linkedin size={14} fill="currentColor" />
+                        <span>Export 9-Slide Carousel</span>
+                      </button>
+                    </div>
+                  </section>
+
+                  {/* Verified Sources & Editorial Note */}
+                  <section id="sources-2026" className={`pt-8 border-t space-y-5 ${darkMode ? 'border-white/15' : 'border-[#DDD3C0]'}`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h2 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#111827]'}`}>
+                        Verified Industry &amp; Legal Sources
+                      </h2>
+                      <span className="font-mono text-[10px] uppercase tracking-wider opacity-70">
+                        RESEARCH CUT-OFF: 27 NOV 2026
+                      </span>
+                    </div>
+
+                    <ol className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm font-sans">
+                      {[
+                        { num: '01', org: 'J.P. Morgan / DealForma', title: 'Q3 2026 Biopharma Licensing and Venture Report', url: 'https://www.jpmorgan.com/content/dam/jpmorgan/documents/cb/insights/outlook/jpm-biopharma-deck-q3-2026.pdf' },
+                        { num: '02', org: 'J.P. Morgan', title: 'Biopharma and medtech activity in Q3 2026', url: 'https://www.jpmorgan.com/insights/markets-and-economy/outlook/biopharma-medtech-deal-reports' },
+                        { num: '03', org: 'IQVIA', title: 'Biopharma M&A: Mid-year 2026 update', url: 'https://www.iqvia.com/locations/emea/blogs/2026/07/biopharma-ma-mid-year-2026-update' },
+                        { num: '04', org: 'Boston Consulting Group', title: 'Biopharma Trends 2026', url: 'https://www.bcg.com/publications/2026/reimagining-business-models-biopharma-trends' },
+                        { num: '05', org: 'McKinsey', title: 'Life sciences: Dealmaking gains momentum as strategic pressures intensify', url: 'https://www.mckinsey.com/capabilities/m-and-a/our-insights/life-sciences-dealmaking-gains-momentum-as-strategic-pressures-intensify' },
+                        { num: '06', org: 'EY', title: '2026 Firepower report', url: 'https://www.ey.com/en_pk/firepower-report' },
+                        { num: '07', org: 'Goodwin', title: '2025 Year in Review: Life Sciences Licensing & Collaboration Deals', url: 'https://www.goodwinlaw.com/en/insights/publications/2026/03/insights-lifesciences-2025-yir-life-sciences-licensing-collaboration-deals' },
+                        { num: '08', org: 'Goodwin', title: 'Top 10 Issues in Cross-Border Life Sciences Transactions', url: 'https://www.goodwinlaw.com/en/insights/publications/2026/01/insights-lifesciences-top-10-issues-in-cross-border' },
+                        { num: '09', org: 'Cooley', title: 'Key Trends and Considerations in Cross-Border Life Sciences Partnering/Licensing', url: 'https://www.cooley.com/news/insight/2025/2026-03-17-key-trends-and-considerations-in-cross-border-life-sciences-partnering-licensing' },
+                        { num: '10', org: 'Mills & Reeve', title: 'Trends in life sciences licensing and partnering', url: 'https://www.mills-reeve.com/publications/trends-in-life-sciences-licensing-and-partnering/' }
+                      ].map((src) => (
+                        <li key={src.num} className={`p-3.5 border flex items-start gap-3 ${
+                          darkMode ? 'bg-[#081322] border-white/10' : 'bg-[#F8F4EC] border-[#DDD3C0]'
+                        }`}>
+                          <span className={`font-mono text-xs font-bold shrink-0 ${darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}`}>
+                            {src.num}
+                          </span>
+                          <div>
+                            <span className="font-semibold block">{src.org}</span>
+                            <a
+                              href={src.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1 underline underline-offset-2 hover:opacity-80 mt-0.5 ${
+                                darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                              }`}
+                            >
+                              <span>{src.title}</span>
+                              <ExternalLink size={11} className="shrink-0" />
+                            </a>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+
+                    <p className={`text-xs font-sans leading-relaxed ${darkMode ? 'text-white/65' : 'text-[#64748B]'}`}>
+                      <strong>Editorial note:</strong> Statistics reflect each source’s own universe and cut-off date and should not be combined as if all datasets use identical definitions. They are used here to validate recurring structural direction, not to imply one unified global deal count.
+                    </p>
+                  </section>
+                </div>
+              </>
             ) : (
               <>
                 {/* Category Breadcrumb */}

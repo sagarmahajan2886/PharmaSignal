@@ -166,6 +166,7 @@ export default function App() {
   };
 
   // Safe article lookups
+  const annualReview2026Article = EXPLAINERS_DATA.find(a => a.id === '7-pharma-bd-trends-that-defined-2026') || EXPLAINERS_DATA[0];
   const approvalGapArticle = EXPLAINERS_DATA.find(a => a.id === 'the-approval-gap') || EXPLAINERS_DATA[0];
   const executionDeficitArticle = EXPLAINERS_DATA.find(a => a.id === 'execution-deficit') || EXPLAINERS_DATA[1];
   const opportunityCreationArticle = EXPLAINERS_DATA.find(a => a.id === 'opportunity-creation-processing') || EXPLAINERS_DATA[2];
@@ -1195,6 +1196,62 @@ export default function App() {
                   >
                     All Explainers Archive <ArrowRight size={12} />
                   </button>
+                </div>
+              </div>
+
+              {/* Flagship 2026 Annual Review Broadsheet Strip */}
+              <div className={`mb-7 p-5 sm:p-6 border grid grid-cols-1 lg:grid-cols-12 gap-5 items-center text-left ${
+                darkMode
+                  ? 'bg-[#0D243A] border-[#E5B94C]/40'
+                  : 'bg-[#F8F4EC] border-[#DDD3C0]'
+              }`}>
+                <div className="lg:col-span-7 space-y-2.5">
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase font-bold text-[#A34E2D] dark:text-[#E5B94C]">
+                    2026 ANNUAL REVIEW · NOV 27, 2026 · 12 MIN READ
+                  </div>
+                  <h3
+                    onClick={() => openArticle(annualReview2026Article)}
+                    className={`font-serif text-xl sm:text-2xl font-bold tracking-tight cursor-pointer transition-colors ${
+                      darkMode ? 'text-white hover:text-[#E5B94C]' : 'text-[#111827] hover:text-[#A34E2D]'
+                    }`}
+                  >
+                    {annualReview2026Article.title}
+                  </h3>
+                  <p className={`font-sans text-xs sm:text-sm leading-relaxed ${
+                    darkMode ? 'text-[#CBD5E1]' : 'text-[#475569]'
+                  }`}>
+                    {annualReview2026Article.subtitle}
+                  </p>
+                  <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                    <button
+                      onClick={() => openArticle(annualReview2026Article)}
+                      className="px-4 py-2 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-sans text-xs tracking-widest font-bold uppercase transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      Read Annual Review <ArrowRight size={12} />
+                    </button>
+                    <button
+                      onClick={() => setCarouselArticle(annualReview2026Article)}
+                      className="px-3.5 py-2 bg-[#142370] hover:bg-[#1B2F8F] text-[#E5B94C] font-mono text-[11px] tracking-wider font-bold uppercase transition-colors flex items-center gap-1.5 cursor-pointer"
+                      title="Export 9-Slide Editorial Broadsheet Carousel"
+                    >
+                      <Linkedin size={12} fill="currentColor" />
+                      <span>9-Slide Broadsheet Carousel</span>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  onClick={() => openArticle(annualReview2026Article)}
+                  className={`lg:col-span-5 aspect-[16/9] overflow-hidden border cursor-pointer ${
+                    darkMode ? 'border-white/15 bg-[#081322]' : 'border-[#DDD3C0] bg-white'
+                  }`}
+                >
+                  <img
+                    src={darkMode ? (annualReview2026Article.imageUrlDark || annualReview2026Article.imageUrl) : (annualReview2026Article.imageUrlLight || annualReview2026Article.imageUrl)}
+                    alt={annualReview2026Article.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
               </div>
 

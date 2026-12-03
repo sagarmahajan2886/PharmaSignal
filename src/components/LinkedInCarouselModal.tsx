@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import jsPDF from 'jspdf';
 import { Article } from '../types';
-import { getDealSlideData, getCanonicalUrl, DealSlideData } from '../utils/dealSharingData';
+import { getDealSlideData, getCanonicalUrl, DealSlideData, CustomCarouselSlide } from '../utils/dealSharingData';
 
 interface LinkedInCarouselModalProps {
   article: Article | null;
@@ -796,6 +796,717 @@ async function renderBroadsheetSlideToCanvas(
 }
 
 /**
+ * Editorial Broadsheet 1080 × 1350 Renderer for Custom Multi-Slide Decks (e.g., 9-slide 2026 Annual Review)
+ */
+async function renderBroadsheetCustomSlideToCanvas(
+  slideIndex: number,
+  cs: CustomCarouselSlide,
+  totalSlides: number
+): Promise<HTMLCanvasElement> {
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {
+      // Ignore font-loading timeout
+    }
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context not available');
+
+  const W = 1080;
+  const H = 1350;
+
+  // Editorial Broadsheet Palette
+  const sapphireTop = '#142370';
+  const sapphireBottom = '#0B154A';
+  const goldAccent = '#E5B94C';
+  const softIce = '#CBD5E1';
+  const mutedIce = '#B4C0E0';
+
+  const paperBg = '#F8F4EC';
+  const terracotta = '#A34E2D';
+  const terracottaPill = '#9E472A';
+  const inkDark = '#111827';
+  const inkSlate = '#475569';
+  const inkFoot = '#64748B';
+  const cardStroke = '#E4DDD0';
+  const navySpotlight = '#14213D';
+  const sandBg = '#EFE9DC';
+  const sandStroke = '#DDD3C0';
+
+  const drawSapphireBackdrop = () => {
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, sapphireTop);
+    grad.addColorStop(1, sapphireBottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+  };
+
+  const drawSapphireFooter = (leftText: string, rightText: string) => {
+    const marginX = 82;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(marginX, 1214);
+    ctx.lineTo(W - marginX, 1214);
+    ctx.stroke();
+
+    const parts = leftText.split('·');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+    const lead = parts[0].trim();
+    ctx.fillText(lead, marginX, 1262);
+    const leadW = ctx.measureText(lead).width;
+
+    if (parts[1]) {
+      ctx.fillStyle = mutedIce;
+      ctx.font = '400 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(` · ${parts[1].trim()}`, marginX + leadW, 1262);
+    }
+
+    ctx.fillStyle = mutedIce;
+    ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(rightText, W - marginX - ctx.measureText(rightText).width, 1262);
+  };
+
+  const drawPaperHeaderAndFooter = (footerRight: string) => {
+    const marginX = 68;
+    const contentW = W - marginX * 2;
+
+    ctx.fillStyle = paperBg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Kicker + Slide Indicator
+    ctx.fillStyle = terracotta;
+    ctx.font = '700 15px "JetBrains Mono", "Courier New", monospace';
+    drawTrackedText(ctx, cs.kicker.toUpperCase(), marginX, 82, 2.0);
+
+    const counter = `${slideIndex + 1} / ${totalSlides}`;
+    ctx.fillStyle = inkFoot;
+    ctx.font = '700 14px "JetBrains Mono", "Courier New", monospace';
+    ctx.fillText(counter, W - marginX - ctx.measureText(counter).width, 82);
+
+    // Two-tone Playfair Display Headline
+    let headlineSize = 44;
+    const testFull = `${cs.headlineDark || cs.headline} ${cs.headlineAccent || ''}`.trim();
+    while (headlineSize > 34) {
+      ctx.font = `700 ${headlineSize}px "Playfair Display", Georgia, serif`;
+      if (getWrappedLines(ctx, testFull, contentW).length <= 3) break;
+      headlineSize -= 2;
+    }
+
+    const spans: RichSpan[] = cs.headlineDark && cs.headlineAccent
+      ? [
+          { text: `${cs.headlineDark} `, color: inkDark, font: `700 ${headlineSize}px "Playfair Display", Georgia, serif` },
+          { text: cs.headlineAccent, color: terracotta, font: `700 ${headlineSize}px "Playfair Display", Georgia, serif` }
+        ]
+      : [{ text: cs.headline, color: inkDark, font: `700 ${headlineSize}px "Playfair Display", Georgia, serif` }];
+
+    const afterHeadY = drawWrappedRichSpans(ctx, spans, marginX, 146, contentW, headlineSize + 10, 3);
+
+    // Footer divider
+    ctx.strokeStyle = '#DDD5C7';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(marginX, 1228);
+    ctx.lineTo(W - marginX, 1228);
+    ctx.stroke();
+
+    ctx.fillStyle = inkDark;
+    ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cs.footerLeft || 'PHARMASIGNAL.COM', marginX, 1272);
+
+    ctx.fillStyle = inkFoot;
+    ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(footerRight, W - marginX - ctx.measureText(footerRight).width, 1272);
+
+    return { marginX, contentW, afterHeadY };
+  };
+
+  const drawSandCallout = (
+    marginX: number,
+    y: number,
+    contentW: number,
+    h: number,
+    label: string,
+    text: string
+  ) => {
+    drawRoundedRect(ctx, marginX, y, contentW, h, 14, sandBg, sandStroke, 1.5);
+    ctx.fillStyle = terracotta;
+    ctx.font = '700 14px "JetBrains Mono", "Courier New", monospace';
+    drawTrackedText(ctx, label.toUpperCase(), marginX + 32, y + 46, 2.0);
+
+    drawWrappedRichSpans(
+      ctx,
+      [{ text, color: inkDark, font: '600 26px "Plus Jakarta Sans", sans-serif' }],
+      marginX + 32,
+      y + 92,
+      contentW - 64,
+      36,
+      3
+    );
+  };
+
+  const drawBadgePill = (
+    x: number,
+    y: number,
+    text: string,
+    bgColor: string,
+    textColor: string,
+    borderColor?: string
+  ) => {
+    const upper = text.toUpperCase();
+    const tracking = 1.6;
+    ctx.font = '700 13px "JetBrains Mono", "Courier New", monospace';
+    const chars = Array.from(upper);
+    let textW = 0;
+    for (let i = 0; i < chars.length; i++) {
+      textW += ctx.measureText(chars[i]).width + (i < chars.length - 1 ? tracking : 0);
+    }
+    const padX = 16;
+    drawRoundedRect(ctx, x, y, textW + padX * 2, 34, 8, bgColor, borderColor, borderColor ? 1 : 0);
+    ctx.fillStyle = textColor;
+    drawTrackedText(ctx, upper, x + padX, y + 22, tracking);
+  };
+
+  const layout = cs.broadsheetLayout;
+
+  // SLIDE 1: Cover (Deep Sapphire)
+  if (layout === 'bd2026-cover') {
+    drawSapphireBackdrop();
+    const marginX = 82;
+    const contentW = W - marginX * 2;
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 17px "JetBrains Mono", "Courier New", monospace';
+    drawTrackedText(ctx, cs.kicker.toUpperCase(), marginX, 134, 2.6);
+
+    ctx.fillStyle = goldAccent;
+    ctx.fillRect(marginX, 166, 72, 5);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 60px "Playfair Display", Georgia, serif';
+    const headLines = getWrappedLines(ctx, cs.headline, contentW);
+    let hy = 258;
+    for (const hl of headLines.slice(0, 4)) {
+      ctx.fillText(hl, marginX, hy);
+      hy += 72;
+    }
+
+    // Two-line italic thesis
+    const sub1 = cs.sublines?.[0] || "The biggest shift wasn't simply where capital moved.";
+    const sub2 = cs.sublines?.[1] || 'It was how risk, rights and execution moved into the deal structure.';
+
+    let sy = Math.max(hy + 18, 492);
+    ctx.fillStyle = '#E2E8F0';
+    ctx.font = 'italic 27px "Newsreader", Georgia, serif';
+    for (const sl of getWrappedLines(ctx, sub1, contentW)) {
+      ctx.fillText(sl, marginX, sy);
+      sy += 38;
+    }
+    sy += 8;
+    ctx.fillStyle = goldAccent;
+    ctx.font = 'italic 700 28px "Newsreader", Georgia, serif';
+    for (const sl of getWrappedLines(ctx, sub2, contentW)) {
+      ctx.fillText(sl, marginX, sy);
+      sy += 40;
+    }
+
+    // 7-Trend Architectural Index Matrix
+    const gridY = Math.max(sy + 48, 706);
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    drawTrackedText(ctx, 'SEVEN STRUCTURAL SHIFTS · ANNUAL INDEX', marginX, gridY - 22, 2.0);
+
+    const items = cs.listItems || [];
+    const colGap = 18;
+    const tileW = (contentW - colGap) / 2;
+    const tileH = 74;
+    const rowGap = 16;
+
+    for (let i = 0; i < 8; i++) {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const tx = marginX + col * (tileW + colGap);
+      const ty = gridY + row * (tileH + rowGap);
+
+      if (i < items.length) {
+        drawRoundedRect(ctx, tx, ty, tileW, tileH, 10, 'rgba(255, 255, 255, 0.06)', 'rgba(255, 255, 255, 0.16)', 1.2);
+        const parts = items[i].split(' ');
+        const num = parts[0];
+        const title = parts.slice(1).join(' ');
+
+        ctx.fillStyle = goldAccent;
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillText(num, tx + 22, ty + 44);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(title, tx + 64, ty + 44);
+      } else {
+        drawRoundedRect(ctx, tx, ty, tileW, tileH, 10, 'rgba(229, 185, 76, 0.14)', 'rgba(229, 185, 76, 0.65)', 1.5);
+        ctx.fillStyle = goldAccent;
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('→  The 2026 PharmaSignal Read', tx + 22, ty + 44);
+      }
+    }
+
+    drawSapphireFooter(cs.footerLeft || 'PharmaSignal · 2026 Annual Review', cs.footerRight || 'Swipe for Trend 01 →');
+    return canvas;
+  }
+
+  // SLIDE 9: Closing / CTA (Deep Sapphire)
+  if (layout === 'bd2026-closing') {
+    drawSapphireBackdrop();
+    const marginX = 82;
+    const contentW = W - marginX * 2;
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 17px "JetBrains Mono", "Courier New", monospace';
+    drawTrackedText(ctx, cs.kicker.toUpperCase(), marginX, 118, 2.4);
+
+    ctx.fillStyle = goldAccent;
+    ctx.fillRect(marginX, 148, 68, 5);
+
+    // Shift Contrast: Moving from -> toward
+    let y = 212;
+    ctx.fillStyle = softIce;
+    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cs.shiftFromLabel || 'Deal quality is moving from:', marginX, y);
+    y += 52;
+
+    ctx.fillStyle = '#E2E8F0';
+    ctx.font = '700 38px "Playfair Display", Georgia, serif';
+    ctx.fillText(cs.shiftFromText || '“What is being licensed?”', marginX, y);
+    y += 60;
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 19px "JetBrains Mono", monospace';
+    drawTrackedText(ctx, (cs.shiftToLabel || 'toward:').toUpperCase(), marginX, y, 2.0);
+    y += 46;
+
+    const afterToY = drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.shiftToText || '“How are uncertainty and execution allocated?”', color: '#FFFFFF', font: '700 42px "Playfair Display", Georgia, serif' }],
+      marginX,
+      y,
+      contentW,
+      54,
+      3
+    );
+
+    // Principle Card
+    const pY = Math.max(afterToY + 34, 520);
+    const pH = 310;
+    drawRoundedRect(ctx, marginX, pY, contentW, pH, 16, 'rgba(255, 255, 255, 0.07)', 'rgba(229, 185, 76, 0.58)', 1.5);
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    drawTrackedText(ctx, (cs.principleLabel || 'PHARMASIGNAL PRINCIPLE').toUpperCase(), marginX + 40, pY + 54, 2.2);
+
+    drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.principleQuote || cs.headline, color: '#FFFFFF', font: 'italic 700 34px "Playfair Display", Georgia, serif' }],
+      marginX + 40,
+      pY + 116,
+      contentW - 80,
+      48,
+      4
+    );
+
+    // CTA Block
+    const ctaY = pY + pH + 34;
+    const ctaH = 188;
+    drawRoundedRect(ctx, marginX, ctaY, contentW, ctaH, 16, 'rgba(255, 255, 255, 0.10)', 'rgba(229, 185, 76, 0.78)', 1.75);
+
+    const ctaText = cs.ctaLine || 'Read the full Annual Review → PharmaSignal.com';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+    const ctaLines = getWrappedLines(ctx, ctaText, contentW - 72);
+    let cyPos = ctaY + 66;
+    for (const cl of ctaLines.slice(0, 2)) {
+      ctx.fillText(cl, marginX + 36, cyPos);
+      cyPos += 34;
+    }
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = 'italic 22px "Newsreader", Georgia, serif';
+    ctx.fillText(cs.cadenceLine || 'Get the PharmaSignal Decision Brief — every two weeks.', marginX + 36, ctaY + 138);
+
+    drawSapphireFooter(cs.footerLeft || 'PharmaSignal · 2026 Annual Review', cs.footerRight || 'Save & share with your BD team');
+    return canvas;
+  }
+
+  // SLIDES 2–8: Warm Alabaster Broadsheet
+  const { marginX, contentW, afterHeadY } = drawPaperHeaderAndFooter(cs.footerRight || 'Swipe →');
+
+  if (layout === 'bd2026-china') {
+    // Deep Navy Stat Spotlight
+    const spotY = Math.max(afterHeadY + 28, 304);
+    const spotH = 264;
+    drawRoundedRect(ctx, marginX, spotY, contentW, spotH, 16, navySpotlight);
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 92px "Plus Jakarta Sans", sans-serif';
+    const stat = cs.statValue || '51%';
+    const statW = ctx.measureText(stat).width;
+    ctx.fillText(stat, marginX + Math.max(36, (268 - statW) / 2), spotY + 150);
+
+    ctx.fillStyle = softIce;
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    const subLbl = 'Q3 2026 · ≥$50M';
+    const subLblW = ctx.measureText(subLbl).width;
+    ctx.fillText(subLbl, marginX + Math.max(36, (268 - subLblW) / 2), spotY + 194);
+
+    ctx.strokeStyle = 'rgba(229, 185, 76, 0.30)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(marginX + 276, spotY + 38);
+    ctx.lineTo(marginX + 276, spotY + spotH - 38);
+    ctx.stroke();
+
+    drawWrappedRichSpans(
+      ctx,
+      [
+        { text: '51% ', color: goldAccent, font: '700 27px "Plus Jakarta Sans", sans-serif' },
+        { text: 'of large big-pharma licensing deals with ', color: '#FFFFFF', font: '400 27px "Plus Jakarta Sans", sans-serif' },
+        { text: '≥$50M upfront ', color: goldAccent, font: '700 27px "Plus Jakarta Sans", sans-serif' },
+        { text: 'involved China-origin assets through Q3 2026.', color: '#FFFFFF', font: '400 27px "Plus Jakarta Sans", sans-serif' }
+      ],
+      marginX + 308,
+      spotY + 72,
+      contentW - 344,
+      40,
+      4
+    );
+
+    // White Card: What changed
+    const cardY = spotY + spotH + 34;
+    const cardH = 278;
+    drawRoundedRect(ctx, marginX, cardY, contentW, cardH, 16, '#FFFFFF', cardStroke, 1.5);
+
+    drawBadgePill(marginX + 34, cardY + 32, cs.sectionLabel || 'What changed', terracottaPill, '#FFFFFF');
+
+    drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.sectionText || '', color: inkDark, font: '500 30px "Newsreader", Georgia, serif' }],
+      marginX + 34,
+      cardY + 116,
+      contentW - 68,
+      44,
+      3
+    );
+
+    // Sand Callout: BD implication
+    drawSandCallout(marginX, cardY + cardH + 30, contentW, 240, cs.implicationLabel || 'BD implication', cs.implicationText || '');
+    return canvas;
+  }
+
+  if (layout === 'bd2026-selectivity') {
+    const leadY = Math.max(afterHeadY + 14, 276);
+    const afterLeadY = drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.body, color: inkSlate, font: '500 25px "Plus Jakarta Sans", sans-serif' }],
+      marginX,
+      leadY,
+      contentW,
+      36,
+      3
+    );
+
+    const secY = Math.max(afterLeadY + 18, 396);
+    drawBadgePill(marginX, secY, cs.sectionLabel || 'THE MECHANISM', terracottaPill, '#FFFFFF');
+
+    // Vertical 3-Step Flow
+    const steps = cs.flowSteps || ['Pipeline pressure', 'Scarce differentiated assets', 'Higher strategic-fit threshold'];
+    let flowY = secY + 58;
+    steps.forEach((step, idx) => {
+      const isFinal = idx === steps.length - 1;
+      const boxH = 98;
+      drawRoundedRect(
+        ctx,
+        marginX,
+        flowY,
+        contentW,
+        boxH,
+        14,
+        isFinal ? navySpotlight : '#FFFFFF',
+        isFinal ? navySpotlight : cardStroke,
+        1.5
+      );
+
+      // Index Chip
+      drawRoundedRect(ctx, marginX + 26, flowY + 26, 46, 46, 10, isFinal ? goldAccent : sandBg);
+      ctx.fillStyle = isFinal ? navySpotlight : terracotta;
+      ctx.font = '700 18px "JetBrains Mono", monospace';
+      const idxTxt = `0${idx + 1}`;
+      ctx.fillText(idxTxt, marginX + 26 + (46 - ctx.measureText(idxTxt).width) / 2, flowY + 55);
+
+      ctx.fillStyle = isFinal ? goldAccent : inkDark;
+      ctx.font = '700 28px "Playfair Display", Georgia, serif';
+      ctx.fillText(step, marginX + 94, flowY + 58);
+
+      flowY += boxH;
+      if (idx < steps.length - 1) {
+        ctx.fillStyle = terracotta;
+        ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+        const arrow = '↓';
+        ctx.fillText(arrow, (W - ctx.measureText(arrow).width) / 2, flowY + 34);
+        flowY += 46;
+      }
+    });
+
+    drawSandCallout(marginX, flowY + 32, contentW, 240, cs.implicationLabel || 'BD implication', cs.implicationText || '');
+    return canvas;
+  }
+
+  if (layout === 'bd2026-economics') {
+    const statCardY = Math.max(afterHeadY + 24, 290);
+    const statCardH = 224;
+    drawRoundedRect(ctx, marginX, statCardY, contentW, statCardH, 16, '#FFFFFF', cardStroke, 1.5);
+
+    ctx.fillStyle = terracotta;
+    ctx.font = '700 84px "Plus Jakarta Sans", sans-serif';
+    const stat = cs.statValue || '~6%';
+    const statW = ctx.measureText(stat).width;
+    ctx.fillText(stat, marginX + Math.max(32, (240 - statW) / 2), statCardY + 138);
+
+    ctx.strokeStyle = cardStroke;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(marginX + 256, statCardY + 34);
+    ctx.lineTo(marginX + 256, statCardY + statCardH - 34);
+    ctx.stroke();
+
+    drawWrappedRichSpans(
+      ctx,
+      [
+        { text: 'Upfront cash represented only about ', color: inkDark, font: '400 26px "Plus Jakarta Sans", sans-serif' },
+        { text: '6% ', color: terracotta, font: '700 26px "Plus Jakarta Sans", sans-serif' },
+        { text: 'of announced biopharma licensing R&D value through Q3 2026.', color: inkDark, font: '400 26px "Plus Jakarta Sans", sans-serif' }
+      ],
+      marginX + 288,
+      statCardY + 62,
+      contentW - 324,
+      38,
+      4
+    );
+
+    // Deep Navy Inequality Card
+    const eqY = statCardY + statCardH + 30;
+    const eqH = 382;
+    drawRoundedRect(ctx, marginX, eqY, contentW, eqH, 16, navySpotlight);
+
+    const parts = cs.equationParts || ['Headline value', 'cash at signing', 'capital at risk'];
+    const rowY = [eqY + 86, eqY + 204, eqY + 322];
+    const eqSymbolY = [eqY + 144, eqY + 262];
+
+    parts.forEach((p, idx) => {
+      ctx.fillStyle = idx === 0 ? '#FFFFFF' : idx === 1 ? softIce : goldAccent;
+      ctx.font = '700 40px "Playfair Display", Georgia, serif';
+      ctx.fillText(p, (W - ctx.measureText(p).width) / 2, rowY[idx]);
+    });
+    eqSymbolY.forEach((ey) => {
+      ctx.fillStyle = goldAccent;
+      ctx.font = '700 36px "Plus Jakarta Sans", sans-serif';
+      const sym = '≠';
+      ctx.fillText(sym, (W - ctx.measureText(sym).width) / 2, ey);
+    });
+
+    drawSandCallout(marginX, eqY + eqH + 30, contentW, 224, cs.implicationLabel || 'BD question', cs.implicationText || '');
+    return canvas;
+  }
+
+  if (layout === 'bd2026-earlier') {
+    const leadY = Math.max(afterHeadY + 18, 286);
+    ctx.fillStyle = inkSlate;
+    ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cs.body, marginX, leadY);
+
+    const items = cs.listItems || ['milestones', 'options', 'staged handoffs', 'decision gates', 'reversion rights'];
+    let listY = leadY + 42;
+    items.forEach((item, idx) => {
+      const rowH = 88;
+      drawRoundedRect(ctx, marginX, listY, contentW, rowH, 12, '#FFFFFF', cardStroke, 1.5);
+
+      drawRoundedRect(ctx, marginX + 24, listY + 21, 46, 46, 10, sandBg);
+      ctx.fillStyle = terracotta;
+      ctx.font = '700 18px "JetBrains Mono", monospace';
+      const n = `0${idx + 1}`;
+      ctx.fillText(n, marginX + 24 + (46 - ctx.measureText(n).width) / 2, listY + 50);
+
+      ctx.fillStyle = inkDark;
+      ctx.font = '700 29px "Playfair Display", Georgia, serif';
+      ctx.fillText(`•  ${item}`, marginX + 92, listY + 53);
+
+      listY += rowH + 16;
+    });
+
+    // Deep Navy Mechanism Box
+    const mechY = listY + 22;
+    const mechH = 240;
+    drawRoundedRect(ctx, marginX, mechY, contentW, mechH, 16, navySpotlight);
+
+    ctx.fillStyle = goldAccent;
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    drawTrackedText(ctx, (cs.sectionLabel || 'The mechanism').toUpperCase(), marginX + 36, mechY + 52, 2.0);
+
+    drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.sectionText || '', color: '#FFFFFF', font: '600 28px "Playfair Display", Georgia, serif' }],
+      marginX + 36,
+      mechY + 106,
+      contentW - 72,
+      40,
+      3
+    );
+    return canvas;
+  }
+
+  if (layout === 'bd2026-portfolio') {
+    const leadY = Math.max(afterHeadY + 14, 286);
+    const afterLeadY = drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.body, color: inkSlate, font: '500 26px "Plus Jakarta Sans", sans-serif' }],
+      marginX,
+      leadY,
+      contentW,
+      36,
+      2
+    );
+
+    const secY = Math.max(afterLeadY + 16, 386);
+    drawBadgePill(marginX, secY, cs.sectionLabel || 'Why it matters', terracottaPill, '#FFFFFF');
+
+    const parts = cs.equationParts || ['Asset economics', 'portfolio economics', 'shared governance'];
+    let eqY = secY + 54;
+    parts.forEach((part, idx) => {
+      const boxH = 84;
+      drawRoundedRect(ctx, marginX, eqY, contentW, boxH, 12, '#FFFFFF', cardStroke, 1.5);
+      const label = idx === 0 ? part : `+  ${part}`;
+      ctx.fillStyle = inkDark;
+      ctx.font = '700 28px "Playfair Display", Georgia, serif';
+      ctx.fillText(label, (W - ctx.measureText(label).width) / 2, eqY + 51);
+      eqY += boxH + 14;
+    });
+
+    // Deep Navy Convergence Pill
+    const convH = 92;
+    drawRoundedRect(ctx, marginX, eqY + 6, contentW, convH, 14, navySpotlight);
+    const resTxt = cs.sectionText || 'must work together.';
+    ctx.fillStyle = goldAccent;
+    ctx.font = 'italic 700 30px "Playfair Display", Georgia, serif';
+    ctx.fillText(resTxt, (W - ctx.measureText(resTxt).width) / 2, eqY + 60);
+
+    drawSandCallout(marginX, eqY + convH + 34, contentW, 240, cs.implicationLabel || 'BD implication', cs.implicationText || '');
+    return canvas;
+  }
+
+  if (layout === 'bd2026-territory') {
+    const leadY = Math.max(afterHeadY + 14, 286);
+    const afterLeadY = drawWrappedRichSpans(
+      ctx,
+      [{ text: cs.body, color: inkSlate, font: '500 26px "Plus Jakarta Sans", sans-serif' }],
+      marginX,
+      leadY,
+      contentW,
+      36,
+      2
+    );
+
+    const matrixY = Math.max(afterLeadY + 26, 392);
+    const tiles = cs.matrixItems || ['RIGHTS', 'DEVELOPMENT', 'REGULATORY', 'CMC / SUPPLY', 'MARKET ACCESS', 'COMMERCIALIZATION'];
+    const colGap = 24;
+    const rowGap = 20;
+    const tileW = (contentW - colGap) / 2;
+    const tileH = 114;
+
+    tiles.forEach((tile, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const tx = marginX + col * (tileW + colGap);
+      const ty = matrixY + row * (tileH + rowGap);
+
+      drawRoundedRect(ctx, tx, ty, tileW, tileH, 12, '#FFFFFF', cardStroke, 1.5);
+      // Crisp top terracotta hairline
+      ctx.fillStyle = terracotta;
+      ctx.fillRect(tx + 24, ty, 52, 4);
+
+      ctx.fillStyle = inkDark;
+      ctx.font = '700 22px "JetBrains Mono", "Courier New", monospace';
+      ctx.fillText(tile, tx + 24, ty + 68);
+    });
+
+    const capY = matrixY + 3 * (tileH + rowGap) + 8;
+    const capH = 88;
+    drawRoundedRect(ctx, marginX, capY, contentW, capH, 12, navySpotlight);
+    const capTxt = cs.matrixCaption || 'can cross the boundary at different times.';
+    ctx.fillStyle = goldAccent;
+    ctx.font = 'italic 700 26px "Playfair Display", Georgia, serif';
+    ctx.fillText(capTxt, (W - ctx.measureText(capTxt).width) / 2, capY + 52);
+
+    drawSandCallout(marginX, capY + capH + 34, contentW, 210, cs.implicationLabel || 'BD implication', cs.implicationText || '');
+    return canvas;
+  }
+
+  // SLIDE 8: bd2026-capability (Default remaining broadsheet custom layout)
+  const leadY = Math.max(afterHeadY + 14, 286);
+  ctx.fillStyle = inkSlate;
+  ctx.font = '500 27px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(cs.body, marginX, leadY);
+
+  // Do not ask card (muted white)
+  const badY = leadY + 46;
+  const badH = 216;
+  drawRoundedRect(ctx, marginX, badY, contentW, badH, 16, '#FFFFFF', cardStroke, 1.5);
+
+  drawBadgePill(marginX + 34, badY + 28, cs.contrastBadLabel || 'Do not ask:', '#F1F5F9', inkSlate, '#CBD5E1');
+
+  drawWrappedRichSpans(
+    ctx,
+    [{ text: cs.contrastBadText || '', color: inkSlate, font: '600 32px "Playfair Display", Georgia, serif' }],
+    marginX + 34,
+    badY + 106,
+    contentW - 68,
+    44,
+    2
+  );
+
+  // Ask card (Deep Navy + Gold Highlight)
+  const goodY = badY + badH + 26;
+  const goodH = 278;
+  drawRoundedRect(ctx, marginX, goodY, contentW, goodH, 16, navySpotlight);
+
+  drawBadgePill(marginX + 34, goodY + 30, cs.contrastGoodLabel || 'Ask:', goldAccent, navySpotlight);
+
+  drawWrappedRichSpans(
+    ctx,
+    [{ text: cs.contrastGoodText || '', color: '#FFFFFF', font: '700 34px "Playfair Display", Georgia, serif' }],
+    marginX + 34,
+    goodY + 114,
+    contentW - 68,
+    46,
+    3
+  );
+
+  // Sand PharmaSignal Lens Strip
+  drawSandCallout(
+    marginX,
+    goodY + goodH + 34,
+    contentW,
+    210,
+    cs.sectionLabel || 'PHARMASIGNAL LENS',
+    cs.sectionText || 'Capability-to-Obligation Fit'
+  );
+
+  return canvas;
+}
+
+/**
  * Pure Canvas 2D Portrait Slide Renderer (1080 × 1350px 4:5 Portrait)
  * Conforms to executive BD standard: verified company anchors, no marketing hype, max 35 words/slide.
  */
@@ -805,8 +1516,14 @@ async function renderSlideToCanvas(
   intel: DealSlideData,
   templateStyle: CarouselTemplateStyle = 'broadsheet'
 ): Promise<HTMLCanvasElement> {
-  if (templateStyle === 'broadsheet' && (!intel.customSlides || intel.customSlides.length === 0) && intel.broadsheet) {
-    return renderBroadsheetSlideToCanvas(article, slideIndex, intel);
+  if (templateStyle === 'broadsheet') {
+    const customSlide = intel.customSlides?.[slideIndex];
+    if (customSlide?.broadsheetLayout) {
+      return renderBroadsheetCustomSlideToCanvas(slideIndex, customSlide, intel.customSlides!.length);
+    }
+    if ((!intel.customSlides || intel.customSlides.length === 0) && intel.broadsheet) {
+      return renderBroadsheetSlideToCanvas(article, slideIndex, intel);
+    }
   }
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -1572,11 +2289,11 @@ export default function LinkedInCarouselModal({
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  const effectiveTemplate: CarouselTemplateStyle = (!customSlides || customSlides.length === 0) && intel.broadsheet
-    ? templateStyle
-    : 'classic';
+  const hasBroadsheetCustom = Boolean(customSlides && customSlides.some((s) => Boolean(s.broadsheetLayout)));
+  const supportsBroadsheet = hasBroadsheetCustom || ((!customSlides || customSlides.length === 0) && Boolean(intel.broadsheet));
+  const effectiveTemplate: CarouselTemplateStyle = supportsBroadsheet ? templateStyle : 'classic';
 
-  // Export 4-Page PDF Carousel (1080 × 1350 portrait)
+  // Export Multi-Page PDF Carousel (1080 × 1350 portrait)
   const handleExportPDF = async () => {
     setPdfProgress('Rendering slides...');
     setDownloadError(null);
@@ -1604,8 +2321,20 @@ export default function LinkedInCarouselModal({
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(12);
         if (customSlides && customSlides[i]) {
-          pdf.text(customSlides[i].headline, 64, 100);
-          pdf.text(customSlides[i].body, 64, 130);
+          const csItem = customSlides[i];
+          pdf.text(csItem.headline, 64, 100);
+          pdf.text(csItem.body, 64, 130);
+          const extraText = [
+            csItem.sectionText,
+            csItem.implicationText,
+            csItem.matrixCaption,
+            csItem.contrastBadText,
+            csItem.contrastGoodText,
+            csItem.principleQuote
+          ]
+            .filter(Boolean)
+            .join(' ');
+          if (extraText) pdf.text(extraText, 64, 160);
         } else if (effectiveTemplate === 'broadsheet' && intel.broadsheet) {
           const b = intel.broadsheet;
           if (i === 0) {
@@ -1816,8 +2545,8 @@ export default function LinkedInCarouselModal({
             {/* Left Column: Carousel Visual Slide Screen (7 cols) */}
             <div className="w-full lg:col-span-7 flex flex-col items-center">
 
-              {/* Template Switcher (when using standard 4-slide deck) */}
-              {(!customSlides || customSlides.length === 0) && intel.broadsheet && (
+              {/* Template Switcher */}
+              {supportsBroadsheet && (
                 <div className="w-full max-w-[420px] flex items-center justify-between gap-2 mb-3 bg-white border border-[#D9C8A4] p-1">
                   <button
                     type="button"
@@ -1845,7 +2574,376 @@ export default function LinkedInCarouselModal({
               )}
 
               {/* Slide Screen Frame - Exact 4:5 Portrait Preview */}
-              {effectiveTemplate === 'broadsheet' && intel.broadsheet ? (
+              {effectiveTemplate === 'broadsheet' && hasBroadsheetCustom && customSlides?.[activeSlide]?.broadsheetLayout ? (
+                (() => {
+                  const cs = customSlides[activeSlide];
+                  const isBookend = cs.broadsheetLayout === 'bd2026-cover' || cs.broadsheetLayout === 'bd2026-closing';
+                  return (
+                    <div
+                      className={`w-full max-w-[420px] aspect-[4/5] shadow-xl relative overflow-hidden flex flex-col justify-between select-none ${
+                        isBookend
+                          ? 'bg-gradient-to-b from-[#142370] to-[#0B154A] text-white p-6'
+                          : 'bg-[#F8F4EC] text-[#111827] border border-[#DDD3C0] p-5 sm:p-6'
+                      }`}
+                    >
+                      <AnimatePresence mode="wait">
+                        {cs.broadsheetLayout === 'bd2026-cover' && (
+                          <motion.div
+                            key="bs-custom-cover"
+                            initial={{ opacity: 0, x: 18 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -18 }}
+                            className="flex-1 flex flex-col justify-between h-full"
+                          >
+                            <div className="space-y-2.5 pt-1">
+                              <div>
+                                <span className="font-mono text-[8.5px] font-bold tracking-[0.18em] text-[#E5B94C] uppercase block">
+                                  {cs.kicker}
+                                </span>
+                                <div className="w-10 h-[3px] bg-[#E5B94C] mt-1.5" />
+                              </div>
+                              <h3 className="font-serif text-[22px] sm:text-[24px] font-bold text-white leading-[1.12] tracking-tight">
+                                {cs.headline}
+                              </h3>
+                              <div className="space-y-0.5 pt-1">
+                                <p className="font-serif italic text-[11px] text-[#E2E8F0] leading-snug">
+                                  {cs.sublines?.[0]}
+                                </p>
+                                <p className="font-serif italic font-bold text-[11px] text-[#E5B94C] leading-snug">
+                                  {cs.sublines?.[1]}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="space-y-1.5 my-auto py-2">
+                              <span className="font-mono text-[7px] font-bold tracking-[0.16em] text-[#E5B94C] uppercase block">
+                                SEVEN STRUCTURAL SHIFTS · ANNUAL INDEX
+                              </span>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                {(cs.listItems || []).map((item, idx) => {
+                                  const parts = item.split(' ');
+                                  return (
+                                    <div key={idx} className="bg-white/[0.06] border border-white/15 rounded px-2 py-1.5 flex items-center gap-1.5">
+                                      <span className="font-mono text-[8.5px] font-bold text-[#E5B94C] shrink-0">{parts[0]}</span>
+                                      <span className="font-sans text-[8.5px] font-semibold text-white truncate">{parts.slice(1).join(' ')}</span>
+                                    </div>
+                                  );
+                                })}
+                                <div className="bg-[#E5B94C]/15 border border-[#E5B94C]/60 rounded px-2 py-1.5 flex items-center">
+                                  <span className="font-sans text-[8.5px] font-bold text-[#E5B94C] truncate">→ The 2026 Read</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="border-t border-white/25 pt-2 flex items-center justify-between text-[8.5px] font-sans">
+                              <span className="text-[#B4C0E0]">
+                                <strong className="text-white font-bold">PharmaSignal</strong> · 2026 Annual Review
+                              </span>
+                              <span className="text-[#B4C0E0] font-medium">{cs.footerRight}</span>
+                            </div>
+                          </motion.div>
+                        )}
+
+                        {cs.broadsheetLayout === 'bd2026-closing' && (
+                          <motion.div
+                            key="bs-custom-closing"
+                            initial={{ opacity: 0, x: 18 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -18 }}
+                            className="flex-1 flex flex-col justify-between h-full"
+                          >
+                            <div className="space-y-2">
+                              <div>
+                                <span className="font-mono text-[8.5px] font-bold tracking-[0.18em] text-[#E5B94C] uppercase block">
+                                  {cs.kicker}
+                                </span>
+                                <div className="w-10 h-[3px] bg-[#E5B94C] mt-1.5" />
+                              </div>
+
+                              <div className="space-y-1">
+                                <span className="font-sans text-[9px] text-[#CBD5E1] block">{cs.shiftFromLabel}</span>
+                                <p className="font-serif text-[15px] font-bold text-[#E2E8F0] leading-tight">
+                                  {cs.shiftFromText}
+                                </p>
+                                <span className="font-mono text-[8px] font-bold tracking-widest text-[#E5B94C] uppercase block pt-1">
+                                  {cs.shiftToLabel}
+                                </span>
+                                <p className="font-serif text-[16px] font-bold text-white leading-tight">
+                                  {cs.shiftToText}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="rounded-xl bg-white/[0.07] border border-[#E5B94C]/60 p-3.5 space-y-1.5">
+                              <span className="font-mono text-[7.5px] font-bold tracking-[0.16em] text-[#E5B94C] uppercase block">
+                                {cs.principleLabel}
+                              </span>
+                              <p className="font-serif italic font-bold text-[13.5px] sm:text-[14.5px] text-white leading-snug">
+                                {cs.principleQuote}
+                              </p>
+                            </div>
+
+                            <div className="rounded-xl bg-white/10 border border-[#E5B94C]/75 px-3.5 py-2.5 space-y-1">
+                              <span className="font-sans font-bold text-[10.5px] text-white block leading-snug">
+                                {cs.ctaLine}
+                              </span>
+                              <span className="font-serif italic text-[9.5px] text-[#E5B94C] block">
+                                {cs.cadenceLine}
+                              </span>
+                            </div>
+
+                            <div className="border-t border-white/25 pt-2 flex items-center justify-between text-[8.5px] font-sans">
+                              <span className="text-[#B4C0E0]">
+                                <strong className="text-white font-bold">PharmaSignal</strong> · 2026 Annual Review
+                              </span>
+                              <span className="text-[#B4C0E0]">{cs.footerRight}</span>
+                            </div>
+                          </motion.div>
+                        )}
+
+                        {!isBookend && (
+                          <motion.div
+                            key={`bs-custom-${activeSlide}`}
+                            initial={{ opacity: 0, x: 18 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -18 }}
+                            className="flex-1 flex flex-col justify-between h-full"
+                          >
+                            <div className="space-y-1.5">
+                              <div className="flex items-center justify-between">
+                                <span className="font-mono text-[8px] font-bold tracking-[0.16em] text-[#A34E2D] uppercase">
+                                  {cs.kicker}
+                                </span>
+                                <span className="font-mono text-[8px] font-bold text-[#64748B]">
+                                  {activeSlide + 1} / {totalSlides}
+                                </span>
+                              </div>
+                              <h3 className="font-serif text-[16px] sm:text-[17.5px] font-bold leading-[1.14] text-[#111827]">
+                                {cs.headlineDark ? (
+                                  <>
+                                    {cs.headlineDark}{' '}
+                                    <span className="text-[#A34E2D]">{cs.headlineAccent}</span>
+                                  </>
+                                ) : (
+                                  cs.headline
+                                )}
+                              </h3>
+                            </div>
+
+                            {/* Slide-specific Editorial Visual Middle */}
+                            {cs.broadsheetLayout === 'bd2026-china' && (
+                              <div className="space-y-2.5 my-auto">
+                                <div className="bg-[#14213D] rounded-xl p-3.5 flex items-center gap-3 text-white">
+                                  <div className="w-[82px] shrink-0 text-center border-r border-[#E5B94C]/30 pr-2.5">
+                                    <span className="font-sans font-bold text-[30px] text-[#E5B94C] leading-none block">
+                                      {cs.statValue}
+                                    </span>
+                                    <span className="font-mono text-[6.5px] text-[#CBD5E1] uppercase block mt-1">
+                                      Q3 2026 · ≥$50M
+                                    </span>
+                                  </div>
+                                  <p className="font-sans text-[10.5px] leading-[1.38] text-white">
+                                    <strong className="text-[#E5B94C]">51%</strong> of large big-pharma licensing deals with{' '}
+                                    <strong className="text-[#E5B94C]">≥$50M upfront</strong> involved China-origin assets through Q3 2026.
+                                  </p>
+                                </div>
+                                <div className="bg-white border border-[#E4DDD0] rounded-xl p-3.5 space-y-1.5">
+                                  <span className="inline-block px-2 py-0.5 rounded bg-[#9E472A] text-white font-sans font-bold text-[7.5px] uppercase tracking-wider">
+                                    {cs.sectionLabel}
+                                  </span>
+                                  <p className="font-serif text-[12px] font-medium text-[#111827] leading-snug">
+                                    {cs.sectionText}
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+
+                            {cs.broadsheetLayout === 'bd2026-selectivity' && (
+                              <div className="space-y-2 my-auto">
+                                <p className="font-sans text-[10px] text-[#475569] font-medium leading-snug">
+                                  {cs.body}
+                                </p>
+                                <span className="inline-block px-2 py-0.5 rounded bg-[#9E472A] text-white font-sans font-bold text-[7.5px] uppercase tracking-wider">
+                                  {cs.sectionLabel}
+                                </span>
+                                <div className="space-y-1">
+                                  {(cs.flowSteps || []).map((step, idx) => {
+                                    const isLast = idx === (cs.flowSteps?.length || 0) - 1;
+                                    return (
+                                      <div key={idx}>
+                                        <div
+                                          className={`rounded-lg px-3 py-2 flex items-center gap-2.5 border ${
+                                            isLast
+                                              ? 'bg-[#14213D] border-[#14213D] text-[#E5B94C]'
+                                              : 'bg-white border-[#E4DDD0] text-[#111827]'
+                                          }`}
+                                        >
+                                          <span
+                                            className={`w-5 h-5 rounded text-[8.5px] font-mono font-bold flex items-center justify-center shrink-0 ${
+                                              isLast ? 'bg-[#E5B94C] text-[#14213D]' : 'bg-[#EFE9DC] text-[#A34E2D]'
+                                            }`}
+                                          >
+                                            0{idx + 1}
+                                          </span>
+                                          <span className="font-serif font-bold text-[11px]">{step}</span>
+                                        </div>
+                                        {!isLast && (
+                                          <div className="text-center text-[#A34E2D] text-[11px] font-bold leading-none py-0.5">
+                                            ↓
+                                          </div>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+
+                            {cs.broadsheetLayout === 'bd2026-economics' && (
+                              <div className="space-y-2.5 my-auto">
+                                <div className="bg-white border border-[#E4DDD0] rounded-xl p-3 flex items-center gap-3">
+                                  <span className="font-sans font-bold text-[30px] text-[#A34E2D] leading-none shrink-0 pr-2.5 border-r border-[#E4DDD0]">
+                                    {cs.statValue}
+                                  </span>
+                                  <p className="font-sans text-[10px] leading-[1.38] text-[#111827]">
+                                    Upfront cash represented only about <strong className="text-[#A34E2D]">6%</strong> of announced biopharma licensing R&D value through Q3 2026.
+                                  </p>
+                                </div>
+                                <div className="bg-[#14213D] rounded-xl p-4 text-center space-y-1">
+                                  <p className="font-serif font-bold text-[15px] text-white leading-tight">
+                                    {cs.equationParts?.[0]}
+                                  </p>
+                                  <span className="font-sans font-bold text-[13px] text-[#E5B94C] block leading-none">≠</span>
+                                  <p className="font-serif font-bold text-[15px] text-[#CBD5E1] leading-tight">
+                                    {cs.equationParts?.[1]}
+                                  </p>
+                                  <span className="font-sans font-bold text-[13px] text-[#E5B94C] block leading-none">≠</span>
+                                  <p className="font-serif font-bold text-[15.5px] text-[#E5B94C] leading-tight">
+                                    {cs.equationParts?.[2]}
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+
+                            {cs.broadsheetLayout === 'bd2026-earlier' && (
+                              <div className="space-y-2 my-auto">
+                                <p className="font-sans text-[10px] font-semibold text-[#475569]">{cs.body}</p>
+                                <div className="space-y-1.5">
+                                  {(cs.listItems || []).map((item, idx) => (
+                                    <div key={idx} className="bg-white border border-[#E4DDD0] rounded-lg px-3 py-1.5 flex items-center gap-2.5">
+                                      <span className="w-5 h-5 rounded bg-[#EFE9DC] text-[#A34E2D] font-mono text-[8.5px] font-bold flex items-center justify-center shrink-0">
+                                        0{idx + 1}
+                                      </span>
+                                      <span className="font-serif font-bold text-[11.5px] text-[#111827]">• {item}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                                <div className="bg-[#14213D] rounded-xl p-3 space-y-0.5 text-white">
+                                  <span className="font-mono text-[7.5px] font-bold tracking-[0.14em] text-[#E5B94C] uppercase block">
+                                    {cs.sectionLabel}
+                                  </span>
+                                  <p className="font-serif font-semibold text-[11px] leading-snug text-white">
+                                    {cs.sectionText}
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+
+                            {cs.broadsheetLayout === 'bd2026-portfolio' && (
+                              <div className="space-y-2 my-auto">
+                                <p className="font-sans text-[10px] text-[#475569] font-medium leading-snug">
+                                  {cs.body}
+                                </p>
+                                <span className="inline-block px-2 py-0.5 rounded bg-[#9E472A] text-white font-sans font-bold text-[7.5px] uppercase tracking-wider">
+                                  {cs.sectionLabel}
+                                </span>
+                                <div className="space-y-1.5">
+                                  {(cs.equationParts || []).map((part, idx) => (
+                                    <div key={idx} className="bg-white border border-[#E4DDD0] rounded-lg px-3 py-2 text-center">
+                                      <span className="font-serif font-bold text-[11.5px] text-[#111827]">
+                                        {idx === 0 ? part : `+  ${part}`}
+                                      </span>
+                                    </div>
+                                  ))}
+                                  <div className="bg-[#14213D] rounded-lg px-3 py-2 text-center">
+                                    <span className="font-serif italic font-bold text-[12px] text-[#E5B94C]">
+                                      {cs.sectionText}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {cs.broadsheetLayout === 'bd2026-territory' && (
+                              <div className="space-y-2 my-auto">
+                                <p className="font-sans text-[10px] text-[#475569] font-medium leading-snug">
+                                  {cs.body}
+                                </p>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  {(cs.matrixItems || []).map((tile, idx) => (
+                                    <div key={idx} className="bg-white border border-[#E4DDD0] rounded-lg px-2.5 py-2.5 relative overflow-hidden">
+                                      <div className="w-6 h-[2.5px] bg-[#A34E2D] mb-1.5" />
+                                      <span className="font-mono font-bold text-[9px] text-[#111827] block">
+                                        {tile}
+                                      </span>
+                                    </div>
+                                  ))}
+                                </div>
+                                <div className="bg-[#14213D] rounded-lg px-3 py-2 text-center">
+                                  <span className="font-serif italic font-bold text-[10.5px] text-[#E5B94C]">
+                                    {cs.matrixCaption}
+                                  </span>
+                                </div>
+                              </div>
+                            )}
+
+                            {cs.broadsheetLayout === 'bd2026-capability' && (
+                              <div className="space-y-2.5 my-auto">
+                                <p className="font-sans text-[10px] text-[#475569] font-medium leading-snug">
+                                  {cs.body}
+                                </p>
+                                <div className="bg-white border border-[#E4DDD0] rounded-xl p-3 space-y-1">
+                                  <span className="inline-block px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[#475569] font-sans font-bold text-[7px] uppercase tracking-wider">
+                                    {cs.contrastBadLabel}
+                                  </span>
+                                  <p className="font-serif font-semibold text-[12px] text-[#475569] leading-snug">
+                                    {cs.contrastBadText}
+                                  </p>
+                                </div>
+                                <div className="bg-[#14213D] rounded-xl p-3.5 space-y-1 text-white">
+                                  <span className="inline-block px-2 py-0.5 rounded bg-[#E5B94C] text-[#14213D] font-sans font-bold text-[7px] uppercase tracking-wider">
+                                    {cs.contrastGoodLabel}
+                                  </span>
+                                  <p className="font-serif font-bold text-[12.5px] text-white leading-snug">
+                                    {cs.contrastGoodText}
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Bottom Sand Callout (for all except Earlier Partnering which uses Deep Navy Mechanism box) */}
+                            {cs.broadsheetLayout !== 'bd2026-earlier' && (
+                              <div className="bg-[#EFE9DC] border border-[#DDD3C0] rounded-xl px-3.5 py-2.5 space-y-0.5">
+                                <span className="font-mono text-[7px] font-bold tracking-[0.14em] text-[#A34E2D] uppercase block">
+                                  {cs.implicationLabel || cs.sectionLabel}
+                                </span>
+                                <p className="font-sans font-semibold text-[10.5px] text-[#111827] leading-snug">
+                                  {cs.implicationText || cs.sectionText}
+                                </p>
+                              </div>
+                            )}
+
+                            <div className="border-t border-[#DDD5C7] pt-1.5 flex items-center justify-between text-[7.5px] font-sans">
+                              <span className="font-bold text-[#111827]">{cs.footerLeft || 'PHARMASIGNAL.COM'}</span>
+                              <span className="text-[#64748B]">{cs.footerRight || 'Swipe →'}</span>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })()
+              ) : effectiveTemplate === 'broadsheet' && intel.broadsheet ? (
                 <div
                   className={`w-full max-w-[420px] aspect-[4/5] shadow-xl relative overflow-hidden flex flex-col justify-between select-none ${
                     activeSlide === 0 || activeSlide === 3

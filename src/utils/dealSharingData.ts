@@ -1,8 +1,21 @@
 import { Article } from '../types';
 
+export type CustomBroadsheetLayout =
+  | 'bd2026-cover'
+  | 'bd2026-china'
+  | 'bd2026-selectivity'
+  | 'bd2026-economics'
+  | 'bd2026-earlier'
+  | 'bd2026-portfolio'
+  | 'bd2026-territory'
+  | 'bd2026-capability'
+  | 'bd2026-closing';
+
 export interface CustomCarouselSlide {
   kicker: string;
   headline: string;
+  headlineDark?: string;
+  headlineAccent?: string;
   body: string;
   highlightLabel?: string;
   highlightText?: string;
@@ -10,6 +23,32 @@ export interface CustomCarouselSlide {
   cadenceLine?: string;
   isCover?: boolean;
   isClosing?: boolean;
+  broadsheetLayout?: CustomBroadsheetLayout;
+  sublines?: string[];
+  statValue?: string;
+  statText?: string;
+  sectionLabel?: string;
+  sectionText?: string;
+  flowSteps?: string[];
+  equationParts?: string[];
+  listItems?: string[];
+  listPrefix?: string;
+  matrixItems?: string[];
+  matrixCaption?: string;
+  contrastBadLabel?: string;
+  contrastBadText?: string;
+  contrastGoodLabel?: string;
+  contrastGoodText?: string;
+  implicationLabel?: string;
+  implicationText?: string;
+  shiftFromLabel?: string;
+  shiftFromText?: string;
+  shiftToLabel?: string;
+  shiftToText?: string;
+  principleLabel?: string;
+  principleQuote?: string;
+  footerLeft?: string;
+  footerRight?: string;
 }
 
 export interface BroadsheetMetricCard {
@@ -137,7 +176,7 @@ const DEAL_SPECIFIC_INTELLIGENCE: Record<string, Partial<DealSlideData>> = {
         { label: 'ANNOUNCED R&D VALUE', val: '$221.1B (Through Q3)' },
         { label: 'UPFRONT SHARE', val: '~6% Cash vs. Biobucks' }
       ],
-      summary: 'The year’s most important dealmaking shifts were not simply about where capital moved. They changed how risk, rights, optionality and execution responsibility were allocated.'
+      summary: 'The biggest shift wasn\'t simply where capital moved. It was how risk, rights and execution moved into the deal structure.'
     },
     slide2: {
       title: '2026 DEAL ARCHITECTURE BLUEPRINT',
@@ -177,68 +216,186 @@ const DEAL_SPECIFIC_INTELLIGENCE: Record<string, Partial<DealSlideData>> = {
     },
     customSlides: [
       {
-        kicker: 'ANNUAL REVIEW · 2026',
-        headline: '7 Pharma BD Trends That Defined 2026',
-        body: 'The biggest change was not where capital moved. It was how risk, rights and execution moved into the deal structure.',
-        highlightLabel: '2026 THESIS',
-        highlightText: 'Risk, rights & execution responsibility moved inside the contract architecture.',
+        broadsheetLayout: 'bd2026-cover',
+        kicker: 'PHARMASIGNAL · 2026 ANNUAL REVIEW',
+        headline: '7 PHARMA BD TRENDS THAT DEFINED 2026',
+        sublines: [
+          "The biggest shift wasn't simply where capital moved.",
+          'It was how risk, rights and execution moved into the deal structure.'
+        ],
+        body: "The biggest shift wasn't simply where capital moved. It was how risk, rights and execution moved into the deal structure.",
+        highlightLabel: '2026 ANNUAL REVIEW',
+        highlightText: 'Risk · Rights · Execution Architecture across 7 structural shifts.',
+        listItems: [
+          '01 China Pipeline Source',
+          '02 Strategic Selectivity',
+          '03 ~6% Upfront Ratio',
+          '04 Earlier Contract Risk',
+          '05 Portfolio Alliances',
+          '06 Territory Architecture',
+          '07 Execution Capability'
+        ],
+        footerLeft: 'PharmaSignal · 2026 Annual Review',
+        footerRight: 'Swipe for Trend 01 →',
         isCover: true
       },
       {
-        kicker: 'TREND 01 · PIPELINE ORIGINATION',
+        broadsheetLayout: 'bd2026-china',
+        kicker: 'TREND 01 OF 07 · PIPELINE SOURCING',
         headline: '01 · CHINA BECAME A CORE PIPELINE SOURCE',
-        body: '51% of global big-pharma licensing deals with $50M+ upfront were China-origin through Q3 2026 (up from 39% in 2025). Chinese biopharma companies received 65% of upfront capital across those transactions.',
-        highlightLabel: 'MECHANISM',
-        highlightText: 'Speed + differentiated assets + global competition.'
+        headlineDark: '01 · CHINA BECAME A CORE',
+        headlineAccent: 'PIPELINE SOURCE',
+        statValue: '51%',
+        statText: '51% of large big-pharma licensing deals with ≥$50M upfront involved China-origin assets through Q3 2026.',
+        sectionLabel: 'What changed',
+        sectionText: 'China moved from alternative sourcing geography to a central source of global pipeline innovation.',
+        body: '51% of large big-pharma licensing deals with ≥$50M upfront involved China-origin assets through Q3 2026. China moved from alternative sourcing geography to a central source of global pipeline innovation.',
+        implicationLabel: 'BD implication',
+        implicationText: 'China scouting can no longer sit outside the core global search strategy.',
+        highlightLabel: 'BD IMPLICATION',
+        highlightText: 'China scouting can no longer sit outside the core global search strategy.',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for Trend 02 →'
       },
       {
-        kicker: 'TREND 02 · CAPITAL CONCENTRATION',
+        broadsheetLayout: 'bd2026-selectivity',
+        kicker: 'TREND 02 OF 07 · CAPITAL ALLOCATION',
         headline: '02 · FEWER BETS. BIGGER STRATEGIC CONSEQUENCES.',
-        body: 'Capital concentrated around differentiated assets and platforms that can change portfolio position, with $221.1B in announced biopharma licensing R&D value through Q3 2026.',
-        highlightLabel: 'BD QUESTION',
-        highlightText: 'Does the asset change portfolio position—not just clear a standalone hurdle rate?'
+        headlineDark: '02 · FEWER BETS. BIGGER',
+        headlineAccent: 'STRATEGIC CONSEQUENCES.',
+        body: 'Deal value increasingly concentrated around differentiated assets and platforms rather than broad transaction volume.',
+        sectionLabel: 'THE MECHANISM',
+        flowSteps: [
+          'Pipeline pressure',
+          'Scarce differentiated assets',
+          'Higher strategic-fit threshold'
+        ],
+        implicationLabel: 'BD implication',
+        implicationText: 'Ask whether the opportunity changes portfolio position—not only whether its standalone NPV works.',
+        highlightLabel: 'BD IMPLICATION',
+        highlightText: 'Ask whether the opportunity changes portfolio position—not only whether its standalone NPV works.',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for Trend 03 →'
       },
       {
-        kicker: 'TREND 03 · CAPITAL STRUCTURE',
+        broadsheetLayout: 'bd2026-economics',
+        kicker: 'TREND 03 OF 07 · DEAL ECONOMICS',
         headline: '03 · HEADLINE VALUE ≠ COMMITTED CAPITAL',
-        body: 'Upfront cash was only ~6% of announced biopharma licensing R&D value through Q3 2026.',
+        headlineDark: '03 · HEADLINE VALUE ≠',
+        headlineAccent: 'COMMITTED CAPITAL',
+        statValue: '~6%',
+        statText: 'Upfront cash represented only about 6% of announced biopharma licensing R&D value through Q3 2026.',
+        body: 'Upfront cash represented only about 6% of announced biopharma licensing R&D value through Q3 2026.',
+        equationParts: [
+          'Headline value',
+          'cash at signing',
+          'capital at risk'
+        ],
+        implicationLabel: 'BD question',
+        implicationText: 'How much value is actually committed before the next evidence inflection?',
         highlightLabel: 'BD QUESTION',
-        highlightText: 'What capital is actually at risk before the next technical or regulatory value inflection?'
+        highlightText: 'How much value is actually committed before the next evidence inflection?',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for Trend 04 →'
       },
       {
-        kicker: 'TREND 04 · RISK ALLOCATION',
+        broadsheetLayout: 'bd2026-earlier',
+        kicker: 'TREND 04 OF 07 · CONTRACT ARCHITECTURE',
         headline: '04 · EARLIER PARTNERING MOVED RISK INTO THE CONTRACT',
-        body: 'Options, staged handoffs, development milestones and decision gates increasingly substitute for clinical and commercial evidence that does not yet exist (17% of analysed deals included an opt-in).',
-        highlightLabel: 'PHARMASIGNAL LENS',
-        highlightText: 'Evidence Maturity Gap + Governance Debt.'
+        headlineDark: '04 · EARLIER PARTNERING MOVED',
+        headlineAccent: 'RISK INTO THE CONTRACT',
+        body: 'Less mature evidence increasingly means more:',
+        listItems: [
+          'milestones',
+          'options',
+          'staged handoffs',
+          'decision gates',
+          'reversion rights'
+        ],
+        sectionLabel: 'The mechanism',
+        sectionText: 'Contract architecture increasingly substitutes for information that does not yet exist.',
+        highlightLabel: 'THE MECHANISM',
+        highlightText: 'Contract architecture increasingly substitutes for information that does not yet exist.',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for Trend 05 →'
       },
       {
-        kicker: 'TREND 05 · PORTFOLIO ARCHITECTURE',
-        headline: '05 · ONE-ASSET DEALS BECAME PORTFOLIO RELATIONSHIPS',
-        body: 'Multi-program alliances—such as AstraZeneca–CSPC (8), Pfizer–Innovent (12), and BMS–Hengrui (13)—create optionality, but also portfolio-level governance and aggregate economics.',
-        highlightLabel: 'BD CHECK',
-        highlightText: 'Test how amendments reshape shared economics and relationship dependency.'
+        broadsheetLayout: 'bd2026-portfolio',
+        kicker: 'TREND 05 OF 07 · ALLIANCE SCOPE',
+        headline: '05 · ONE-ASSET DEALS EXPANDED INTO PORTFOLIO RELATIONSHIPS',
+        headlineDark: '05 · ONE-ASSET DEALS EXPANDED INTO',
+        headlineAccent: 'PORTFOLIO RELATIONSHIPS',
+        body: '2026 saw major alliances spanning multiple programmes and platforms.',
+        sectionLabel: 'Why it matters',
+        equationParts: [
+          'Asset economics',
+          'portfolio economics',
+          'shared governance'
+        ],
+        sectionText: 'must work together.',
+        implicationLabel: 'BD implication',
+        implicationText: 'Evaluate an added asset as both a standalone opportunity and a change to the wider relationship.',
+        highlightLabel: 'BD IMPLICATION',
+        highlightText: 'Evaluate an added asset as both a standalone opportunity and a change to the wider relationship.',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for Trend 06 →'
       },
       {
-        kicker: 'TREND 06 · TERRITORIAL BOUNDARIES',
+        broadsheetLayout: 'bd2026-territory',
+        kicker: 'TREND 06 OF 07 · OPERATING BOUNDARIES',
         headline: '06 · TERRITORY BECAME AN OPERATING ARCHITECTURE',
-        body: 'Rights, development, regulatory filings, manufacturing supply and commercialization can cross the geographic boundary at different times.',
-        highlightLabel: 'RESPONSIBILITY MAP',
-        highlightText: 'Map development, reg, CMC/supply, access and data transfer across every boundary.'
+        headlineDark: '06 · TERRITORY BECAME AN',
+        headlineAccent: 'OPERATING ARCHITECTURE',
+        body: 'A geographic boundary does not automatically define an execution boundary.',
+        matrixItems: [
+          'RIGHTS',
+          'DEVELOPMENT',
+          'REGULATORY',
+          'CMC / SUPPLY',
+          'MARKET ACCESS',
+          'COMMERCIALIZATION'
+        ],
+        matrixCaption: 'can cross the boundary at different times.',
+        implicationLabel: 'BD implication',
+        implicationText: 'Map responsibilities—not only countries.',
+        highlightLabel: 'BD IMPLICATION',
+        highlightText: 'Map responsibilities—not only countries.',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for Trend 07 →'
       },
       {
-        kicker: 'TREND 07 · PARTNER DILIGENCE',
-        headline: '07 · PARTNER CAPABILITY BECAME PART OF THE DEAL THESIS',
-        body: 'Do not select the strongest partner overall. Select the partner proven at the obligations that determine value.',
+        broadsheetLayout: 'bd2026-capability',
+        kicker: 'TREND 07 OF 07 · PARTNER DILIGENCE',
+        headline: '07 · EXECUTION CAPABILITY BECAME PART OF THE DEAL THESIS',
+        headlineDark: '07 · EXECUTION CAPABILITY BECAME',
+        headlineAccent: 'PART OF THE DEAL THESIS',
+        body: 'Licensing transfers obligations as well as rights.',
+        contrastBadLabel: 'Do not ask:',
+        contrastBadText: 'Who is the strongest partner overall?',
+        contrastGoodLabel: 'Ask:',
+        contrastGoodText: 'Who is proven at the obligations that determine value in this deal?',
+        sectionLabel: 'PHARMASIGNAL LENS',
+        sectionText: 'Capability-to-Obligation Fit',
         highlightLabel: 'PHARMASIGNAL LENS',
-        highlightText: 'Partner Capability Gap + Execution Deficit.'
+        highlightText: 'Capability-to-Obligation Fit',
+        footerLeft: 'PHARMASIGNAL.COM',
+        footerRight: 'Swipe for 2026 Read →'
       },
       {
-        kicker: 'THE 2026 PHARMASIGNAL PRINCIPLE',
-        headline: '“The more flexible the deal becomes, the more explicit its operating architecture must become.”',
-        body: 'Deal quality is moving from “what is being licensed?” toward “how is uncertainty and execution allocated?”',
-        ctaLine: 'Read the full Annual Review → PharmaSignal.com/explainers/7-pharma-bd-trends-that-defined-2026',
+        broadsheetLayout: 'bd2026-closing',
+        kicker: 'THE 2026 PHARMASIGNAL READ',
+        headline: 'The more flexible the deal becomes, the more explicit its operating architecture must become.',
+        body: 'Deal quality is moving from: “What is being licensed?” toward: “How are uncertainty and execution allocated?”',
+        shiftFromLabel: 'Deal quality is moving from:',
+        shiftFromText: '“What is being licensed?”',
+        shiftToLabel: 'toward:',
+        shiftToText: '“How are uncertainty and execution allocated?”',
+        principleLabel: 'PHARMASIGNAL PRINCIPLE',
+        principleQuote: 'The more flexible the deal becomes, the more explicit its operating architecture must become.',
+        ctaLine: 'Read the full Annual Review → PharmaSignal.com',
         cadenceLine: 'Get the PharmaSignal Decision Brief — every two weeks.',
+        footerLeft: 'PharmaSignal · 2026 Annual Review',
+        footerRight: 'Save & share with your BD team',
         isClosing: true
       }
     ],
