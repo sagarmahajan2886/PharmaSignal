@@ -56,23 +56,6 @@ export const NOVEMBER_2026_PUBLISHED_ANCHORS: NovemberPublishedAnchor[] = [
     principle: 'A portfolio amendment should define the new asset’s handoff while showing which economics remain shared across the wider relationship.',
     ctaLabel: 'Read Deal Signal',
     carouselLabel: 'Open Deal Carousel'
-  },
-  {
-    articleId: '7-pharma-bd-trends-that-defined-2026',
-    badge: '2026 ANNUAL REVIEW · NOVEMBER 27, 2026',
-    date: 'November 27, 2026',
-    readTime: '12 min read',
-    title: '7 Pharma BD Trends That Defined 2026',
-    subtitle: 'Cut-off 27 Nov 2026 across 10 primary banking, consulting & legal datasets. Capital moved selectively into China-origin innovation (~51% of $50M+ big-pharma deals Q3 YTD), options, portfolio alliances, and execution architecture.',
-    canonicalUrl: `${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026`,
-    keyFacts: [
-      'China pipeline core: 51% of global big-pharma licensing deals ≥$50M upfront through Q3 2026 involved China-origin assets (65% of upfront capital in those deals — J.P. Morgan / DealForma).',
-      'Headline vs. committed cash: Upfront cash represented ~6% of $221.1B announced licensing R&D value through Q3 2026; 17% of analysed deals used opt-ins (Goodwin).',
-      'Execution shift: Single-asset deals expanded into multi-programme alliances (AZ–CSPC 8, BMS–Hengrui 13, Pfizer–Innovent 12) and territory operating maps.'
-    ],
-    principle: 'The more flexible the deal becomes, the more explicit its operating architecture must become.',
-    ctaLabel: 'Read Annual Review',
-    carouselLabel: 'Open 9-Slide Broadsheet Carousel'
   }
 ];
 
@@ -159,26 +142,26 @@ export const NOVEMBER_2026_TRACKED_LEADS: NovemberTrackedLead[] = [
 
 export const NOVEMBER_NEWSLETTER_META = {
   issueNumber: 'Issue 11',
-  editionLabel: 'PHARMASIGNAL DECISION BRIEF · NOVEMBER 2026 LINKEDIN NEWSLETTER',
-  publishedLabel: 'December 2026 · Covering November 2026 Leads',
-  title: 'November 2026 in Pharma BD: Portfolio Amendments, Regional Execution Maps, and the 7 Shifts Defining 2026',
-  subtitle: 'A structured LinkedIn Newsletter digest of November’s verified biopharma licensing leads, primary SEC/HKEX disclosures, and the structural mechanisms carrying into 2027.',
+  editionLabel: 'PHARMASIGNAL MONTHLY BD REVIEW · ISSUE 11 (NOVEMBER 2026)',
+  publishedLabel: 'Published November 30, 2026 · Covering November 2026 Deals',
+  title: 'November 2026 Monthly BD Review: Portfolio Amendments, Regional Execution & Reversions',
+  subtitle: 'A structured monthly review of November’s verified biopharma licensing leads, primary SEC/HKEX disclosures, and territorial execution boundaries.',
   openingLead:
     'November 2026 reinforced a defining lesson across global biopharma dealmaking: transaction value increasingly sits in how rights, handoffs, and operating obligations are partitioned—not simply in headline deal size.',
   openingContext:
-    'Across November’s verified disclosures—from RemeGen and Vor Bio adding IND-enabling RC298 into an existing ex-China alliance, to multi-country regional licensing in LATAM and ANZ/ASEAN, an ex-China option exercise, a Greater China/ASEAN asset reversion, and PharmaSignal’s 2026 Annual Review—five structural questions separated durable execution from future friction.',
+    'Across November’s five verified disclosures—from RemeGen and Vor Bio adding IND-enabling RC298 into an existing ex-China alliance, to multi-country regional licensing in LATAM and ANZ/ASEAN, an ex-China option exercise, and a Greater China/ASEAN asset reversion—structural boundary design separated durable execution from future friction.',
   principleQuote: 'The more flexible the deal becomes, the more explicit its operating architecture must become.',
   cadenceLine: 'Get the PharmaSignal Decision Brief — every two weeks.'
 };
 
 export const NOVEMBER_DILIGENCE_CHECKLIST = [
-  'Separate hard cash from equity-linked consideration and conditional biobucks before comparing deal economics (RemeGen–Vor Bio: $10M cash vs. ~$46M warrants; 2026 Annual Review: ~6% average upfront cash share).',
+  'Separate hard cash from equity-linked consideration and conditional biobucks before comparing deal economics (RemeGen–Vor Bio: $10M cash vs. ~$46M pre-funded warrants).',
   'Define objective handoff standards (Phase 1 data, CMC readiness, regulatory portability) whenever China and ex-China or regional execution boundaries sit inside one program.',
   'Audit multi-country regional licences and reversion pathways early—making sure country launch triggers, safety databases, supply allocations, and termination returns are contractually enforceable.'
 ];
 
 export function buildLinkedInNewsletterArticleText(): string {
-  return `PHARMASIGNAL DECISION BRIEF · NOVEMBER 2026 EDITION
+  return `PHARMASIGNAL MONTHLY BD REVIEW · ISSUE 11 (NOVEMBER 2026)
 ${NOVEMBER_NEWSLETTER_META.title}
 
 ${NOVEMBER_NEWSLETTER_META.openingLead}
@@ -219,22 +202,7 @@ Read the full Deal Signal: ${CANONICAL_ORIGIN}/deal-signals/remegen-vor-bio-rc29
 
 ---
 
-3. THE 2026 ANNUAL REVIEW: 7 PHARMA BD TRENDS THAT DEFINED 2026
-Published November 27, 2026 (Cut-off: 27 Nov 2026 across 10 industry & legal datasets)
-
-1) China became a core pipeline source: 51% of global big-pharma licensing deals ≥$50M upfront through Q3 2026 involved China-origin assets (65% of upfront capital in those deals).
-2) Fewer, more selective bets: $221.1B in announced biopharma licensing R&D value through Q3 2026 concentrated in differentiated platforms and clinical assets.
-3) Headline value ≠ committed capital: Upfront cash represented ~6% of announced biopharma licensing R&D value through Q3 2026.
-4) Earlier partnering moved risk into the contract: 17% of analysed deals included opt-ins, staged handoffs, and reversion gates.
-5) Single-asset deals expanded into portfolio relationships (e.g., AZ–CSPC 8 programmes, BMS–Hengrui 13, Pfizer–Innovent 12).
-6) Territory became an operating architecture: Development, regulatory, CMC/supply, market access, and commercialization cross borders at different times.
-7) Execution capability became part of the deal thesis: Score partners on Capability-to-Obligation Fit, not company scale.
-
-Read the full 2026 Annual Review: ${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026
-
----
-
-4. THREE BD QUESTIONS FOR YOUR NEXT TERM SHEET
+3. THREE BD QUESTIONS FOR YOUR NEXT TERM SHEET
 
 1. ${NOVEMBER_DILIGENCE_CHECKLIST[0]}
 2. ${NOVEMBER_DILIGENCE_CHECKLIST[1]}
@@ -245,21 +213,20 @@ PHARMASIGNAL PRINCIPLE
 
 ---
 
-Explore all published Deal Signals and Decision Lenses at ${CANONICAL_ORIGIN}
+Explore all Monthly BD Reviews and Deal Signals at ${CANONICAL_ORIGIN}/newsletters?issue=november-2026
 ${NOVEMBER_NEWSLETTER_META.cadenceLine}`;
 }
 
 export function buildLinkedInTeaserPostText(): string {
   return `November 2026 gave biopharma BD teams a clear cross-section of how modern licensing risk is being allocated.
 
-In this month’s edition of the PharmaSignal Decision Brief on LinkedIn, we break down November’s verified deal leads and our 2026 Annual Review:
+In this month’s edition of the PharmaSignal Monthly BD Review, we break down November’s five verified deal filings:
 
 1. RemeGen & Vor Bio (~$56M upfront: $10M cash + ~$46M warrants) — adding IND-enabling RC298 into an existing ex-China alliance with a Phase 1 handoff and portfolio-wide sales tiers.
 2. Tracked November filings — Tempest–Senlang (ex-China option exercise), Santhera–SteinCares (31-country LATAM distribution), Ocugen–Celairis (ANZ & 8 ASEAN regional licence), and JW Therapeutics–Eureka (China/ASEAN asset reversion).
-3. 7 Pharma BD Trends That Defined 2026 — why ~51% China-origin share in ≥$50M upfront big-pharma deals and ~6% average upfront cash ratios make operating architecture the real deal thesis.
 
-Read the November 2026 Decision Brief and explore the full analyses:
-${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trends-that-defined-2026
+Read the November 2026 Monthly BD Review and download the full PDF edition:
+${CANONICAL_ORIGIN}/newsletters?issue=november-2026
 
 Get the PharmaSignal Decision Brief — every two weeks.
 
@@ -333,15 +300,6 @@ export function buildLinkedInNewsletterHtml(): string {
         <tbody>${leadRows}</tbody>
       </table>
     </div>
-
-    <h2 style="margin:32px 0 12px;font-size:22px;color:#061426;border-bottom:1px solid #E4DDD0;padding-bottom:8px;">
-      3. 2026 Annual Review: 7 Pharma BD Trends That Defined 2026
-    </h2>
-    <p>${esc(NOVEMBER_2026_PUBLISHED_ANCHORS[1].subtitle)}</p>
-    <ul>
-      ${NOVEMBER_2026_PUBLISHED_ANCHORS[1].keyFacts.map((f) => `<li style="margin-bottom:8px;">${esc(f)}</li>`).join('')}
-    </ul>
-    <p><a href="${esc(NOVEMBER_2026_PUBLISHED_ANCHORS[1].canonicalUrl)}" style="color:#142370;font-weight:700;">Read the full 2026 Annual Review &rarr;</a></p>
 
     <div style="margin:28px 0;padding:22px 24px;background:#142370;color:#FFFFFF;">
       <p style="margin:0 0 8px;font-family:monospace;font-size:11px;letter-spacing:0.12em;color:#E5B94C;font-weight:700;">PHARMASIGNAL PRINCIPLE</p>

@@ -323,7 +323,12 @@ export default function App() {
         return;
       }
 
-      if (path === '/newsletters' || path.startsWith('/newsletters')) {
+      if (
+        path === '/newsletters' ||
+        path.startsWith('/newsletters') ||
+        path === '/briefings' ||
+        path.startsWith('/briefings')
+      ) {
         const issueParam = (searchParams.get('issue') || '').toLowerCase();
         if (issueParam === 'august-2026' || issueParam === 'aug-2026') {
           setNewsletterInitialIssue('AUG_2026');
@@ -903,8 +908,8 @@ export default function App() {
                         : 'border-slate-300 text-[#061426] hover:bg-slate-100 hover:border-slate-400'
                     }`}
                   >
-                    <Linkedin size={13} />
-                    <span>Monthwise Newsletters</span>
+                    <FileText size={13} />
+                    <span>Briefings</span>
                   </button>
                 </motion.div>
               </div>
@@ -928,9 +933,9 @@ export default function App() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono tracking-[0.12em] text-[#A34E2D] dark:text-[#E5B94C] uppercase font-bold mb-2">
-                      <span>FORTNIGHTLY DECISION BRIEF</span>
+                      <span>PHARMASIGNAL DECISION BRIEF</span>
                       <span aria-hidden="true">·</span>
-                      <span>EVERY TWO WEEKS</span>
+                      <span>FORTNIGHTLY (EVERY TWO WEEKS)</span>
                     </div>
 
                     <h2
@@ -1025,26 +1030,26 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Right 5 cols: Monthly Archive Card + Direct PDF Download */}
+                {/* Right 5 cols: PharmaSignal Monthly BD Review Spotlight + Direct PDF Download */}
                 <div className="lg:col-span-5 bg-gradient-to-b from-[#142370] to-[#0B154A] text-white p-6 sm:p-7 border border-[#E5B94C]/45 flex flex-col justify-between text-left">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.12em] text-[#E5B94C] font-bold mb-2">
-                      <span>LATEST ISSUE · NOV 30, 2026</span>
-                      <span>AUG – NOV ARCHIVE</span>
+                      <span>PHARMASIGNAL MONTHLY BD REVIEW</span>
+                      <span>MONTHLY · ISSUE 11</span>
                     </div>
                     <h3 className="font-serif text-lg sm:text-xl font-bold leading-snug text-white mb-2">
-                      Portfolio Amendments, Regional Maps &amp; 2026 Shifts
+                      Portfolio Amendments, Regional Execution &amp; Reversions
                     </h3>
                     <p className="text-xs text-slate-200 leading-relaxed mb-3">
-                      Browse complete monthly BD reports for August, September, October, and November 2026—or download the latest executive PDF edition.
+                      Explore every Monthly BD Review from August through November 2026—each with a 3-insight mobile preview and full PDF edition.
                     </p>
                     <p className="text-[11px] font-mono text-[#E5B94C]/90 mb-4">
-                      Publishes last day of every month · Next: Dec 31, 2026
+                      Monthly cadence (last day of month) · Latest: Nov 30, 2026
                     </p>
 
                     <div className="grid grid-cols-3 gap-2 py-3 mb-4 border-y border-white/20 tabular-nums">
                       <div>
-                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Editions</div>
+                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Archive</div>
                         <div className="font-serif text-sm sm:text-base font-bold">Aug – Nov</div>
                       </div>
                       <div>
@@ -1052,8 +1057,8 @@ export default function App() {
                         <div className="font-serif text-sm sm:text-base font-bold">~$56M</div>
                       </div>
                       <div>
-                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Q3 China</div>
-                        <div className="font-serif text-sm sm:text-base font-bold">51% Share</div>
+                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Nov Filings</div>
+                        <div className="font-serif text-sm sm:text-base font-bold">5 Tracked</div>
                       </div>
                     </div>
                   </div>
@@ -1064,7 +1069,7 @@ export default function App() {
                       onClick={() => navigateToNewsletters('NOV_2026')}
                       className="flex-1 px-4 py-2.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
                     >
-                      <span>Open Monthly Reports</span>
+                      <span>Open Briefings</span>
                       <ArrowRight size={12} />
                     </button>
                     <button
@@ -1216,7 +1221,7 @@ export default function App() {
                     }`}
                   >
                     <Linkedin size={12} />
-                    <span>Nov LinkedIn Newsletter</span>
+                    <span>Nov Monthly BD Review</span>
                   </button>
                   <button
                     onClick={() => setSuggestModalOpen(true)}
@@ -1795,7 +1800,7 @@ export default function App() {
                   onClick={() => navigateToNewsletters('NOV_2026')}
                   className="hover:text-brand-cobalt dark:hover:text-brand-gold transition-colors block py-0.5 cursor-pointer"
                 >
-                  Newsletters
+                  Briefings
                 </button>
                 <button 
                   onClick={() => {

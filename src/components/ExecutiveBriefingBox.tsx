@@ -65,7 +65,7 @@ export default function ExecutiveBriefingBox({ darkMode, compact = false, onSele
 
         <div className="max-w-xl">
           <span className="inline-block text-[10.5px] font-mono tracking-[0.08em] text-[#C5A059] uppercase font-bold mb-1.5">
-            FORTNIGHTLY BRIEFING
+            PHARMASIGNAL DECISION BRIEF · FORTNIGHTLY
           </span>
 
           <h3 className={`font-serif ${compact ? 'text-[20px] sm:text-[22px]' : 'text-[24px] sm:text-[28px]'} font-bold tracking-tight leading-[1.2]`}>
@@ -127,7 +127,7 @@ export default function ExecutiveBriefingBox({ darkMode, compact = false, onSele
                     className="text-[10.5px] font-mono font-bold text-[#C5A059] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <FileText size={11} />
-                    <span>November 2026 LinkedIn Newsletter →</span>
+                    <span>Monthly BD Review Archive →</span>
                   </button>
                 </div>
               </form>

@@ -54,7 +54,7 @@ function buildMonthlyLinkedInArticle(edition: MonthlyReportEdition): string {
     )
     .join('\n\n');
 
-  return `PHARMASIGNAL MONTHLY REPORT · ${edition.monthLabel.toUpperCase()} (${edition.issueNumber.toUpperCase()})
+  return `PHARMASIGNAL MONTHLY BD REVIEW · ${edition.monthLabel.toUpperCase()} (${edition.issueNumber.toUpperCase()})
 Published ${edition.publishedDate}
 
 ${edition.title}
@@ -86,7 +86,8 @@ TERM-SHEET DILIGENCE CHECKLIST
 PHARMASIGNAL PRINCIPLE
 “${edition.principleQuote}”
 
-Full report & PDF archive: https://pharmasignal.com/newsletters?issue=${edition.urlSlug}`;
+Full Monthly BD Review & PDF archive: https://pharmasignal.com/newsletters?issue=${edition.urlSlug}
+Get the PharmaSignal Decision Brief — every two weeks.`;
 }
 
 function buildMonthlyTeaserPost(edition: MonthlyReportEdition): string {
@@ -98,16 +99,18 @@ function buildMonthlyTeaserPost(edition: MonthlyReportEdition): string {
     .map((d, i) => `${i + 1}. ${d.counterparties} — ${d.mechanism} (${d.economicsLabel})`)
     .join('\n');
 
-  return `${edition.monthLabel} in Biopharma BD (${edition.issueNumber} — Published ${edition.publishedDate})
+  return `${edition.monthLabel} in Biopharma BD — PharmaSignal Monthly BD Review (${edition.issueNumber} · Published ${edition.publishedDate})
 
 ${edition.openingLead}
 
-Key transactions & structural patterns in this edition:
+Key transactions & structural patterns in this Monthly BD Review:
 
 ${topThree}
 
-Read the full ${edition.monthLabel} report & download the PDF edition:
+Read the full ${edition.monthLabel} Monthly BD Review & download the PDF edition:
 https://pharmasignal.com/newsletters?issue=${edition.urlSlug}
+
+Get the PharmaSignal Decision Brief — every two weeks.
 
 #PharmaBD #BiopharmaLicensing #BusinessDevelopment #PharmaSignal`;
 }
@@ -319,7 +322,7 @@ export default function SampleBriefingModal({
                     darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
                   }`}
                 >
-                  <span>PHARMASIGNAL MONTHLY REPORT</span>
+                  <span>PHARMASIGNAL MONTHLY BD REVIEW</span>
                   <span aria-hidden="true">·</span>
                   <span>{edition.issueNumber.toUpperCase()}</span>
                   <span aria-hidden="true">·</span>
@@ -345,7 +348,7 @@ export default function SampleBriefingModal({
                     ? 'border-[#1E3A55] text-slate-400 hover:text-white hover:bg-slate-800/60'
                     : 'border-[#CFC5B2] text-slate-700 hover:text-[#061426] hover:bg-white'
                 }`}
-                aria-label="Close Monthly Reports"
+                aria-label="Close Monthly BD Reviews"
               >
                 <X size={20} />
               </button>
@@ -355,7 +358,7 @@ export default function SampleBriefingModal({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
               <div
                 role="tablist"
-                aria-label="Monthly reports selector"
+                aria-label="Monthly BD Reviews selector"
                 className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0"
               >
                 {MONTHLY_EDITION_ORDER.map((issueKey) => {
@@ -404,7 +407,7 @@ export default function SampleBriefingModal({
                     }`}
                   >
                     <BookOpen size={12} />
-                    <span>Report</span>
+                    <span>Monthly BD Review</span>
                   </button>
                   <button
                     type="button"
@@ -473,6 +476,56 @@ export default function SampleBriefingModal({
                         <div className={`text-xs ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                           {kpi.note}
                         </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Mobile-Friendly HTML Preview (3 Key Insights + View/Download Full PDF) */}
+                <div
+                  className={`p-5 sm:p-6 border-b ${
+                    darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-[#FAF7F0] border-[#EAE2D3]'
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+                    <div
+                      className={`text-[10.5px] font-mono uppercase tracking-[0.12em] font-bold ${
+                        darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                      }`}
+                    >
+                      MOBILE HTML PREVIEW · 3 KEY INSIGHTS ({edition.monthLabel.toUpperCase()})
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleDownloadPdf}
+                      className={`px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto ${
+                        pdfDownloaded
+                          ? 'bg-emerald-700 text-white'
+                          : 'bg-[#C5A059] hover:bg-[#D8B869] text-[#061426]'
+                      }`}
+                    >
+                      {pdfDownloaded ? <Check size={12} /> : <FileDown size={12} />}
+                      <span>{pdfDownloaded ? 'PDF Downloaded' : 'View / Download Full PDF'}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {edition.macroShifts.map((insight) => (
+                      <div
+                        key={insight.index}
+                        className={`p-3.5 border ${
+                          darkMode ? 'bg-[#0B1C30] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
+                        }`}
+                      >
+                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C5A059] mb-1">
+                          INSIGHT {insight.index} · {insight.tag}
+                        </div>
+                        <div className={`font-serif text-sm font-bold leading-snug mb-1 ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
+                          {insight.title}
+                        </div>
+                        <p className={`text-xs leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+                          {insight.summary}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -747,10 +800,10 @@ export default function SampleBriefingModal({
                           darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
                         }`}
                       >
-                        LINKEDIN NEWSLETTER PACKAGE · {edition.monthLabel.toUpperCase()}
+                        LINKEDIN MONTHLY BD REVIEW PACKAGE · {edition.monthLabel.toUpperCase()}
                       </div>
                       <h3 className={`font-serif text-lg sm:text-xl font-bold ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
-                        Copy or Export the {edition.monthLabel} LinkedIn Edition
+                        Copy or Export the {edition.monthLabel} LinkedIn Monthly BD Review
                       </h3>
                     </div>
 
@@ -898,7 +951,7 @@ export default function SampleBriefingModal({
                   darkMode ? 'text-white' : 'text-[#061426]'
                 }`}
               >
-                Subscribe to PharmaSignal Monthly &amp; Fortnightly Reports
+                Subscribe to PharmaSignal Decision Brief &amp; Monthly BD Review
               </h3>
 
               <p
@@ -906,7 +959,7 @@ export default function SampleBriefingModal({
                   darkMode ? 'text-slate-300' : 'text-slate-700'
                 }`}
               >
-                Receive every fortnightly briefing plus our structured month-end deal report published on the last day of every month. Unsubscribe anytime.
+                Receive the fortnightly Decision Brief every two weeks plus our Monthly BD Review published on the last day of every month. Unsubscribe anytime.
               </p>
 
               {!subscribed ? (
@@ -955,12 +1008,12 @@ export default function SampleBriefingModal({
                 : 'bg-[#EFE9DC] border-[#DDD3C0] text-slate-600'
             }`}
           >
-            <span>PharmaSignal Monthly Archive · Last Day of Every Month Publishing Standard</span>
+            <span>PharmaSignal Monthly BD Review Archive · Last Day of Every Month Publishing Standard</span>
             <button
               onClick={onClose}
               className="font-bold underline hover:text-[#C5A059] transition-colors cursor-pointer"
             >
-              Close Archive
+              Close Briefings
             </button>
           </div>
         </motion.div>

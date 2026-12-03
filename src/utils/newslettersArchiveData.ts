@@ -357,8 +357,8 @@ export const MONTHLY_NEWSLETTER_EDITIONS: Record<BriefingIssueKey, MonthlyReport
     publishedDate: 'November 30, 2026',
     publishedIso: '2026-11-30',
     publishedLabel: 'Published November 30, 2026 · Covering November 2026 Deals',
-    statusLabel: 'Latest Monthly Report',
-    dealCountLabel: '5 Tracked Leads + 2026 Annual Review',
+    statusLabel: 'Latest Monthly BD Review',
+    dealCountLabel: '5 Tracked Leads · 1 Lead Deal Signal',
     title: NOVEMBER_NEWSLETTER_META.title,
     subtitle: NOVEMBER_NEWSLETTER_META.subtitle,
     openingLead: NOVEMBER_NEWSLETTER_META.openingLead,
@@ -375,9 +375,9 @@ export const MONTHLY_NEWSLETTER_EDITIONS: Record<BriefingIssueKey, MonthlyReport
         note: 'RC298 Phase 1 handoff & $300M milestone cap'
       },
       {
-        label: '2026 ANNUAL BENCHMARK',
-        value: '51% China · ~6% Cash',
-        note: '7 Pharma BD Trends That Defined 2026'
+        label: 'REGIONAL & REVERSIONS',
+        value: '31 LATAM · 10 APAC',
+        note: 'Santhera, Ocugen & JW/Eureka filings'
       }
     ],
     macroShifts: [
@@ -457,7 +457,7 @@ export const MONTHLY_NEWSLETTER_EDITIONS: Record<BriefingIssueKey, MonthlyReport
     publishedDate: 'October 31, 2026',
     publishedIso: '2026-10-31',
     publishedLabel: 'Published October 31, 2026 · Covering October 2026 Deals',
-    statusLabel: 'Monthly Report',
+    statusLabel: 'Monthly BD Review',
     dealCountLabel: '4 Deals + 1 Partner Explainer',
     title: 'October 2026 in Pharma BD: Bounded Carve-Outs, Cash Arbitrage & Capability Fit',
     subtitle:
@@ -625,7 +625,7 @@ export const MONTHLY_NEWSLETTER_EDITIONS: Record<BriefingIssueKey, MonthlyReport
     publishedDate: 'September 30, 2026',
     publishedIso: '2026-09-30',
     publishedLabel: 'Published September 30, 2026 · Covering September 2026 Deals',
-    statusLabel: 'Monthly Report',
+    statusLabel: 'Monthly BD Review',
     dealCountLabel: '4 Deals Analyzed',
     title: 'September 2026 in Pharma BD: Preclinical Discipline, ROFNs & Phased Localization',
     subtitle:
@@ -774,7 +774,7 @@ export const MONTHLY_NEWSLETTER_EDITIONS: Record<BriefingIssueKey, MonthlyReport
     publishedDate: 'August 31, 2026',
     publishedIso: '2026-08-31',
     publishedLabel: 'Published August 31, 2026 · Covering August 2026 Deals',
-    statusLabel: 'Monthly Archive',
+    statusLabel: 'Monthly BD Review Archive',
     dealCountLabel: '9 Deals Analyzed',
     title: 'August 2026 in Pharma BD: Option Triggers, Newco Creation & Commercial Scale Reality',
     subtitle:

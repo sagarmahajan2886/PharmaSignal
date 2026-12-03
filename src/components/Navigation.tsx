@@ -77,7 +77,7 @@ export default function Navigation({
   const navTabs: { id: ActiveTab; label: string }[] = [
     { id: 'EXPLAINERS', label: 'Explainers' },
     { id: 'DEAL SIGNALS', label: 'Deal Signals' },
-    { id: 'NEWSLETTERS', label: 'Newsletters' },
+    { id: 'NEWSLETTERS', label: 'Briefings' },
     { id: 'LENSES', label: 'Lenses' },
     { id: 'ABOUT', label: 'About' }
   ];

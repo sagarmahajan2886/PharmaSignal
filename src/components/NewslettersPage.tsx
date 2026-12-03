@@ -46,7 +46,7 @@ function buildGenericMonthlyLinkedInArticle(edition: MonthlyReportEdition): stri
     )
     .join('\n\n');
 
-  return `PHARMASIGNAL MONTHLY BRIEF · ${edition.monthLabel.toUpperCase()} (${edition.issueNumber.toUpperCase()})
+  return `PHARMASIGNAL MONTHLY BD REVIEW · ${edition.monthLabel.toUpperCase()} (${edition.issueNumber.toUpperCase()})
 Published ${edition.publishedDate}
 
 ${edition.title}
@@ -78,7 +78,8 @@ TERM-SHEET DILIGENCE CHECKLIST
 PHARMASIGNAL PRINCIPLE
 “${edition.principleQuote}”
 
-Explore all monthly reports and Deal Signals at https://pharmasignal.com/newsletters?issue=${edition.urlSlug}`;
+Explore all Monthly BD Reviews and Deal Signals at https://pharmasignal.com/newsletters?issue=${edition.urlSlug}
+Get the PharmaSignal Decision Brief — every two weeks.`;
 }
 
 function buildGenericMonthlyTeaserPost(edition: MonthlyReportEdition): string {
@@ -87,16 +88,18 @@ function buildGenericMonthlyTeaserPost(edition: MonthlyReportEdition): string {
     .map((d, i) => `${i + 1}. ${d.counterparties} — ${d.mechanism} (${d.economicsLabel})`)
     .join('\n');
 
-  return `${edition.monthLabel} in Biopharma BD (${edition.issueNumber} — Published ${edition.publishedDate})
+  return `${edition.monthLabel} in Biopharma BD — PharmaSignal Monthly BD Review (${edition.issueNumber} · Published ${edition.publishedDate})
 
 ${edition.openingLead}
 
-Key deals & structural takeaways covered in this month’s PharmaSignal report:
+Key deals & structural takeaways covered in this month’s Monthly BD Review:
 
 ${topThree}
 
-Read the full ${edition.monthLabel} report & download the PDF matrix:
+Read the full ${edition.monthLabel} Monthly BD Review & download the PDF edition:
 https://pharmasignal.com/newsletters?issue=${edition.urlSlug}
+
+Get the PharmaSignal Decision Brief — every two weeks.
 
 #PharmaBD #BiopharmaLicensing #BusinessDevelopment #PharmaSignal`;
 }
@@ -250,7 +253,7 @@ export default function NewslettersPage({
       }`}
     >
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Archive Masthead & Single Primary Export Bar */}
+        {/* Briefings Masthead & Two Distinct Publication Formats */}
         <div
           className={`pb-6 border-b ${
             darkMode ? 'border-[#1E3A55]' : 'border-[#DDD3C0]'
@@ -263,23 +266,23 @@ export default function NewslettersPage({
                   darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
                 }`}
               >
-                <span>PHARMASIGNAL MONTHLY REPORTS</span>
+                <span>PHARMASIGNAL BRIEFINGS</span>
                 <span aria-hidden="true">·</span>
-                <span>PUBLISHED ON THE LAST DAY OF EVERY MONTH</span>
+                <span>FORTNIGHTLY DECISION BRIEF &amp; MONTHLY BD REVIEW</span>
               </div>
               <h1
                 className={`font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-[1.12] text-balance mb-2 ${
                   darkMode ? 'text-white' : 'text-[#061426]'
                 }`}
               >
-                Monthly Biopharma BD Reports
+                PharmaSignal Briefings
               </h1>
               <p
                 className={`font-serif text-sm sm:text-base italic leading-relaxed max-w-2xl ${
                   darkMode ? 'text-slate-300' : 'text-slate-700'
                 }`}
               >
-                Structured monthly digests published at every month-end—synthesizing primary SEC/HKEX filings, deal architectures, comparative tables, and PDF editions from August through November 2026.
+                Two distinct biopharma BD publication formats—a fortnightly Decision Brief examining active deal architectures and a month-end Monthly BD Review synthesizing primary SEC/HKEX disclosures.
               </p>
             </div>
 
@@ -316,97 +319,287 @@ export default function NewslettersPage({
             </div>
           </div>
 
-          {/* Primary Single-Row Month Navigation Tabs */}
-          <div className="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          {/* Two Clearly Separate Publication Format Cards */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5 text-left">
+            {/* Format 1: PharmaSignal Decision Brief — Fortnightly */}
             <div
-              role="tablist"
-              aria-label="Monthly Newsletter Reports"
-              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 max-w-full"
-            >
-              {MONTHLY_EDITION_ORDER.map((key) => {
-                const item = MONTHLY_NEWSLETTER_EDITIONS[key];
-                const isActive = selectedIssue === key;
-                return (
-                  <button
-                    key={key}
-                    role="tab"
-                    aria-selected={isActive}
-                    type="button"
-                    onClick={() => handleSelectMonth(key)}
-                    className={`px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider border cursor-pointer transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-                      isActive
-                        ? darkMode
-                          ? 'bg-[#C5A059] text-[#061426] border-[#C5A059]'
-                          : 'bg-[#142370] text-white border-[#142370]'
-                        : darkMode
-                          ? 'bg-[#081524] text-slate-200 border-[#1E3A55] hover:border-[#C5A059] hover:text-white'
-                          : 'bg-white text-[#061426] border-[#CFC5B2] hover:border-[#142370]'
-                    }`}
-                  >
-                    <Calendar size={12} />
-                    <span>{item.shortMonth}</span>
-                    <span
-                      className={`text-[10px] ${
-                        isActive
-                          ? darkMode
-                            ? 'text-[#061426]/80'
-                            : 'text-[#E5B94C]'
-                          : darkMode
-                            ? 'text-slate-400'
-                            : 'text-slate-500'
-                      }`}
-                    >
-                      · {item.issueNumber}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Clean View Switcher: Report vs LinkedIn Kit */}
-            <div
-              className={`inline-flex items-center p-1 border self-start lg:self-auto shrink-0 ${
-                darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
+              className={`p-5 sm:p-6 border flex flex-col justify-between gap-4 ${
+                darkMode ? 'bg-[#0B1B2D] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
               }`}
             >
-              <button
-                type="button"
-                onClick={() => setViewMode('REPORT')}
-                className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider font-bold whitespace-nowrap cursor-pointer transition-colors flex items-center gap-1.5 ${
-                  viewMode === 'REPORT'
-                    ? darkMode
-                      ? 'bg-[#1E3A55] text-white'
-                      : 'bg-[#061426] text-white'
-                    : darkMode
-                      ? 'text-slate-300 hover:text-white'
-                      : 'text-slate-700 hover:text-[#061426]'
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span
+                    className={`text-[10.5px] font-mono tracking-[0.12em] uppercase font-bold ${
+                      darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                    }`}
+                  >
+                    FORMAT 01 · FORTNIGHTLY (EVERY 2 WEEKS)
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold border ${
+                      darkMode
+                        ? 'border-[#1E3A55] bg-[#081524] text-slate-300'
+                        : 'border-[#DDD3C0] bg-[#FAF7F0] text-[#061426]'
+                    }`}
+                  >
+                    Fortnightly
+                  </span>
+                </div>
+                <h2
+                  className={`font-serif text-xl sm:text-2xl font-bold mb-1.5 ${
+                    darkMode ? 'text-white' : 'text-[#061426]'
+                  }`}
+                >
+                  PharmaSignal Decision Brief
+                </h2>
+                <p
+                  className={`text-xs sm:text-sm font-sans leading-relaxed mb-4 ${
+                    darkMode ? 'text-slate-300' : 'text-slate-700'
+                  }`}
+                >
+                  Biweekly analytical dispatches dissecting single-deal structures, territorial boundaries, governance gates, and capability-to-obligation fit for BD decision-makers.
+                </p>
+
+                <div
+                  className={`p-3.5 border ${
+                    darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-[#FAF7F0] border-[#E4DDD0]'
+                  }`}
+                >
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C5A059] mb-1">
+                    LATEST ISSUE · NOVEMBER 12, 2026
+                  </div>
+                  <div
+                    className={`font-serif text-sm sm:text-[15px] font-bold leading-snug ${
+                      darkMode ? 'text-white' : 'text-[#061426]'
+                    }`}
+                  >
+                    RemeGen &amp; Vor Bio: ~$56M Ex-China RC298 Amendment Extends Portfolio Economics
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleOpenArticle(
+                      'remegen-vor-bio-rc298-portfolio-amendment',
+                      '/deal-signals/remegen-vor-bio-rc298-portfolio-amendment'
+                    )
+                  }
+                  className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
+                    darkMode
+                      ? 'bg-[#C5A059] hover:bg-[#D8B869] text-[#061426]'
+                      : 'bg-[#061426] hover:bg-[#142370] text-white'
+                  }`}
+                >
+                  <span>Read Latest Brief</span>
+                  <ArrowRight size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={onSubscribeClick}
+                  className={`px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider border cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
+                    darkMode
+                      ? 'border-[#1E3A55] text-slate-200 hover:border-[#C5A059] hover:text-[#C5A059]'
+                      : 'border-[#CFC5B2] text-[#061426] hover:border-[#061426]'
+                  }`}
+                >
+                  <Mail size={12} />
+                  <span>Subscribe Fortnightly</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Format 2: PharmaSignal Monthly BD Review — Monthly */}
+            <div
+              className={`p-5 sm:p-6 border flex flex-col justify-between gap-4 ${
+                darkMode ? 'bg-[#0B1B2D] border-[#C5A059]/50' : 'bg-white border-[#C5A059]'
+              }`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span
+                    className={`text-[10.5px] font-mono tracking-[0.12em] uppercase font-bold ${
+                      darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                    }`}
+                  >
+                    FORMAT 02 · MONTHLY (LAST DAY OF MONTH)
+                  </span>
+                  <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider font-bold bg-[#C5A059] text-[#061426]">
+                    Monthly
+                  </span>
+                </div>
+                <h2
+                  className={`font-serif text-xl sm:text-2xl font-bold mb-1.5 ${
+                    darkMode ? 'text-white' : 'text-[#061426]'
+                  }`}
+                >
+                  PharmaSignal Monthly BD Review
+                </h2>
+                <p
+                  className={`text-xs sm:text-sm font-sans leading-relaxed mb-4 ${
+                    darkMode ? 'text-slate-300' : 'text-slate-700'
+                  }`}
+                >
+                  Month-end synthesis of verified SEC/HKEX disclosures, comparative transaction matrices, 3-insight mobile HTML previews, and downloadable executive PDF editions.
+                </p>
+
+                <div
+                  className={`p-3.5 border ${
+                    darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-[#FAF7F0] border-[#E4DDD0]'
+                  }`}
+                >
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C5A059] mb-1">
+                    LATEST ISSUE · ISSUE 11 · PUBLISHED NOVEMBER 30, 2026
+                  </div>
+                  <div
+                    className={`font-serif text-sm sm:text-[15px] font-bold leading-snug ${
+                      darkMode ? 'text-white' : 'text-[#061426]'
+                    }`}
+                  >
+                    {MONTHLY_NEWSLETTER_EDITIONS.NOV_2026.title}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleSelectMonth('NOV_2026');
+                    const el = document.getElementById('monthly-bd-review-archive');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors inline-flex items-center gap-1.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426]"
+                >
+                  <span>Browse Monthly Reviews</span>
+                  <ArrowRight size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadNewsletterPdf('NOV_2026');
+                    setPdfDownloadedFor('NOV_2026');
+                    setTimeout(() => setPdfDownloadedFor(null), 2600);
+                  }}
+                  className={`px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider border cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
+                    darkMode
+                      ? 'border-[#1E3A55] text-slate-200 hover:border-[#C5A059] hover:text-[#C5A059]'
+                      : 'border-[#CFC5B2] text-[#061426] hover:border-[#061426]'
+                  }`}
+                >
+                  <FileDown size={13} />
+                  <span>Download Nov PDF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Primary Single-Row Month Navigation Tabs */}
+          <div id="monthly-bd-review-archive" className="mt-8 pt-6 border-t border-slate-300/40 dark:border-[#1E3A55]">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-left">
+              <div
+                className={`text-[10.5px] font-mono uppercase tracking-[0.12em] font-bold ${
+                  darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
                 }`}
               >
-                <BookOpen size={12} />
-                <span>Monthly Report</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('LINKEDIN_KIT')}
-                className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider font-bold whitespace-nowrap cursor-pointer transition-colors flex items-center gap-1.5 ${
-                  viewMode === 'LINKEDIN_KIT'
-                    ? darkMode
-                      ? 'bg-[#1E3A55] text-white'
-                      : 'bg-[#061426] text-white'
-                    : darkMode
-                      ? 'text-slate-300 hover:text-white'
-                      : 'text-slate-700 hover:text-[#061426]'
+                PHARMASIGNAL MONTHLY BD REVIEW ARCHIVE · PUBLISHED ON THE LAST DAY OF EVERY MONTH
+              </div>
+            </div>
+
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div
+                role="tablist"
+                aria-label="Monthly BD Review Archive"
+                className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 max-w-full"
+              >
+                {MONTHLY_EDITION_ORDER.map((key) => {
+                  const item = MONTHLY_NEWSLETTER_EDITIONS[key];
+                  const isActive = selectedIssue === key;
+                  return (
+                    <button
+                      key={key}
+                      role="tab"
+                      aria-selected={isActive}
+                      type="button"
+                      onClick={() => handleSelectMonth(key)}
+                      className={`px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider border cursor-pointer transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? darkMode
+                            ? 'bg-[#C5A059] text-[#061426] border-[#C5A059]'
+                            : 'bg-[#142370] text-white border-[#142370]'
+                          : darkMode
+                            ? 'bg-[#081524] text-slate-200 border-[#1E3A55] hover:border-[#C5A059] hover:text-white'
+                            : 'bg-white text-[#061426] border-[#CFC5B2] hover:border-[#142370]'
+                      }`}
+                    >
+                      <Calendar size={12} />
+                      <span>{item.shortMonth}</span>
+                      <span
+                        className={`text-[10px] ${
+                          isActive
+                            ? darkMode
+                              ? 'text-[#061426]/80'
+                              : 'text-[#E5B94C]'
+                            : darkMode
+                              ? 'text-slate-400'
+                              : 'text-slate-500'
+                        }`}
+                      >
+                        · {item.issueNumber}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Clean View Switcher: Monthly BD Review vs LinkedIn Kit */}
+              <div
+                className={`inline-flex items-center p-1 border self-start lg:self-auto shrink-0 ${
+                  darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
                 }`}
               >
-                <Linkedin size={12} />
-                <span>LinkedIn Copy Kit</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('REPORT')}
+                  className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider font-bold whitespace-nowrap cursor-pointer transition-colors flex items-center gap-1.5 ${
+                    viewMode === 'REPORT'
+                      ? darkMode
+                        ? 'bg-[#1E3A55] text-white'
+                        : 'bg-[#061426] text-white'
+                      : darkMode
+                        ? 'text-slate-300 hover:text-white'
+                        : 'text-slate-700 hover:text-[#061426]'
+                  }`}
+                >
+                  <BookOpen size={12} />
+                  <span>Monthly BD Review</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('LINKEDIN_KIT')}
+                  className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider font-bold whitespace-nowrap cursor-pointer transition-colors flex items-center gap-1.5 ${
+                    viewMode === 'LINKEDIN_KIT'
+                      ? darkMode
+                        ? 'bg-[#1E3A55] text-white'
+                        : 'bg-[#061426] text-white'
+                      : darkMode
+                        ? 'text-slate-300 hover:text-white'
+                        : 'text-slate-700 hover:text-[#061426]'
+                  }`}
+                >
+                  <Linkedin size={12} />
+                  <span>LinkedIn Copy Kit</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         {viewMode === 'REPORT' ? (
-          /* STRUCTURED EDITORIAL REPORT BODY */
+          /* STRUCTURED MONTHLY BD REVIEW BODY */
           <article
             className={`border text-left ${
               darkMode ? 'bg-[#0B1B2D] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
@@ -414,7 +607,7 @@ export default function NewslettersPage({
           >
             {/* 1. Report Masthead Band */}
             <header
-              className={`p-6 sm:p-10 border-b ${
+              className={`p-5 sm:p-10 border-b ${
                 darkMode ? 'border-[#1E3A55]' : 'border-[#E4DDD0]'
               }`}
             >
@@ -423,7 +616,9 @@ export default function NewslettersPage({
                   darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
                 }`}
               >
-                <span>{edition.issueNumber}</span>
+                <span>PHARMASIGNAL MONTHLY BD REVIEW</span>
+                <span aria-hidden="true">·</span>
+                <span>{edition.issueNumber.toUpperCase()}</span>
                 <span aria-hidden="true">·</span>
                 <span>PUBLISHED {edition.publishedDate.toUpperCase()}</span>
                 <span aria-hidden="true">·</span>
@@ -478,6 +673,95 @@ export default function NewslettersPage({
                 ))}
               </div>
             </header>
+
+            {/* Mobile-Friendly HTML Preview (3 Key Insights + View/Download Full PDF) Above Full Matrix/PDF */}
+            <div
+              id="monthly-mobile-html-preview"
+              className={`p-5 sm:p-8 border-b ${
+                darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-[#FAF7F0] border-[#E4DDD0]'
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <div
+                    className={`text-[10.5px] font-mono uppercase tracking-[0.12em] font-bold mb-1 ${
+                      darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'
+                    }`}
+                  >
+                    MOBILE HTML PREVIEW · 3 KEY INSIGHTS ({edition.monthLabel.toUpperCase()})
+                  </div>
+                  <p className={`text-xs sm:text-sm font-sans ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>
+                    Executive 3-point snapshot ahead of the full comparative matrix and downloadable PDF edition.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    className={`px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
+                      pdfDownloadedFor === selectedIssue
+                        ? 'bg-emerald-700 text-white'
+                        : 'bg-[#C5A059] hover:bg-[#D8B869] text-[#061426]'
+                    }`}
+                  >
+                    {pdfDownloadedFor === selectedIssue ? <Check size={13} /> : <FileDown size={13} />}
+                    <span>
+                      {pdfDownloadedFor === selectedIssue
+                        ? `PDF Downloaded`
+                        : 'View / Download Full PDF'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('monthly-comparative-table');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className={`px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider border cursor-pointer transition-colors ${
+                      darkMode
+                        ? 'border-[#1E3A55] bg-[#0B1B2D] text-slate-200 hover:border-[#C5A059]'
+                        : 'border-[#CFC5B2] bg-white text-[#061426] hover:border-[#061426]'
+                    }`}
+                  >
+                    Full Matrix ↓
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                {edition.macroShifts.map((insight) => (
+                  <div
+                    key={insight.index}
+                    className={`p-4 border ${
+                      darkMode ? 'bg-[#0B1B2D] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#C5A059] mb-1.5">
+                      <span>INSIGHT {insight.index}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className={darkMode ? 'text-[#E5B94C]' : 'text-[#A34E2D]'}>
+                        {insight.tag}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-serif text-base font-bold leading-snug mb-1.5 ${
+                        darkMode ? 'text-white' : 'text-[#061426]'
+                      }`}
+                    >
+                      {insight.title}
+                    </h3>
+                    <p
+                      className={`text-xs sm:text-[13px] font-sans leading-relaxed ${
+                        darkMode ? 'text-slate-300' : 'text-slate-600'
+                      }`}
+                    >
+                      {insight.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* 2. Section 01: Executive Synthesis & 3 Numbered Macro Shifts */}
             <div
@@ -996,7 +1280,7 @@ export default function NewslettersPage({
                       UPCOMING MONTHLY PUBLICATION SCHEDULE · LAST DAY OF EVERY MONTH
                     </div>
                     <p className={`text-xs sm:text-sm font-sans mt-1 ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>
-                      {edition.verificationNote} New monthly synthesis reports publish automatically on the last day of each calendar month.
+                      New Monthly BD Review editions publish automatically on the last day of each calendar month. {edition.verificationNote}
                     </p>
                   </div>
                   <button
@@ -1049,7 +1333,7 @@ export default function NewslettersPage({
                   READY-TO-PUBLISH LINKEDIN EDITION PACKAGE · {edition.monthLabel.toUpperCase()}
                 </div>
                 <h2 className={`font-serif text-xl sm:text-2xl font-bold ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
-                  Copy or Export the {edition.monthLabel} LinkedIn Newsletter
+                  Copy or Export the {edition.monthLabel} LinkedIn Monthly BD Review
                 </h2>
               </div>
 
@@ -1109,7 +1393,7 @@ export default function NewslettersPage({
                         : 'bg-[#F8F4EC] text-slate-700 border-[#DDD3C0]'
                   }`}
                 >
-                  Full LinkedIn Newsletter
+                  Full LinkedIn Edition
                 </button>
                 <button
                   type="button"
@@ -1143,7 +1427,7 @@ export default function NewslettersPage({
                   {copiedKit
                     ? 'Copied to Clipboard!'
                     : copyFormatTab === 'NEWSLETTER'
-                      ? 'Copy Full Newsletter'
+                      ? 'Copy Full Edition'
                       : 'Copy Companion Post'}
                 </span>
               </button>
