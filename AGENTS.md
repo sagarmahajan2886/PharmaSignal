@@ -72,3 +72,19 @@ Every new Deal Signal must be inserted at the top of `/public/rss.xml` for autom
 - Include `<enclosure length="...">` (exact byte count of the generated dark PNG on disk) and `<media:content>` pointing to `/images/pharmasignal_<slug>_hero_1600x900.png`.
 - Include rich HTML formatted `<description>` and `<content:encoded>` blocks with the embedded diagram image and mechanism summary.
 
+---
+
+## 5. Monthly Reports & Last-Day-of-Month Publishing Cadence
+PharmaSignal publishes a structured monthly BD intelligence report on the **exact last calendar day of every month** (e.g., Aug 31, Sep 30, Oct 31, Nov 30, Dec 31, Jan 31, Feb 28/29):
+
+1. **Edition Registry (`src/utils/newslettersArchiveData.ts`)**:
+   - Add each completed month as a `MonthlyReportEdition` entry in `MONTHLY_NEWSLETTER_EDITIONS` and prepend its `BriefingIssueKey` to `MONTHLY_EDITION_ORDER`.
+   - Set `publishedDate` and `publishedIso` strictly to the last calendar day of that month (use `getLastDayOfMonth(year, monthZeroIndexed)` as the canonical helper).
+   - Advance the start month in `getUpcomingMonthlySchedule()` so the upcoming schedule bar automatically displays the next upcoming month-end publication dates.
+2. **Structured Website Report & PDF Parity (`src/components/NewslettersPage.tsx`, `src/utils/newsletterPdfGenerator.ts`)**:
+   - Every monthly edition automatically renders inside the unified broadsheet sheet (Masthead + 3-column KPI strip -> `01 Executive Synthesis & 3 Structural Shifts` -> `02 Comparative Transaction Matrix` -> `03 Featured Published Briefings` [optional] -> `04 Deal-by-Deal Analytical Notes & BD Diligence Questions` -> `05 PharmaSignal Principle & Term-Sheet Checklist` -> Source Verification & Upcoming Schedule).
+   - Every monthly edition also automatically supports direct A4 vector PDF export via `downloadNewsletterPdf(issueKey)` and LinkedIn Copy Kit generation.
+3. **100% Verified Disclosures Only**:
+   - Include only verified deals, dates, financial terms, and primary filing / press release URLs from `src/articlesData.ts` or documented regulatory filings; mark undisclosed terms explicitly rather than estimating.
+
+

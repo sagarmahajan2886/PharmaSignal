@@ -40,7 +40,7 @@ export interface Article {
   hideFromHomepage?: boolean;
 }
 
-export type ActiveTab = 'HOME' | 'EXPLAINERS' | 'DEAL SIGNALS' | 'LENSES' | 'ABOUT' | 'NEWSLETTER' | '404';
+export type ActiveTab = 'HOME' | 'EXPLAINERS' | 'DEAL SIGNALS' | 'NEWSLETTERS' | 'LENSES' | 'ABOUT' | 'NEWSLETTER' | '404';
 
 export interface NewsletterSubscriber {
   email: string;

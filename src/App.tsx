@@ -17,7 +17,8 @@ import {
   Users,
   Sparkles,
   ExternalLink,
-  X
+  X,
+  FileDown
 } from 'lucide-react';
 
 import { EXPLAINERS_DATA, DEAL_SIGNALS_DATA, ALL_ARTICLES, parseArticleDate } from './articlesData';
@@ -33,6 +34,9 @@ import { PolicyModal } from './components/PolicyModal';
 import AboutPage from './components/AboutPage';
 import NotFoundPage from './components/NotFoundPage';
 import SampleBriefingModal from './components/SampleBriefingModal';
+import NewslettersPage from './components/NewslettersPage';
+import { BriefingIssueKey, MONTHLY_NEWSLETTER_EDITIONS } from './utils/newslettersArchiveData';
+import { downloadNewsletterPdf } from './utils/newsletterPdfGenerator';
 
 // Lazily load secondary pages with retry
 const LensesPage = lazy(() => import('./components/LensesPage'));
@@ -104,6 +108,8 @@ export default function App() {
   const [policyModalOpen, setPolicyModalOpen] = useState(false);
   const [policyTab, setPolicyTab] = useState<PolicyTab>('privacy');
   const [sampleBriefingOpen, setSampleBriefingOpen] = useState(false);
+  const [newsletterInitialIssue, setNewsletterInitialIssue] = useState<BriefingIssueKey>('NOV_2026');
+  const [homePdfDownloaded, setHomePdfDownloaded] = useState(false);
 
   const [newsEmail, setNewsEmail] = useState('');
   const [subscribedMessage, setSubscribedMessage] = useState(false);
@@ -158,6 +164,8 @@ export default function App() {
       window.history.pushState(null, '', '/deal-signals');
     } else if (activeTab === 'EXPLAINERS') {
       window.history.pushState(null, '', '/explainers');
+    } else if (activeTab === 'NEWSLETTERS') {
+      window.history.pushState(null, '', '/newsletters');
     } else if (activeTab === 'LENSES') {
       window.history.pushState(null, '', '/lenses');
     } else {
@@ -188,11 +196,27 @@ export default function App() {
       window.history.pushState(null, '', '/deal-signals');
     } else if (activeTab === 'EXPLAINERS' || window.location.pathname.startsWith('/explainers')) {
       window.history.pushState(null, '', '/explainers');
+    } else if (activeTab === 'NEWSLETTERS' || window.location.pathname.startsWith('/newsletters')) {
+      window.history.pushState(null, '', '/newsletters');
     } else if (activeTab === 'LENSES' || window.location.pathname.startsWith('/lenses')) {
       window.history.pushState(null, '', '/lenses');
     } else {
       window.history.pushState(null, '', '/');
     }
+  };
+
+  const navigateToNewsletters = (issue: BriefingIssueKey = 'NOV_2026') => {
+    setNewsletterInitialIssue(issue);
+    setActiveTab('NEWSLETTERS');
+    const slug = MONTHLY_NEWSLETTER_EDITIONS[issue].urlSlug;
+    window.history.pushState(null, '', `/newsletters?issue=${slug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHomePdfDownload = () => {
+    downloadNewsletterPdf('NOV_2026');
+    setHomePdfDownloaded(true);
+    setTimeout(() => setHomePdfDownloaded(false), 2400);
   };
 
   const navigateToLenses = () => {
@@ -249,6 +273,12 @@ export default function App() {
         }
       }
 
+      // 0d. Check LinkedIn Newsletter / Decision Brief Query Parameter
+      const queryNewsletter = searchParams.get('newsletter') || searchParams.get('briefing');
+      if (queryNewsletter) {
+        setSampleBriefingOpen(true);
+      }
+
       // 1. Check Query Parameters (e.g. ?deal=... or ?article=... or ?explainer=... or ?id=...)
       const queryArticleId = searchParams.get('deal') || searchParams.get('article') || searchParams.get('explainer') || searchParams.get('id');
       if (queryArticleId) {
@@ -289,6 +319,22 @@ export default function App() {
 
       if (path === '/explainers') {
         setActiveTab('EXPLAINERS');
+        setSelectedArticle(null);
+        return;
+      }
+
+      if (path === '/newsletters' || path.startsWith('/newsletters')) {
+        const issueParam = (searchParams.get('issue') || '').toLowerCase();
+        if (issueParam === 'august-2026' || issueParam === 'aug-2026') {
+          setNewsletterInitialIssue('AUG_2026');
+        } else if (issueParam === 'september-2026' || issueParam === 'sep-2026') {
+          setNewsletterInitialIssue('SEP_2026');
+        } else if (issueParam === 'october-2026' || issueParam === 'oct-2026') {
+          setNewsletterInitialIssue('OCT_2026');
+        } else {
+          setNewsletterInitialIssue('NOV_2026');
+        }
+        setActiveTab('NEWSLETTERS');
         setSelectedArticle(null);
         return;
       }
@@ -473,6 +519,15 @@ export default function App() {
         <NotFoundPage 
           darkMode={darkMode} 
           setActiveTab={setActiveTab} 
+        />
+      ) : activeTab === 'NEWSLETTERS' ? (
+        /* Dedicated /newsletters Page (Monthwise Newsletters & Comparative Tables) */
+        <NewslettersPage
+          darkMode={darkMode}
+          initialIssue={newsletterInitialIssue}
+          onSelectArticle={openArticle}
+          onOpenCarousel={(article) => setCarouselArticle(article)}
+          onSubscribeClick={() => scrollToSection('subscribe-section')}
         />
       ) : activeTab === 'LENSES' ? (
         /* Dedicated /lenses Page */
@@ -755,7 +810,7 @@ export default function App() {
           {/* SECTION 1 — HERO */}
           <section 
             id="about-section"
-            className={`relative overflow-hidden py-14 sm:py-18 lg:py-24 transition-colors duration-300 border-b ${
+            className={`relative overflow-hidden py-10 sm:py-14 lg:py-16 transition-colors duration-300 border-b ${
               darkMode ? 'bg-[#061426] border-[#1E3A55]' : 'bg-[#FBFBFC] border-slate-200'
             }`}
           >
@@ -780,7 +835,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className={`font-serif text-[34px] sm:text-[38px] lg:text-[46px] xl:text-[50px] font-bold tracking-tight leading-[1.08] mb-3.5 ${
+                  className={`font-serif text-[34px] sm:text-[38px] lg:text-[46px] xl:text-[50px] font-bold tracking-tight leading-[1.08] mb-3.5 text-balance ${
                     darkMode ? 'text-[#F8FAFC]' : 'text-[#061426]'
                   }`}
                 >
@@ -803,34 +858,27 @@ export default function App() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.17 }}
-                  className={`font-sans text-[13px] sm:text-[14px] leading-relaxed mb-6 max-w-2xl ${
+                  className={`font-sans text-[13px] sm:text-[14px] leading-relaxed mb-5 max-w-2xl ${
                     darkMode ? 'text-[#94A3B8]' : 'text-slate-500'
                   }`}
                 >
-                  For BD & Licensing, Portfolio Strategy, Alliance and Commercial leaders.
+                  For BD &amp; Licensing, Portfolio Strategy, Alliance and Commercial leaders.
                 </motion.p>
 
-                {/* Proof Metrics Strip */}
+                {/* Clean Unboxed Proof Metrics Strip */}
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.18 }}
-                  className={`flex flex-wrap items-center gap-4 sm:gap-6 mb-8 pb-4 border-b text-[11px] sm:text-[12px] font-mono tracking-[0.08em] uppercase font-semibold ${
-                    darkMode ? 'border-[#1E3A55] text-[#94A3B8]' : 'border-slate-200 text-slate-500'
+                  className={`flex flex-wrap items-center gap-3 sm:gap-4 mb-6 pb-4 border-b text-[11px] sm:text-[12px] font-mono tracking-[0.08em] uppercase font-semibold tabular-nums ${
+                    darkMode ? 'border-[#1E3A55] text-[#94A3B8]' : 'border-slate-200 text-slate-600'
                   }`}
                 >
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                    {publishedDealsCount} DEALS ANALYZED
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                    {EXPLAINERS_DATA.length} STRATEGIC EXPLAINERS
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
-                    6 DECISION LENSES
-                  </span>
+                  <span>{publishedDealsCount} DEALS ANALYZED</span>
+                  <span aria-hidden="true" className="text-[#C5A059]">·</span>
+                  <span>{EXPLAINERS_DATA.length} STRATEGIC EXPLAINERS</span>
+                  <span aria-hidden="true" className="text-[#C5A059]">·</span>
+                  <span>6 DECISION LENSES</span>
                 </motion.div>
 
                 {/* Action Buttons */}
@@ -838,26 +886,201 @@ export default function App() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto"
+                  className="flex flex-wrap gap-3 w-full sm:w-auto"
                 >
                   <button
                     onClick={() => scrollToSection('deal-signals-section')}
-                    className="w-full sm:w-auto px-6 py-3.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-sans text-xs tracking-widest font-bold uppercase transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer rounded-none shadow-xs"
+                    className="w-full sm:w-auto px-6 py-3.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-sans text-xs tracking-widest font-bold uppercase transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer rounded-none shadow-xs whitespace-nowrap"
                   >
                     View Deal Signals <ArrowRight size={13} />
                   </button>
                   
                   <button
-                    onClick={() => scrollToSection('lenses-preview-section')}
-                    className={`w-full sm:w-auto px-6 py-3.5 bg-transparent font-sans text-xs tracking-widest font-bold uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer rounded-none border ${
+                    onClick={() => navigateToNewsletters('NOV_2026')}
+                    className={`w-full sm:w-auto px-6 py-3.5 bg-transparent font-sans text-xs tracking-widest font-bold uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer rounded-none border whitespace-nowrap ${
                       darkMode 
                         ? 'border-[#1E3A55] text-[#F8FAFC] hover:bg-[#0D243A] hover:border-[#C5A059]' 
                         : 'border-slate-300 text-[#061426] hover:bg-slate-100 hover:border-slate-400'
                     }`}
                   >
-                    Explore Decision Lenses <ArrowRight size={13} />
+                    <Linkedin size={13} />
+                    <span>Monthwise Newsletters</span>
                   </button>
                 </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 1B — ELEVATED CONVERSION BRIEFING & NOVEMBER NEWSLETTER SPOTLIGHT */}
+          <section
+            id="subscribe-section"
+            className={`py-8 sm:py-10 transition-colors duration-300 border-b ${
+              darkMode ? 'bg-[#081524] border-[#1E3A55]' : 'bg-[#F4EFE4] border-[#DDD3C0]'
+            }`}
+          >
+            <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                {/* Left 7 cols: High-Engagement Fortnightly Subscribe Box */}
+                <div
+                  className={`lg:col-span-7 p-6 sm:p-7 border flex flex-col justify-between text-left ${
+                    darkMode ? 'bg-[#0D243A] border-[#1E3A55]' : 'bg-white border-[#DDD3C0]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono tracking-[0.12em] text-[#A34E2D] dark:text-[#E5B94C] uppercase font-bold mb-2">
+                      <span>FORTNIGHTLY DECISION BRIEF</span>
+                      <span aria-hidden="true">·</span>
+                      <span>EVERY TWO WEEKS</span>
+                    </div>
+
+                    <h2
+                      className={`font-serif text-2xl sm:text-[28px] font-bold tracking-tight leading-[1.16] mb-2 text-balance ${
+                        darkMode ? 'text-white' : 'text-[#061426]'
+                      }`}
+                    >
+                      One Pharma BD Insight Worth Saving
+                    </h2>
+
+                    <p
+                      className={`font-sans text-xs sm:text-[13.5px] leading-relaxed mb-4 ${
+                        darkMode ? 'text-slate-300' : 'text-slate-600'
+                      }`}
+                    >
+                      Every two weeks, receive a concise PharmaSignal briefing on deal structure, partner responsibilities, and execution risk—with immediate implications for your next licensing or M&amp;A decision.
+                    </p>
+
+                    <div
+                      className={`grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 py-3 mb-4 border-y text-xs font-sans ${
+                        darkMode ? 'border-[#1E3A55] text-slate-200' : 'border-[#EAE2D3] text-slate-700'
+                      }`}
+                    >
+                      <span>• Fortnightly curated BD deal digest</span>
+                      <span>• Rights &amp; deal mechanism breakdowns</span>
+                      <span>• SEC/HKEX filing &amp; term-sheet checks</span>
+                      <span>• Zero promotional sponsor clutter</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <AnimatePresence mode="wait">
+                      {!subscribedMessage ? (
+                        <form onSubmit={handleSubscribe} className="space-y-2.5">
+                          <div className="flex flex-col sm:flex-row gap-2.5">
+                            <input
+                              type="email"
+                              required
+                              value={newsEmail}
+                              disabled={subscribing}
+                              onChange={(e) => setNewsEmail(e.target.value)}
+                              placeholder="Enter your work email"
+                              className={`w-full px-3.5 py-2.5 text-xs sm:text-[13px] font-sans border outline-none transition-colors rounded-none ${
+                                darkMode
+                                  ? 'bg-[#061426] border-[#1E3A55] text-white placeholder:text-slate-400 focus:border-[#C5A059]'
+                                  : 'bg-[#FAF8F4] border-[#CFC5B2] text-[#061426] placeholder:text-slate-500 focus:border-[#142370]'
+                              } ${subscribing ? 'opacity-65 cursor-not-allowed' : ''}`}
+                            />
+                            <button
+                              type="submit"
+                              disabled={subscribing}
+                              className={`w-full sm:w-auto px-5 py-2.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] transition-colors text-xs font-sans tracking-widest font-bold whitespace-nowrap uppercase rounded-none cursor-pointer ${
+                                subscribing ? 'opacity-65 cursor-not-allowed' : ''
+                              }`}
+                            >
+                              {subscribing ? 'Submitting...' : 'Subscribe Free'}
+                            </button>
+                          </div>
+
+                          {subscribeError && (
+                            <div className="text-xs text-red-500 font-sans">{subscribeError}</div>
+                          )}
+
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
+                            <span>Free. No spam. Unsubscribe anytime.</span>
+                            <span>
+                              Read our{' '}
+                              <button
+                                type="button"
+                                onClick={() => openPolicy('privacy')}
+                                className="underline hover:text-[#C5A059] cursor-pointer"
+                              >
+                                Privacy Policy
+                              </button>
+                              .
+                            </span>
+                          </div>
+                        </form>
+                      ) : (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          className="py-3 px-4 border border-[#C5A059]/40 bg-[#C5A059]/10 flex items-center gap-2.5"
+                        >
+                          <CheckCircle2 size={17} className="text-[#C5A059] shrink-0" />
+                          <p className={`font-sans text-xs font-medium ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
+                            Subscription confirmed. You will receive the next fortnightly PharmaSignal briefing.
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                {/* Right 5 cols: Monthly Archive Card + Direct PDF Download */}
+                <div className="lg:col-span-5 bg-gradient-to-b from-[#142370] to-[#0B154A] text-white p-6 sm:p-7 border border-[#E5B94C]/45 flex flex-col justify-between text-left">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.12em] text-[#E5B94C] font-bold mb-2">
+                      <span>LATEST ISSUE · NOV 30, 2026</span>
+                      <span>AUG – NOV ARCHIVE</span>
+                    </div>
+                    <h3 className="font-serif text-lg sm:text-xl font-bold leading-snug text-white mb-2">
+                      Portfolio Amendments, Regional Maps &amp; 2026 Shifts
+                    </h3>
+                    <p className="text-xs text-slate-200 leading-relaxed mb-3">
+                      Browse complete monthly BD reports for August, September, October, and November 2026—or download the latest executive PDF edition.
+                    </p>
+                    <p className="text-[11px] font-mono text-[#E5B94C]/90 mb-4">
+                      Publishes last day of every month · Next: Dec 31, 2026
+                    </p>
+
+                    <div className="grid grid-cols-3 gap-2 py-3 mb-4 border-y border-white/20 tabular-nums">
+                      <div>
+                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Editions</div>
+                        <div className="font-serif text-sm sm:text-base font-bold">Aug – Nov</div>
+                      </div>
+                      <div>
+                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Nov Lead</div>
+                        <div className="font-serif text-sm sm:text-base font-bold">~$56M</div>
+                      </div>
+                      <div>
+                        <div className="text-[9.5px] font-mono text-[#E5B94C] uppercase">Q3 China</div>
+                        <div className="font-serif text-sm sm:text-base font-bold">51% Share</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => navigateToNewsletters('NOV_2026')}
+                      className="flex-1 px-4 py-2.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    >
+                      <span>Open Monthly Reports</span>
+                      <ArrowRight size={12} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleHomePdfDownload}
+                      className={`px-3.5 py-2.5 border font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                        homePdfDownloaded
+                          ? 'bg-emerald-700 border-emerald-500 text-white'
+                          : 'bg-white/10 hover:bg-white/20 border-white/25 text-white'
+                      }`}
+                    >
+                      {homePdfDownloaded ? <CheckCircle2 size={12} /> : <FileDown size={12} />}
+                      <span>{homePdfDownloaded ? 'Saved PDF' : 'Nov PDF'}</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -984,6 +1207,17 @@ export default function App() {
                 </div>
                 
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    onClick={() => navigateToNewsletters('NOV_2026')}
+                    className={`text-xs font-mono tracking-wider font-bold uppercase transition-all px-3.5 py-2.5 border cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                      darkMode 
+                        ? 'border-[#1E3A55] bg-[#0D243A] text-[#E5B94C] hover:border-[#C5A059]' 
+                        : 'border-[#142370]/30 bg-white text-[#142370] hover:border-[#142370]'
+                    }`}
+                  >
+                    <Linkedin size={12} />
+                    <span>Nov LinkedIn Newsletter</span>
+                  </button>
                   <button
                     onClick={() => setSuggestModalOpen(true)}
                     className={`text-xs font-sans tracking-widest font-bold uppercase transition-all px-4 py-2.5 border cursor-pointer ${
@@ -1508,131 +1742,6 @@ export default function App() {
         </>
       )}
 
-      {/* SECTION 6 — SUBSCRIBE */}
-      <section 
-        id="subscribe-section" 
-        className={`py-8 sm:py-12 transition-colors duration-300 border-b ${
-          darkMode ? 'bg-[#0E1726] border-white/5' : 'bg-white border-slate-200'
-        }`}
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          
-          <div className={`p-6 sm:p-8 border text-center relative overflow-hidden shadow-xs ${
-            darkMode ? 'bg-[#111C2E] text-white border-brand-gold/30' : 'bg-[#F8FAFC] text-[#0B121E] border-slate-200'
-          }`}>
-            <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center space-y-2.5">
-              <span className="text-brand-gold font-mono text-[10px] font-bold block tracking-widest uppercase px-2 py-0.5 border border-brand-gold/30 bg-brand-gold/5">
-                FORTNIGHTLY BRIEFING
-              </span>
-
-              <h2 className={`font-serif text-xl sm:text-2xl font-bold tracking-tight leading-tight ${
-                darkMode ? 'text-white' : 'text-[#0B121E]'
-              }`}>
-                One Pharma BD Insight Worth Saving
-              </h2>
-              <div className="h-[2px] w-8 bg-brand-gold" />
-              
-              <p className={`font-serif text-xs sm:text-sm leading-relaxed ${
-                darkMode ? 'text-slate-300' : 'text-slate-600'
-              }`}>
-                Every two weeks, receive a concise PharmaSignal briefing on deal structure, partner responsibilities or execution risk—with a practical implication for your next BD decision.
-              </p>
-
-              {/* What subscribers receive / will not receive */}
-              <div className={`w-full max-w-lg my-1 py-2 px-3 border text-left text-xs font-sans space-y-1 ${
-                darkMode ? 'bg-[#0A1A2E]/80 border-[#1E3A55] text-slate-300' : 'bg-white/80 border-slate-200 text-slate-700'
-              }`}>
-                <div className="font-semibold text-[11px] uppercase tracking-wider text-[#C5A059]">Subscribers Receive:</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
-                  <span>• Fortnightly curated briefing</span>
-                  <span>• Rights & deal mechanism breakdowns</span>
-                  <span>• Visual frameworks & decision lenses</span>
-                  <span>• No promotional sponsor content</span>
-                </div>
-              </div>
-
-              <div className="w-full max-w-md pt-2">
-                <AnimatePresence mode="wait">
-                  {!subscribedMessage ? (
-                    <form onSubmit={handleSubscribe} className="space-y-2.5">
-                      <div className="flex flex-col sm:flex-row gap-2">
-                        <input
-                          type="email"
-                          required
-                          value={newsEmail}
-                          disabled={subscribing}
-                          onChange={(e) => setNewsEmail(e.target.value)}
-                          placeholder="Enter your work email"
-                          className={`w-full px-3 py-2 text-xs font-sans border outline-none transition-colors rounded-none ${
-                            darkMode 
-                              ? 'bg-[#061426] border-white/15 text-white placeholder:text-white/40 focus:border-brand-gold' 
-                              : 'bg-white border-slate-300 text-[#0B121E] placeholder:text-slate-400 focus:border-brand-cobalt'
-                          } ${subscribing ? 'opacity-65 cursor-not-allowed' : ''}`}
-                        />
-                        <button
-                          type="submit"
-                          disabled={subscribing}
-                          className={`w-full sm:w-auto px-4 py-2 bg-[#0B121E] hover:bg-brand-cobalt text-white dark:bg-brand-gold dark:text-[#0B121E] dark:hover:bg-brand-gold-hover transition-colors text-xs font-sans tracking-widest font-bold whitespace-nowrap uppercase rounded-none cursor-pointer shadow-xs ${
-                            subscribing ? 'opacity-65 cursor-not-allowed' : ''
-                          }`}
-                        >
-                          {subscribing ? 'Submitting...' : 'Subscribe to Fortnightly Briefing'}
-                        </button>
-                      </div>
-
-                      {subscribeError && (
-                        <div className="text-xs text-red-500 font-sans mt-1 text-center">
-                          {subscribeError}
-                        </div>
-                      )}
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                          Free. No spam. Unsubscribe at any time.
-                        </span>
-                        <button 
-                          type="button" 
-                          onClick={() => setSampleBriefingOpen(true)} 
-                          className="text-[10.5px] font-mono font-bold text-brand-gold hover:underline flex items-center gap-1 cursor-pointer"
-                        >
-                          <FileText size={11} />
-                          <span>Read the Latest Decision Brief →</span>
-                        </button>
-                      </div>
-
-                      <div className="text-[9.5px] font-mono text-slate-500 dark:text-brand-gold/80 font-medium tracking-wide text-center pt-0.5">
-                        Read our{' '}
-                        <button 
-                          type="button" 
-                          onClick={() => openPolicy('privacy')} 
-                          className="underline hover:text-brand-gold cursor-pointer"
-                        >
-                          Privacy Policy
-                        </button>.
-                      </div>
-                    </form>
-                  ) : (
-                    <motion.div 
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="py-3 px-3 border border-brand-gold/30 bg-brand-gold/5 text-center flex flex-col items-center justify-center space-y-1"
-                    >
-                      <div className="flex items-center gap-1.5 text-brand-gold">
-                        <CheckCircle2 size={16} />
-                        <span className="font-serif text-sm font-bold">Subscription Confirmed</span>
-                      </div>
-                      <p className={`font-serif text-xs leading-relaxed ${darkMode ? 'text-white/95' : 'text-slate-700'}`}>
-                        Thank you for subscribing. You will receive the next fortnightly PharmaSignal briefing.
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* SECTION 9 — FOOTER */}
       <footer className={`pt-8 pb-6 border-t relative z-10 ${
         darkMode ? 'bg-[#060B12] text-white border-white/10' : 'bg-[#FBFBFC] text-[#0B121E] border-slate-200'
@@ -1681,6 +1790,12 @@ export default function App() {
                   className="hover:text-brand-cobalt dark:hover:text-brand-gold transition-colors block py-0.5 cursor-pointer"
                 >
                   Deal Signals
+                </button>
+                <button 
+                  onClick={() => navigateToNewsletters('NOV_2026')}
+                  className="hover:text-brand-cobalt dark:hover:text-brand-gold transition-colors block py-0.5 cursor-pointer"
+                >
+                  Newsletters
                 </button>
                 <button 
                   onClick={() => {
@@ -1839,7 +1954,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Executive Briefing Modal */}
+      {/* Executive Briefing & LinkedIn Newsletter Modal */}
       <SampleBriefingModal
         isOpen={sampleBriefingOpen}
         onClose={() => setSampleBriefingOpen(false)}
@@ -1847,6 +1962,10 @@ export default function App() {
         onSelectArticle={(article) => {
           setSampleBriefingOpen(false);
           openArticle(article);
+        }}
+        onOpenCarousel={(article) => {
+          setSampleBriefingOpen(false);
+          setCarouselArticle(article);
         }}
       />
 

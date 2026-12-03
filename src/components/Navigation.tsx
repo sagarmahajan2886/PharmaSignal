@@ -50,6 +50,9 @@ export default function Navigation({
     } else if (tab === 'DEAL SIGNALS') {
       window.history.pushState(null, '', '/deal-signals');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (tab === 'NEWSLETTERS') {
+      window.history.pushState(null, '', '/newsletters');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (tab === 'LENSES') {
       window.history.pushState(null, '', '/lenses');
       const el = document.getElementById('lenses-section');
@@ -74,6 +77,7 @@ export default function Navigation({
   const navTabs: { id: ActiveTab; label: string }[] = [
     { id: 'EXPLAINERS', label: 'Explainers' },
     { id: 'DEAL SIGNALS', label: 'Deal Signals' },
+    { id: 'NEWSLETTERS', label: 'Newsletters' },
     { id: 'LENSES', label: 'Lenses' },
     { id: 'ABOUT', label: 'About' }
   ];
@@ -256,7 +260,7 @@ export default function Navigation({
                 }`}
               >
                 <span className="uppercase">Theme: {darkMode ? "Midnight Dark" : "Modern Light"}</span>
-                {darkMode ? <Sun size={17} className="text-brand-gold animate-pulse" /> : <Moon size={17} className="text-brand-gold" />}
+                {darkMode ? <Sun size={17} className="text-brand-gold" /> : <Moon size={17} className="text-brand-gold" />}
               </button>
 
               <div className="pt-2">
