@@ -41,6 +41,7 @@ import { downloadNewsletterPdf } from './utils/newsletterPdfGenerator';
 // Lazily load secondary pages with retry
 const LensesPage = lazy(() => import('./components/LensesPage'));
 const LinkedInCarouselModal = lazy(() => import('./components/LinkedInCarouselModal'));
+const DealIntelligenceExplorer = lazy(() => import('./components/DealIntelligenceExplorer'));
 
 export type DealCategoryFilter = 
   | 'ALL' 
@@ -160,6 +161,8 @@ export default function App() {
     if (selectedArticle) {
       const prefix = selectedArticle.isDealSignal ? '/deal-signals' : '/explainers';
       window.history.pushState(null, '', `${prefix}/${selectedArticle.id}`);
+    } else if (activeTab === 'DEAL INTELLIGENCE') {
+      window.history.pushState(null, '', '/deal-intelligence');
     } else if (activeTab === 'DEAL SIGNALS') {
       window.history.pushState(null, '', '/deal-signals');
     } else if (activeTab === 'EXPLAINERS') {
@@ -192,7 +195,9 @@ export default function App() {
 
   const closeArticle = () => {
     setSelectedArticle(null);
-    if (activeTab === 'DEAL SIGNALS' || window.location.pathname.startsWith('/deal-signals')) {
+    if (activeTab === 'DEAL INTELLIGENCE' || window.location.pathname.startsWith('/deal-intelligence')) {
+      window.history.pushState(null, '', '/deal-intelligence');
+    } else if (activeTab === 'DEAL SIGNALS' || window.location.pathname.startsWith('/deal-signals')) {
       window.history.pushState(null, '', '/deal-signals');
     } else if (activeTab === 'EXPLAINERS' || window.location.pathname.startsWith('/explainers')) {
       window.history.pushState(null, '', '/explainers');
@@ -213,16 +218,34 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToDealIntelligence = () => {
+    setSelectedArticle(null);
+    setActiveTab('DEAL INTELLIGENCE');
+    window.history.pushState(null, '', '/deal-intelligence');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleHomePdfDownload = () => {
     downloadNewsletterPdf('NOV_2026');
     setHomePdfDownloaded(true);
     setTimeout(() => setHomePdfDownloaded(false), 2400);
   };
 
-  const navigateToLenses = () => {
+  const navigateToLenses = (lensAnchor?: string) => {
     setActiveTab('LENSES');
-    window.history.pushState(null, '', '/lenses');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.pushState(null, '', lensAnchor ? `/lenses#${lensAnchor}` : '/lenses');
+    if (lensAnchor) {
+      setTimeout(() => {
+        const el = document.getElementById(lensAnchor);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   // URL Deep-linking Route Handler (supports pathname, query params ?deal=/?article=/?policy=, and hash)
@@ -307,6 +330,12 @@ export default function App() {
       // 3. Check Standard Path Routing
       if (path === '/about' || path.startsWith('/about')) {
         setActiveTab('ABOUT');
+        setSelectedArticle(null);
+        return;
+      }
+
+      if (path === '/deal-intelligence' || path.startsWith('/deal-intelligence')) {
+        setActiveTab('DEAL INTELLIGENCE');
         setSelectedArticle(null);
         return;
       }
@@ -544,6 +573,22 @@ export default function App() {
             dealSignals={DEAL_SIGNALS_DATA}
           />
         </Suspense>
+      ) : activeTab === 'DEAL INTELLIGENCE' ? (
+        /* Dedicated /deal-intelligence Decision Explorer */
+        <Suspense fallback={<div className="min-h-screen py-16 flex items-center justify-center font-mono text-xs text-brand-gold">Loading Deal Intelligence Explorer...</div>}>
+          <DealIntelligenceExplorer
+            darkMode={darkMode}
+            onOpenArticle={openArticle}
+            onBackToDealSignals={() => {
+              setActiveTab('DEAL SIGNALS');
+              window.history.pushState(null, '', '/deal-signals');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onNavigateToLens={(anchor) => navigateToLenses(anchor)}
+            onSuggestClick={() => setSuggestModalOpen(true)}
+            onSubscribeClick={() => scrollToSection('subscribe-section')}
+          />
+        </Suspense>
       ) : activeTab === 'DEAL SIGNALS' ? (
         /* Dedicated Deal Signals Listing View */
         <section 
@@ -553,21 +598,33 @@ export default function App() {
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-left max-w-3xl mb-8 sm:mb-10 pb-4 border-b border-brand-gold/20">
-              <span className="inline-block text-[10px] font-mono tracking-widest text-brand-gold-antique dark:text-brand-gold uppercase font-bold mb-1">
-                PUBLISHED DEAL ANALYSES · DEAL MECHANISMS
-              </span>
-              <h1 className={`font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-1.5 ${
-                darkMode ? 'text-white' : 'text-[#001B2A]'
-              }`}>
-                Deal Signals
-              </h1>
-              <div className="h-[2px] w-10 bg-brand-gold mb-2.5" />
-              <p className={`font-serif text-xs sm:text-sm leading-relaxed ${
-                darkMode ? 'text-white/85' : 'text-brand-charcoal/85'
-              }`}>
-                A PharmaSignal filter on pharma BD deals, partnerships and licensing activity — focused on what each deal reveals about execution, market access, partner capability and value creation.
-              </p>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10 pb-5 border-b border-brand-gold/20">
+              <div className="text-left max-w-3xl">
+                <span className="inline-block text-[10px] font-mono tracking-widest text-brand-gold-antique dark:text-brand-gold uppercase font-bold mb-1">
+                  PUBLISHED DEAL ANALYSES · DEAL MECHANISMS
+                </span>
+                <h1 className={`font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-1.5 ${
+                  darkMode ? 'text-white' : 'text-[#001B2A]'
+                }`}>
+                  Deal Signals
+                </h1>
+                <div className="h-[2px] w-10 bg-brand-gold mb-2.5" />
+                <p className={`font-serif text-xs sm:text-sm leading-relaxed ${
+                  darkMode ? 'text-white/85' : 'text-brand-charcoal/85'
+                }`}>
+                  A PharmaSignal filter on pharma BD deals, partnerships and licensing activity — focused on what each deal reveals about execution, market access, partner capability and value creation.
+                </p>
+              </div>
+
+              <div className="shrink-0">
+                <button
+                  type="button"
+                  onClick={navigateToDealIntelligence}
+                  className="w-full sm:w-auto min-h-[44px] px-5 py-3 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-sans text-xs tracking-widest font-bold uppercase transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap"
+                >
+                  <span>Explore Deal Intelligence →</span>
+                </button>
+              </div>
             </div>
 
             {/* Grid displaying all published Deal Cards (canonical newest-first) */}
@@ -1734,7 +1791,7 @@ export default function App() {
               {/* Bottom link to full lenses page */}
               <div className="mt-8 text-center">
                 <button
-                  onClick={navigateToLenses}
+                  onClick={() => navigateToLenses()}
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#C5A059] text-xs font-mono font-bold uppercase tracking-widest text-[#C5A059] hover:bg-[#C5A059] hover:text-[#061426] transition-all duration-200 cursor-pointer"
                 >
                   <span>Explore All 6 Decision Lenses</span>
@@ -1972,6 +2029,13 @@ export default function App() {
           setSampleBriefingOpen(false);
           setCarouselArticle(article);
         }}
+      />
+
+      {/* Suggest a Deal Signal Modal */}
+      <SuggestDealModal
+        isOpen={suggestModalOpen}
+        onClose={() => setSuggestModalOpen(false)}
+        darkMode={darkMode}
       />
 
     </div>

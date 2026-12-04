@@ -3,6 +3,51 @@ export interface LinkedExplainer {
   title: string;
 }
 
+export type DecisionLensName =
+  | 'Approval Gap'
+  | 'Execution Deficit'
+  | 'Opportunity Creation'
+  | 'Route-to-Market Friction'
+  | 'Governance Debt'
+  | 'Partner Capability Gap';
+
+export interface DealIntelligencePublic {
+  counterparties: string;
+  companies: string[];
+  assetName: string;
+  assetModalityStage: string;
+  dealType: string;
+  developmentStage: string;
+  territoryPrimary: string;
+  territorySummary: string;
+  disclosedEconomics: {
+    upfront: string;
+    milestones: string;
+    royaltyOrProfitShare: string;
+    totalValueLabel?: string;
+    sortValueUsdMillions: number | null;
+  };
+  rightsTransferred: string;
+  rightsRetained: string;
+  responsibilities: {
+    development: string;
+    regulatory: string;
+    manufacturing: string;
+    commercialization: string;
+  };
+  executionDependency: string;
+  primaryMechanismCategory: string;
+  bdDecisionQuestion: string;
+  relatedLenses: DecisionLensName[];
+  year: number;
+}
+
+export interface DealIntelligenceInternal {
+  editorialConfidence?: 'filing-verified' | 'press-release-verified';
+  privateDiligenceNotes?: string;
+  internalClassificationCode?: string;
+}
+
 export interface Article {
   id: string;
   category: string;
@@ -38,9 +83,20 @@ export interface Article {
   geographicScope?: string;
   principleQuote?: string;
   hideFromHomepage?: boolean;
+  dealIntelligence?: DealIntelligencePublic;
+  internalMetadata?: DealIntelligenceInternal;
 }
 
-export type ActiveTab = 'HOME' | 'EXPLAINERS' | 'DEAL SIGNALS' | 'NEWSLETTERS' | 'LENSES' | 'ABOUT' | 'NEWSLETTER' | '404';
+export type ActiveTab =
+  | 'HOME'
+  | 'EXPLAINERS'
+  | 'DEAL SIGNALS'
+  | 'DEAL INTELLIGENCE'
+  | 'NEWSLETTERS'
+  | 'LENSES'
+  | 'ABOUT'
+  | 'NEWSLETTER'
+  | '404';
 
 export interface NewsletterSubscriber {
   email: string;

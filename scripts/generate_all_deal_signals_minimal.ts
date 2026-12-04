@@ -398,7 +398,63 @@ export async function buildDealHeroSvg(spec: DealGraphicSpec, isLight: boolean):
 }
 
 export const DEAL_SPECS: DealGraphicSpec[] = [
-  // #0 RemeGen + Vor Bio (RC298 Portfolio Amendment)
+  // #0 Formycon + Cristália (FYB206 Latin America)
+  {
+    slug: 'formycon_cristalia',
+    articleId: 'formycon-cristalia-fyb206-latin-america-launch-window',
+    topicTag: 'DEAL SIGNAL · BIOSIMILARS · LATIN AMERICA',
+    dateStr: '30 NOV 2026',
+    headline: 'TERRITORY SECURED. LAUNCH WINDOW STILL GATED.',
+    subtitle: 'Formycon licenses LatAm FYB206 rights to Cristália; approval and IP resolution gate entry.',
+    left: {
+      dark: {
+        roleLabel: 'ORIGINATOR',
+        logo: { file: 'formycon_logo.svg', stage: 'white', maxW: 225, maxH: 48 },
+        fieldLabel: 'INVESTIGATIONAL ASSET',
+        fieldValue: 'FYB206 (Pembrolizumab Biosimilar)',
+        bulletText: 'Upfront, potential milestones & net-sales share',
+        bulletColor: 'green',
+      },
+      light: {
+        roleLabel: 'ORIGINATOR',
+        logo: { file: 'formycon_logo.svg', stage: 'none', maxW: 235, maxH: 52 },
+        fieldLabel: 'INVESTIGATIONAL ASSET',
+        fieldValue: 'FYB206 (Pembrolizumab Biosimilar)',
+        bulletText: 'Upfront, potential milestones & net-sales share',
+        bulletColor: 'green',
+      },
+    },
+    center: {
+      tag: 'COMMERCIALIZATION LICENCE',
+      heroMetric: 'LATAM',
+      heroSub: 'Brazil · Argentina · Chile · Mexico+',
+      detailLabel: 'TWO LAUNCH GATES',
+      detailValue: 'Approval + IP / exclusivity resolution → Launch',
+      accentStatus: 'amber',
+    },
+    right: {
+      dark: {
+        roleLabel: 'COMMERCIAL PARTNER',
+        logo: { file: 'cristalia_rodape.png', stage: 'white', maxW: 215, maxH: 52 },
+        fieldLabel: 'TERRITORY RIGHTS',
+        fieldValue: 'Brazil, AR, CL, MX + LatAm & Carib.',
+        bulletText: 'Parties collaborate on regional submissions',
+        bulletColor: 'gold',
+      },
+      light: {
+        roleLabel: 'COMMERCIAL PARTNER',
+        logo: { file: 'cristalia_rodape.png', stage: 'none', maxW: 225, maxH: 56 },
+        fieldLabel: 'TERRITORY RIGHTS',
+        fieldValue: 'Brazil, AR, CL, MX + LatAm & Carib.',
+        bulletText: 'Parties collaborate on regional submissions',
+        bulletColor: 'gold',
+      },
+    },
+    bottomTag: 'TIMING ARCHITECTURE',
+    bottomText: 'Territorial rights create opportunity; regulatory approval & IP clearance make it executable',
+  },
+
+  // #1 RemeGen + Vor Bio (RC298 Portfolio Amendment)
   {
     slug: 'remegen_vorbio',
     articleId: 'remegen-vor-bio-rc298-portfolio-amendment',

@@ -442,6 +442,155 @@ Read the 2026 Annual Review → ${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trend
 
 Get the PharmaSignal Decision Brief — every two weeks.`
   },
+  'formycon-cristalia-fyb206-latin-america-launch-window': {
+    slide1: {
+      counterparties: {
+        originator: 'FORMYCON',
+        partner: 'CRISTÁLIA',
+        relationshipLabel: 'COMMERCIALIZATION LICENCE',
+        accessLabel: 'BRAZIL · ARGENTINA · CHILE · MEXICO + LATAM/CARIB.',
+        tag: 'DEAL SIGNAL · 30 NOV 2026'
+      },
+      headline: 'Territory can be secured before launch is certain',
+      metrics: [
+        { label: 'ASSET STATUS', val: 'FYB206 (Investigational)' },
+        { label: 'TERRITORY', val: 'LatAm & Caribbean' },
+        { label: 'FINANCIALS', val: 'Amounts Not Disclosed' }
+      ],
+      summary: 'Formycon licensed FYB206 to Cristália across major Latin American markets. Approval and the patent or exclusivity position still govern entry.'
+    },
+    slide2: {
+      title: 'FORMYCON → FYB206 RIGHTS → CRISTÁLIA',
+      subtitle: 'Brazil · Argentina · Chile · Mexico · further regional markets',
+      takeaways: [
+        'Proposed pembrolizumab biosimilar; not approved in any country.',
+        'Two gates to launch: regulatory approval + patent or exclusivity resolution.',
+        'Parties collaborate on regional submissions per local requirements.'
+      ],
+      diagramLabel: 'TERRITORY SECURED · LAUNCH WINDOW STILL GATED'
+    },
+    slide3: {
+      mechanismTitle: 'Rights are not a launch date',
+      mechanismSummary: 'TERRITORY is contracted. APPROVAL remains pending. IP timing is country-specific.',
+      valueHeader: 'DISCLOSED STRUCTURE',
+      valuePoints: [
+        'Cristália receives LatAm & Caribbean FYB206 commercialization rights',
+        'Upfront, potential milestones & net-sales share (amounts undisclosed)',
+        'Joint regional submission prep while Formycon advances FYB206'
+      ],
+      frictionHeader: 'UNDISCLOSED / OPEN GATES',
+      frictionPoints: [
+        'Detailed filing lead, MA ownership and IP-cost split not disclosed',
+        'Supply, launch duties and rights-reversion terms not disclosed',
+        'Brazilian launch follows approval + patent/exclusivity resolution'
+      ],
+      decisionContext: 'Test territorial rights against country-specific regulatory and IP launch gates.'
+    },
+    slide4: {
+      quote: 'Territorial rights create opportunity. Approval and IP clearance make it executable.',
+      checkpoints: [
+        'Country-specific filing, approval & patent or exclusivity timeline?',
+        'Who leads & funds local regulatory work, IP strategy & dossier duties?',
+        'How do milestones, launch duties & reversion change if gates slip?'
+      ],
+      ctaText: 'Read the full Deal Signal.',
+      canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/formycon-cristalia-fyb206-latin-america-launch-window`
+    },
+    linkedInPost: `A signed territory does not create a launch date.
+
+Formycon’s licence of FYB206 to Cristália is useful because the announcement makes that distinction visible.
+
+Cristália receives commercialization rights for the proposed pembrolizumab biosimilar in Brazil, Argentina, Chile, Mexico and further Latin American and Caribbean markets. Formycon receives an upfront payment, potential regulatory and commercial milestones and a share of net sales. Amounts were not disclosed.
+
+The parties will work together on regional submissions. But FYB206 remains investigational, and Brazilian commercialization still depends on regulatory approval and the expiry or resolution of reference-product patents and exclusivities.
+
+PharmaSignal’s read: territorial rights secure the opportunity; regulatory and IP timelines determine when it becomes executable. The practical BD test is whether filing duties, IP decisions, milestones, launch commitments and reversion rights remain aligned when country timelines diverge.
+
+Which date is the business case really built around: signature, approval, or the earliest defensible launch?
+
+Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/formycon-cristalia-fyb206-latin-america-launch-window
+
+#PharmaBD #Licensing #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 30 NOV 2026',
+        headline: 'Territory can be secured before launch is certain',
+        contextLine: 'Formycon licensed FYB206 to Cristália across major Latin American markets. Approval and the patent or exclusivity position still govern entry.',
+        points: [
+          {
+            lead: 'Regional licence scope:',
+            text: 'Cristália receives commercialization rights in Brazil, Argentina, Chile, Mexico and further Latin American and Caribbean markets.'
+          },
+          {
+            lead: 'Disclosed consideration:',
+            text: 'Formycon receives an upfront payment, potential milestones and a share of net sales (amounts not disclosed).'
+          },
+          {
+            lead: 'Two separate launch gates:',
+            text: 'FYB206 remains investigational; Brazilian entry follows approval plus patent or exclusivity expiry or resolution.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal map →'
+      },
+      slide2: {
+        kicker: 'DEAL MAP · FORMYCON → FYB206 RIGHTS → CRISTÁLIA',
+        headlineDark: 'Rights are contracted.',
+        headlineAccent: 'Launch timing is gated.',
+        subhead: 'Proposed pembrolizumab biosimilar across Brazil, Argentina, Chile, Mexico & further regional markets.',
+        section1Tag: 'STRUCTURE',
+        section1Title: 'DISCLOSED TERRITORY, ASSET & CONSIDERATION',
+        metrics: [
+          { stat: 'FYB206', lead: 'Investigational', detail: 'Proposed Keytruda biosimilar; not approved in any country' },
+          { stat: 'LatAm', lead: 'Core Markets', detail: 'Brazil, Argentina, Chile, Mexico + further LatAm/Carib.' },
+          { stat: 'Undisclosed', lead: 'Economics', detail: 'Upfront, potential milestones & share of net sales' }
+        ],
+        section2Label: 'TWO GATES TO LAUNCH',
+        spotlightStat: '2 Gates',
+        spotlightBefore: 'Commercial entry in Brazil requires ',
+        spotlightGold: 'regulatory approval + patent/exclusivity resolution',
+        spotlightAfter: '—separate country-specific workstreams.',
+        proofBullets: [
+          { lead: 'Regulatory prep:', text: 'Parties collaborate on regional submissions per local requirements; lead roles & costs undisclosed.' },
+          { lead: 'Open operating terms:', text: 'MA ownership, IP strategy/costs, supply, launch duties and reversion are not disclosed.' }
+        ],
+        closingDark: 'Territorial rights secure the partner.',
+        closingAccent: 'Approval and IP clearance decide launch.',
+        sourcesNote: 'Source: Formycon press release — Formycon and Cristália partner on FYB206 (30 Nov 2026).'
+      },
+      slide3: {
+        kicker: 'PHARMASIGNAL READ · FORMYCON & CRISTÁLIA',
+        headlineDark: 'Rights are not',
+        headlineAccent: 'a launch date.',
+        valueHeader: 'CONTRACTED TODAY',
+        valuePoints: [
+          'TERRITORY is contracted across key LatAm markets',
+          'Regional submission prep starts before approval',
+          'Economics combine upfront, milestones & sales share'
+        ],
+        riskHeader: 'REMAINS PENDING / UNDISCLOSED',
+        riskPoints: [
+          'APPROVAL remains pending (FYB206 is investigational)',
+          'IP & exclusivity timing is country-specific',
+          'Detailed filing, IP-cost, supply & reversion duties'
+        ],
+        decisionUseCase: 'Test whether milestones, launch commitments and reversion align when approval or IP timelines diverge.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Territorial rights create opportunity. Approval and IP clearance make it executable.',
+        checklistHeader: 'WHAT BD LEADERS MUST ASK',
+        checkpoints: [
+          'What is the country-specific filing, approval and patent or exclusivity timeline?',
+          'Who leads and funds local regulatory work, IP strategy and dossier maintenance?',
+          'How do milestones, launch commitments and reversion change if either gate slips?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/formycon-cristalia-fyb206-latin-america-launch-window`,
+        cadenceLine: 'Subscribe for weekly BD decision intelligence.'
+      }
+    }
+  },
   'remegen-vor-bio-rc298-portfolio-amendment': {
     slide1: {
       counterparties: {

@@ -849,6 +849,123 @@ export const EXPLAINERS_DATA: Article[] = [
 
 export const DEAL_SIGNALS_DATA: Article[] = [
   {
+    id: 'formycon-cristalia-fyb206-latin-america-launch-window',
+    category: 'DEAL SIGNAL',
+    title: 'Formycon Secured the Territory Before the Launch Window Was Certain',
+    shortTitle: 'Formycon Secured the Territory Before the Launch Window Was Certain',
+    subtitle: 'Cristália receives FYB206 commercialization rights across major Latin American markets, but launch still depends on approval and patent or exclusivity resolution.',
+    description: 'The FYB206 Latin America licence shows why territorial rights must be tested against regulatory approval and country-specific patent and exclusivity timelines.',
+    meta: '3 MIN READ · DEC 04, 2026',
+    author: 'PharmaSignal Desk',
+    readTime: '3 min read',
+    date: 'December 4, 2026',
+    featuredSummary: 'Cristália receives regional FYB206 rights while approval and IP resolution still govern market entry.',
+    isDealSignal: true,
+    mechanism: 'Territorial Timing & Gated Launch Architecture (Pre-Approval Commercial Rights Subject to Approval & IP Clearance)',
+    assetClass: 'FYB206 — Investigational Proposed Pembrolizumab Biosimilar (Keytruda)',
+    dealStructure: 'Regional Licence Agreement (Upfront Payment, Potential Regulatory & Commercial Milestones, Share of Net Sales — Exact Amounts Not Disclosed)',
+    geographicScope: 'Brazil, Argentina, Chile, Mexico, and several further Latin American and Caribbean countries',
+    imageUrl: '/images/pharmasignal_formycon_cristalia_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_formycon_cristalia_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_formycon_cristalia_hero_1600x900_light.png',
+    imageAlt: 'Formycon grants Cristália commercialization rights for the FYB206 pembrolizumab biosimilar across Brazil and other Latin American markets; launch remains subject to regulatory approval and patent or exclusivity resolution.',
+    pharmaSignalTake: 'Cristália receives FYB206 commercialization rights in Brazil, Argentina, Chile, Mexico and further Latin American and Caribbean markets.\n\nFormycon receives an upfront payment, potential milestones and net-sales participation, but no amounts are disclosed.\n\nCommercial rights are signed before product approval and before reference-product patent and exclusivity barriers are resolved.',
+    pharmaSignalRead: 'Territory is secured; launch timing is not. Cristália can prepare for multiple markets while Formycon advances FYB206. That may reduce the delay between technical readiness and regional execution. But each country still needs its own credible route through local regulatory requirements and the applicable IP position.\n\nTwo gates must align. Regulatory approval and IP clearance are separate workstreams. Approval does not by itself permit launch if relevant patents or exclusivities remain. Equally, an available IP window has little value without an approvable dossier, timely responses and local regulatory readiness. Clearance in one country does not establish clearance in another.\n\nEconomics should follow the usable window. The disclosed economics combine an upfront payment, potential milestones and net-sales participation. The announcement does not show how milestones respond to delayed approval or IP clearance. For both parties, filing commitments, launch obligations, IP decision rights and reversion provisions will determine whether incentives remain aligned if country timelines diverge.',
+    useThisWhen: 'Deploy when evaluating pre-approval biosimilar or regional commercialization licences where country-specific regulatory readiness and reference-product patent or exclusivity clearance—not signature date—determine the executable launch window.',
+    principleQuote: 'A territorial licence creates an opportunity; regulatory approval and IP clearance determine when that opportunity becomes executable.',
+    sourceNote: 'Formycon press release: Formycon and Cristália partner on FYB206 for Brazil and Latin America (30 November 2026).',
+    sourceOrg: 'Formycon AG & Cristália',
+    sourceTitle: 'Formycon and Cristália partner on Keytruda biosimilar candidate FYB206 for Brazil and Latin America',
+    sourceDate: 'November 30, 2026',
+    sourceUrl: 'https://www.formycon.com/en/blog/press-release/formycon-and-cristalia-partner-on-keytruda-biosimilar-candidate-fyb206-for-brazil-and-latin-america/',
+    sourceLabel: 'Formycon Press Release (30 November 2026)',
+    linkedExplainers: [
+      { id: 'territory-structure', title: 'Territorial Architecture' },
+      { id: 'the-approval-gap', title: 'The Approval Gap' },
+      { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
+    ],
+    tags: ['DEAL SIGNAL', 'BIOSIMILARS', 'LATIN AMERICA', 'FORMYCON', 'CRISTÁLIA', 'FYB206', 'PEMBROLIZUMAB', 'IP CLEARANCE'],
+    dealIntelligence: {
+      counterparties: 'Formycon & Cristália',
+      companies: ['Formycon', 'Cristália'],
+      assetName: 'FYB206 (Proposed Pembrolizumab Biosimilar)',
+      assetModalityStage: 'FYB206 (Proposed Pembrolizumab Biosimilar) · Investigational (Not approved in any country)',
+      dealType: 'Regional Commercialization Licence',
+      developmentStage: 'Biosimilar (Investigational)',
+      territoryPrimary: 'LATAM / Brazil',
+      territorySummary: 'Brazil, Argentina, Chile, Mexico & several further Latin American and Caribbean countries',
+      disclosedEconomics: {
+        upfront: 'Payable (amount not disclosed)',
+        milestones: 'Potential regulatory & commercial milestones (amounts not disclosed)',
+        royaltyOrProfitShare: 'Share of net sales (rate not disclosed)',
+        totalValueLabel: 'Financial amounts not disclosed',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'FYB206 commercialization rights in Brazil, Argentina, Chile, Mexico & several further Latin American and Caribbean countries',
+      rightsRetained: 'Not disclosed outside the licensed regional territory (FYB206 remains Formycon’s proposed biosimilar program)',
+      responsibilities: {
+        development: 'Formycon advances FYB206 (investigational); detailed cost & trial allocation not disclosed',
+        regulatory: 'Parties collaborate to prepare regional submissions per local requirements; lead filing roles, MA ownership & costs not disclosed',
+        manufacturing: 'Not disclosed',
+        commercialization: 'Cristália holds regional commercialization rights; Brazilian entry follows approval and patent/exclusivity expiry or resolution; launch duties & reversion not disclosed'
+      },
+      executionDependency: 'Two separate launch gates in each country: regulatory approval of investigational FYB206 plus expiry or resolution of reference-product (Keytruda) patents and exclusivities.',
+      primaryMechanismCategory: 'Territorial Carve-Out & Execution Split',
+      bdDecisionQuestion: 'What is the country-specific filing, approval and patent or exclusivity timeline—and how do milestones, launch commitments and reversion adjust if either gate slips?',
+      relatedLenses: ['Route-to-Market Friction', 'Approval Gap', 'Execution Deficit'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-12-04',
+      privateDiligenceNotes: 'Formycon press release 30 Nov 2026; exact further countries, exclusivity scope, financial amounts, MA ownership, filing lead, supply & reversion remain undisclosed.'
+    },
+    content: `
+      <h2>PharmaSignal Take</h2>
+      <ul>
+        <li>Cristália receives FYB206 commercialization rights in Brazil, Argentina, Chile, Mexico and further Latin American and Caribbean markets.</li>
+        <li>Formycon receives an upfront payment, potential milestones and net-sales participation, but no amounts are disclosed.</li>
+        <li>Commercial rights are signed before product approval and before reference-product patent and exclusivity barriers are resolved.</li>
+      </ul>
+
+      <h2>Deal Signal</h2>
+      <p>On 30 November 2026, Formycon and Brazil’s Cristália announced a licence agreement for FYB206, Formycon’s proposed pembrolizumab biosimilar to Keytruda.</p>
+      <p>Cristália receives commercialization rights for Brazil, Argentina, Chile, Mexico and several further Latin American and Caribbean countries. The parties said they will work together to prepare regional regulatory submissions according to local requirements.</p>
+      <p>Formycon will receive an upfront payment, potential regulatory and commercial milestone payments and a share of net sales. Financial amounts were not disclosed.</p>
+      <p>FYB206 remains investigational and is not approved in any country. The announcement says commercialization in Brazil would follow regulatory approval and the expiry or resolution of patents and exclusivities protecting the reference product. It does not disclose detailed filing duties, marketing-authorization ownership, supply responsibilities, IP costs, launch obligations or rights-reversion terms.</p>
+
+      <h2>Why It Matters</h2>
+      <p>At first glance, this is a regional expansion deal. The more useful reading is about timing.</p>
+      <p>The licence secures a partner and territory before the product can be sold there. Approval is one gate. The reference product’s patent and exclusivity position is another. Signing the commercial rights now may support earlier preparation, but it does not establish when launch becomes possible.</p>
+
+      <h2>PharmaSignal Read</h2>
+      <p><strong>Territory is secured; launch timing is not.</strong> Cristália can prepare for multiple markets while Formycon advances FYB206. That may reduce the delay between technical readiness and regional execution. But each country still needs its own credible route through local regulatory requirements and the applicable IP position.</p>
+      <p><strong>Two gates must align.</strong> Regulatory approval and IP clearance are separate workstreams. Approval does not by itself permit launch if relevant patents or exclusivities remain. Equally, an available IP window has little value without an approvable dossier, timely responses and local regulatory readiness. Clearance in one country does not establish clearance in another.</p>
+      <p><strong>Economics should follow the usable window.</strong> The disclosed economics combine an upfront payment, potential milestones and net-sales participation. The announcement does not show how milestones respond to delayed approval or IP clearance. For both parties, filing commitments, launch obligations, IP decision rights and reversion provisions will determine whether incentives remain aligned if country timelines diverge.</p>
+
+      <h2>What BD Leaders Should Ask</h2>
+      <ol>
+        <li>What is the country-specific filing, approval and patent or exclusivity timeline—and which assumptions define the earliest credible launch window?</li>
+        <li>Who leads and funds local regulatory work, IP strategy, litigation or settlement decisions, dossier maintenance and post-approval obligations?</li>
+        <li>How do milestones, exclusivity, launch commitments and rights-reversion provisions change if approval or IP clearance is delayed?</li>
+      </ol>
+
+      <h2>PharmaSignal Principle</h2>
+      <blockquote>
+        <p>A territorial licence creates an opportunity; regulatory approval and IP clearance determine when that opportunity becomes executable.</p>
+      </blockquote>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.formycon.com/en/blog/press-release/formycon-and-cristalia-partner-on-keytruda-biosimilar-candidate-fyb206-for-brazil-and-latin-america/" target="_blank" rel="noopener noreferrer">Formycon and Cristália partner on FYB206 for Brazil and Latin America</a> — Formycon, 30 Nov 2026</li>
+      </ul>
+
+      <p class="mt-8 pt-4 border-t border-brand-gold/30 text-xs font-serif italic text-brand-gold">
+        Subscribe to PharmaSignal for one evidence-based pharma deal analysis each week—focused on the decisions behind the announcement.
+      </p>
+    `
+  },
+  {
     id: 'remegen-vor-bio-rc298-portfolio-amendment',
     category: 'DEAL SIGNAL',
     title: 'RemeGen & Vor Bio: ~$56M Ex-China RC298 Amendment Extends Portfolio Economics',
@@ -885,6 +1002,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'biggest-partner-not-always-best-partner', title: 'The Biggest Partner Is Not Always the Best Partner' }
     ],
     tags: ['DEAL SIGNAL', 'REMEGEN', 'VOR BIO', 'RC298', 'TELITACICEPT', 'BAFF/APRIL', 'PORTFOLIO AMENDMENT', 'EX-GREATER CHINA', 'PHASE 1 HANDOFF', 'PRE-FUNDED WARRANTS'],
+    dealIntelligence: {
+      counterparties: 'RemeGen & Vor Bio',
+      companies: ['RemeGen', 'Vor Bio'],
+      assetName: 'RC298 + Telitacicept Portfolio',
+      assetModalityStage: 'RC298 (Dual BAFF/APRIL Inhibitor) + Telitacicept · IND-Enabling (Phase 1 planned in China)',
+      dealType: 'Portfolio Amendment',
+      developmentStage: 'IND-Enabling / Phase 1',
+      territoryPrimary: 'Ex-Greater China',
+      territorySummary: 'Vor Bio: Ex-Greater China (outside mainland China, Hong Kong, Macau, Taiwan); RemeGen: Greater China',
+      disclosedEconomics: {
+        upfront: '~$56M ($10M cash + pre-funded warrants for 2.3M shares valued at ~$46M on 11 Nov 2026)',
+        milestones: 'Up to $300M RC298 dev & commercial milestones ($20M initial clinical dev & tech transfer) + portfolio sales milestones',
+        royaltyOrProfitShare: 'Portfolio-wide net sales royalties (rate not disclosed)',
+        totalValueLabel: '~$56M upfront + up to $300M RC298 milestones',
+        sortValueUsdMillions: 356
+      },
+      rightsTransferred: 'Exclusive ex-Greater China development & commercialization rights (with sublicensing) + non-exclusive worldwide manufacturing for ex-China supply',
+      rightsRetained: 'RemeGen retains Greater China rights (including reciprocal Greater China rights under Vor Bio IP)',
+      responsibilities: {
+        development: 'RemeGen leads preclinical & Phase 1 in China (both contribute); Vor Bio assumes post-Phase 1 ex-Greater China development',
+        regulatory: 'Vor Bio assumes ex-Greater China regulatory responsibility post-Phase 1; China regulatory split not separately detailed',
+        manufacturing: 'Vor Bio holds non-exclusive worldwide manufacturing licence for ex-China territory; Phase 1 tech-transfer milestone defined',
+        commercialization: 'Vor Bio ex-Greater China; RemeGen Greater China'
+      },
+      executionDependency: 'Phase 1 data package, technology transfer, manufacturing readiness, and alignment between standalone RC298 milestones and aggregate portfolio royalty/sales tiers.',
+      primaryMechanismCategory: 'Staged Handoff & Option Structuring',
+      bdDecisionQuestion: 'What objective data and tech-transfer criteria complete the Phase 1 handoff—and how do aggregate portfolio royalties interact with RC298-specific milestones?',
+      relatedLenses: ['Execution Deficit', 'Governance Debt'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'filing-verified',
+      internalClassificationCode: 'PS-DS-2026-11-12',
+      privateDiligenceNotes: 'SEC Form 8-K warrant valuation sensitivity check based on Nov 11 close.'
+    },
     content: `
       <h2>PharmaSignal Take</h2>
       <ul>
@@ -969,6 +1121,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
     ],
     tags: ['DEAL SIGNAL', 'SYNACT PHARMA', 'HIPOLABOR', 'RESOMELAGON', 'DENGUE', 'BRAZIL', 'CO-DEVELOPMENT', '50/50 PROFIT SHARING', 'SHARED ECONOMICS', 'SUPPLY AGREEMENT'],
+    dealIntelligence: {
+      counterparties: 'SynAct Pharma & Hipolabor Farmacêutica',
+      companies: ['SynAct Pharma', 'Hipolabor'],
+      assetName: 'Resomelagon (AP1189)',
+      assetModalityStage: 'Resomelagon (Melanocortin Type 1 & 3 Receptor Agonist) · Clinical Co-Development (Brazil Dengue)',
+      dealType: 'Co-Development & Profit Share',
+      developmentStage: 'Clinical (Phase not disclosed)',
+      territoryPrimary: 'LATAM / Brazil',
+      territorySummary: 'Brazil (dengue only); SynAct retains all other indications and territories',
+      disclosedEconomics: {
+        upfront: 'Not disclosed',
+        milestones: 'Sales milestones linked to $200M cumulative net sales (payout amounts not disclosed)',
+        royaltyOrProfitShare: '50/50 Brazil dengue development cost share & 50/50 potential commercial profit share',
+        totalValueLabel: '50/50 cost & profit share (amounts not disclosed)',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Co-development and commercial licence for resomelagon in dengue within Brazil',
+      rightsRetained: 'SynAct retains full control of resomelagon across all other indications and all other territories',
+      responsibilities: {
+        development: 'Equal 50/50 sharing of development costs toward Brazilian approval (budget/operational lead not disclosed)',
+        regulatory: 'Not disclosed (registration ownership and filing leadership not detailed)',
+        manufacturing: 'Not disclosed / subject to separate supply agreement with Hipolabor if negotiated',
+        commercialization: 'Shared 50/50 Brazil dengue commercial profit model (launch spend & distribution lead not disclosed)'
+      },
+      executionDependency: 'Negotiating the separate manufacturing/packaging supply agreement (transfer price, capacity, quality release) and defining profit-pool accounting.',
+      primaryMechanismCategory: 'Shared Economics & Selective Ownership',
+      bdDecisionQuestion: 'Which costs sit above vs. below the 50/50 profit line, who owns Brazilian registration, and how will a separate supply contract alter realized profit share?',
+      relatedLenses: ['Governance Debt', 'Execution Deficit', 'Partner Capability Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-10-27'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>On 27 October 2026, SynAct Pharma announced that it had entered a strategic co-development and commercialization agreement with Hipolabor Farmacêutica for resomelagon in the treatment of dengue in Brazil.</p>
@@ -1047,6 +1233,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
     ],
     tags: ['DEAL SIGNAL', 'OCUGEN', 'ROOTS PHARMACEUTICAL', 'OCU400', 'GENE THERAPY', 'RETINITIS PIGMENTOSA', 'MENA', 'REGIONAL LICENSING', 'SAFETY DATABASE', 'COMMERCIAL SUPPLY'],
+    dealIntelligence: {
+      counterparties: 'Ocugen & Roots Pharmaceutical',
+      companies: ['Ocugen', 'Roots Pharmaceutical'],
+      assetName: 'OCU400',
+      assetModalityStage: 'OCU400 (Modifier Gene Therapy for Retinitis Pigmentosa) · Investigational Clinical',
+      dealType: 'Exclusive Regional Licence',
+      developmentStage: 'Clinical (Phase not disclosed)',
+      territoryPrimary: 'MENA',
+      territorySummary: 'Designated countries in Middle East & North Africa (MENA); Ocugen retains ex-MENA',
+      disclosedEconomics: {
+        upfront: 'Not separately disclosed (up to $4M combined upfront + dev/regulatory milestones)',
+        milestones: 'Up to $4M (upfront + dev/reg milestones) + up to $255M in sales milestones',
+        royaltyOrProfitShare: '22% royalty on territorial net sales + commercial supply revenue',
+        totalValueLabel: 'Up to $259M + 22% net sales royalty',
+        sortValueUsdMillions: 259
+      },
+      rightsTransferred: 'Exclusive, non-sublicensable licence to develop, register, obtain approval, and commercialize OCU400 in designated MENA countries',
+      rightsRetained: 'Ocugen retains ex-MENA rights, global safety database ownership, and exclusive commercial manufacturing & supply',
+      responsibilities: {
+        development: 'Roots holds commercially reasonable efforts obligation for territorial development',
+        regulatory: 'Roots holds sole control over MENA regulatory submissions and authority communications',
+        manufacturing: 'Ocugen manufactures and supplies commercial product under a related supply agreement',
+        commercialization: 'Roots leads MENA commercialization (exact country schedule not disclosed)'
+      },
+      executionDependency: 'Safety-database and regulatory handoffs between Roots and Ocugen alongside undisclosed supply transfer pricing, capacity commitments, and country list.',
+      primaryMechanismCategory: 'Territorial Carve-Out & Execution Split',
+      bdDecisionQuestion: 'Do supply terms define forecasting, quality release, and disruption remedies strongly enough while Roots runs local MENA filings against Ocugen’s global safety database?',
+      relatedLenses: ['Execution Deficit', 'Route-to-Market Friction', 'Partner Capability Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'filing-verified',
+      internalClassificationCode: 'PS-DS-2026-10-14'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>Ocugen entered an exclusive licence with Kuwait-headquartered Roots Pharmaceutical Company W.L.L. on 13 October 2026 and announced it on 14 October. The agreement covers OCU400, an investigational modifier gene therapy for retinitis pigmentosa, in certain countries in the Middle East and North Africa.</p>
@@ -1124,6 +1344,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
     ],
     tags: ['DEAL SIGNAL', 'BIOHAVEN', 'ONO PHARMACEUTICAL', 'BHV-1300', 'IgG DEGRADER', 'MoDE PLATFORM', 'GRAVES DISEASE', 'AUTOIMMUNE', 'TERRITORIAL CARVE-OUT', 'JAPAN', 'SOUTH KOREA', 'ASEAN'],
+    dealIntelligence: {
+      counterparties: 'Biohaven & Ono Pharmaceutical',
+      companies: ['Biohaven', 'Ono Pharmaceutical'],
+      assetName: 'MoDE™ Pan-IgG Degraders (BHV-1300 / 1310 / 1320)',
+      assetModalityStage: 'MoDE™ Extracellular Pan-IgG Degrader Portfolio (BHV-1300) · Phase 3 (Graves’ disease)',
+      dealType: 'Exclusive Regional Licence',
+      developmentStage: 'Phase 3',
+      territoryPrimary: 'Asia Pacific / Japan',
+      territorySummary: 'Japan, South Korea, Taiwan & ASEAN to Ono; Biohaven retains US, Europe, China & RoW',
+      disclosedEconomics: {
+        upfront: '$80M upfront (+ $20M development milestone within 12 months = $100M near-term)',
+        milestones: '$20M 12-month milestone + additional clinical, regulatory & sales milestones (total cap not disclosed)',
+        royaltyOrProfitShare: '~20% tiered royalties on net sales in Ono’s licensed territories',
+        totalValueLabel: '$100M near-term ($80M upfront) + ~20% royalty',
+        sortValueUsdMillions: 100
+      },
+      rightsTransferred: 'Exclusive rights to develop and commercialize BHV-1300, BHV-1310, and BHV-1320 across Japan, South Korea, Taiwan, and ASEAN',
+      rightsRetained: 'Biohaven retains 100% of development and commercial rights in the US, Europe, China, and Rest of World',
+      responsibilities: {
+        development: 'Ono executes development in licensed East Asia/ASEAN markets; Biohaven leads global Phase 3 ex-Ono territory',
+        regulatory: 'Ono manages PMDA/MFDS and regional filings; Biohaven retains FDA/EMA/China/RoW filings',
+        manufacturing: 'Not disclosed (autoinjector CMC & device supply interface noted as open diligence point)',
+        commercialization: 'Ono commercializes in Japan, South Korea, Taiwan & ASEAN; Biohaven retains US/EU/China/RoW'
+      },
+      executionDependency: 'Bridging regional Japan/Korea clinical data with Biohaven’s global Phase 3 FDA/EMA package, plus autoinjector device CMC supply.',
+      primaryMechanismCategory: 'Territorial Carve-Out & Execution Split',
+      bdDecisionQuestion: 'How will Ono’s regional data interface with Biohaven’s global Phase 3 filings, and who controls autoinjector CMC and follow-on degrader gating?',
+      relatedLenses: ['Route-to-Market Friction', 'Execution Deficit'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-10-09'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>On 8 October 2026, Biohaven Ltd. and Ono Pharmaceutical Co., Ltd. announced a strategic licensing and collaboration agreement covering Biohaven’s proprietary MoDE™ (Molecular Degraders of Extracellular Proteins) pan-IgG degrader portfolio, including lead clinical candidate BHV-1300 and next-generation candidates BHV-1310 and BHV-1320.</p>
@@ -1203,6 +1457,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'the-approval-gap', title: 'The Approval Gap' }
     ],
     tags: ['DEAL SIGNAL', 'HENGRUI PHARMA', 'NOVO NORDISK', 'GLP-1/GIP', 'ORAL PEPTIDE', 'HRS-1596', 'TERRITORIAL LICENSING', 'EX-CHINA', 'CARDIOMETABOLIC'],
+    dealIntelligence: {
+      counterparties: 'Hengrui Pharma & Novo Nordisk',
+      companies: ['Hengrui Pharma', 'Novo Nordisk'],
+      assetName: 'HRS-1596',
+      assetModalityStage: 'Once-Weekly Oral GLP-1/GIP Dual Agonist · Phase 1-Ready (China Ph1 approved)',
+      dealType: 'Ex-China / Global Licence',
+      developmentStage: 'IND-Enabling / Phase 1',
+      territoryPrimary: 'Ex-Greater China',
+      territorySummary: 'Novo: Global ex-Chinese mainland, Hong Kong, Macao & Taiwan; Hengrui retains Greater China',
+      disclosedEconomics: {
+        upfront: '$300M upfront (subject to US antitrust clearance & Q4 2026 closing)',
+        milestones: 'Up to $2.3B contingent development, regulatory & commercial milestones ($2.6B total potential value)',
+        royaltyOrProfitShare: 'Royalties on net sales in Novo’s licensed territory (rate not disclosed)',
+        totalValueLabel: '$300M upfront / up to $2.6B total',
+        sortValueUsdMillions: 2600
+      },
+      rightsTransferred: 'Exclusive rights to develop, manufacture, and commercialize HRS-1596 globally outside Greater China',
+      rightsRetained: 'Hengrui retains Greater China (mainland China, Hong Kong, Macao, Taiwan) with China Phase 1 approval',
+      responsibilities: {
+        development: 'Novo controls ex-Greater China development; Hengrui holds China approval to begin Phase 1',
+        regulatory: 'Novo leads ex-Greater China filings (closing subject to US antitrust clearance); Hengrui leads China filings',
+        manufacturing: 'Novo holds exclusive manufacturing rights in its licensed territory (global CMC standards not disclosed)',
+        commercialization: 'Novo commercializes ex-Greater China; Hengrui retains Greater China'
+      },
+      executionDependency: 'US antitrust clearance prior to closing, plus undisclosed cross-border Phase 1 clinical/safety data sharing and global CMC comparability rules.',
+      primaryMechanismCategory: 'Territorial Carve-Out & Execution Split',
+      bdDecisionQuestion: 'Can Novo utilize Hengrui’s China Phase 1 data, who sets global CMC comparability standards, and what happens if either territory reprioritizes?',
+      relatedLenses: ['Execution Deficit', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-10-02'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>On 29 September 2026, Hengrui Pharma and Novo announced an exclusive licence agreement for HRS-1596, a phase I-ready GLP-1/GIP dual receptor agonist with potential for once-weekly oral dosing.</p>
@@ -1280,6 +1568,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'the-approval-gap', title: 'The Approval Gap' }
     ],
     tags: ['DEAL SIGNAL', 'NOVARTIS', 'BOOMRAY', 'RADIOLIGAND THERAPY', 'RLT', 'PRECLINICAL', 'IN-LICENSING', 'ONCOLOGY', 'DEAL ARCHITECTURE', 'MILESTONES'],
+    dealIntelligence: {
+      counterparties: 'BoomRay Pharmaceuticals & Novartis',
+      companies: ['BoomRay', 'Novartis'],
+      assetName: 'Undisclosed Preclinical RLT Candidate',
+      assetModalityStage: 'Radioligand Therapy (RLT) · Preclinical',
+      dealType: 'Exclusive Global Licence',
+      developmentStage: 'Discovery / Preclinical',
+      territoryPrimary: 'Global / Worldwide',
+      territorySummary: 'Worldwide / Global exclusive rights to Novartis',
+      disclosedEconomics: {
+        upfront: 'Not disclosed',
+        milestones: 'Up to $900M total potential development, regulatory & commercial milestones (incl. undisclosed upfront)',
+        royaltyOrProfitShare: 'Tiered royalties on global net sales (rates not disclosed)',
+        totalValueLabel: 'Up to $900M total (upfront not disclosed)',
+        sortValueUsdMillions: 900
+      },
+      rightsTransferred: 'Exclusive worldwide rights to develop, manufacture, and commercialize the preclinical RLT asset',
+      rightsRetained: 'BoomRay retains milestone and tiered royalty participation; no retained territories disclosed',
+      responsibilities: {
+        development: 'Novartis assumes global clinical development',
+        regulatory: 'Novartis leads worldwide regulatory filings',
+        manufacturing: 'Novartis assumes isotope CMC, cyclotron/hot-lab supply, and global manufacturing',
+        commercialization: 'Novartis holds exclusive worldwide commercial rights'
+      },
+      executionDependency: 'IND-enabling toxicology, perishable radioisotope half-life supply logistics, and diligence/reversion gates if reprioritized.',
+      primaryMechanismCategory: 'Preclinical Risk & Milestone Backloading',
+      bdDecisionQuestion: 'What fraction of the $900M ceiling is committed at signing vs. gated behind clinical POC, and what reversion covenants apply if Novartis deprioritizes?',
+      relatedLenses: ['Execution Deficit', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-09-25'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>On 22 September 2026, BoomRay Pharmaceuticals and Novartis announced an exclusive global licensing agreement for an undisclosed preclinical radioligand therapy (RLT) candidate.</p>
@@ -1366,6 +1688,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'route-to-market-friction', title: 'Route-to-Market Friction' }
     ],
     tags: ['DEAL SIGNAL', 'SHILPA BIOLOGICALS', 'SPIMACO BIO', 'MENA', 'SAUDI ARABIA', 'PD-1', 'BIOSIMILARS', 'LOCALIZATION', 'TECHNOLOGY TRANSFER', 'LICENSING'],
+    dealIntelligence: {
+      counterparties: 'Shilpa Biologicals & SPIMACO Bio',
+      companies: ['Shilpa Biologicals', 'SPIMACO Bio'],
+      assetName: 'PD-1 Inhibitor Biosimilar Portfolio',
+      assetModalityStage: 'PD-1 Inhibitor Biosimilars · Stage Not Disclosed',
+      dealType: 'Regional Licence + Tech Transfer',
+      developmentStage: 'Stage Not Disclosed',
+      territoryPrimary: 'MENA',
+      territorySummary: 'Middle East & North Africa (MENA), with phased technology transfer toward Saudi Arabia local manufacturing',
+      disclosedEconomics: {
+        upfront: 'Payable (amount not disclosed)',
+        milestones: 'Development and commercial milestones (amounts and triggers not disclosed)',
+        royaltyOrProfitShare: 'Product-supply revenue during imported phase; royalties & post-transfer terms not disclosed',
+        totalValueLabel: 'Financial terms not disclosed',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Exclusive MENA licensing and commercialization rights + phased technology transfer for Saudi localization',
+      rightsRetained: 'Shilpa retains IP ownership and exclusive initial development and manufacturing supply',
+      responsibilities: {
+        development: 'Shilpa acts as exclusive developer',
+        regulatory: 'SPIMACO Bio leads MENA regulatory execution and market access',
+        manufacturing: 'Shilpa supplies initially; phased tech transfer planned for Saudi local manufacturing',
+        commercialization: 'SPIMACO Bio leads MENA commercialization'
+      },
+      executionDependency: 'Transition gates from imported supply to validated Saudi biologic production (batch-release authority, facility readiness, post-transfer economics).',
+      primaryMechanismCategory: 'Market Access & Localization',
+      bdDecisionQuestion: 'What objective volume or regulatory triggers start the Saudi tech transfer, and how do supply margins shift once local manufacturing is validated?',
+      relatedLenses: ['Execution Deficit', 'Route-to-Market Friction'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-09-16'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>On 16 September 2026, Shilpa Biologicals and SPIMACO Bio announced a signed exclusive licensing and commercialization agreement covering a portfolio of PD-1 inhibitor biosimilars across the Middle East and North Africa.</p>
@@ -1445,6 +1801,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'route-to-market-friction', title: 'Route-to-Market Friction' }
     ],
     tags: ['DEAL SIGNAL', 'BIOCON', 'BAHIAFARMA', 'BIONOVIS', 'BRAZIL', 'PERTUZUMAB', 'PDP', 'MARKET ACCESS', 'LOCALIZATION', 'PUBLIC HEALTHCARE', 'BIOSIMILARS'],
+    dealIntelligence: {
+      counterparties: 'Biocon, Bahiafarma & Bionovis',
+      companies: ['Biocon', 'Bahiafarma', 'Bionovis'],
+      assetName: 'Pertuzumab',
+      assetModalityStage: 'HER2+ Oncology Biologic (Pertuzumab) · Commercial Public Supply & Phased Localization',
+      dealType: 'Public Tender / PDP Consortium',
+      developmentStage: 'Commercial / Supply',
+      territoryPrimary: 'LATAM / Brazil',
+      territorySummary: 'Brazil (100% allocation under 10-year public PDP programme, ~70% of national demand)',
+      disclosedEconomics: {
+        upfront: 'Not disclosed',
+        milestones: 'Milestone payments payable to Biocon (amounts not disclosed)',
+        royaltyOrProfitShare: 'Share of PDP revenue (percentage split not disclosed)',
+        totalValueLabel: '10-year public PDP (financials not disclosed)',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Tripartite consortium participation with 100% 10-year public PDP allocation and medium/long-term phased local production',
+      rightsRetained: 'Biocon retains global product capability outside the Brazil PDP scope',
+      responsibilities: {
+        development: 'Not disclosed (Biocon contributes pertuzumab biologic capability)',
+        regulatory: 'Not disclosed (registration and tender ownership not detailed in announcement)',
+        manufacturing: 'Phased Brazilian localization over medium-to-long term (exact transfer stages not disclosed)',
+        commercialization: 'Public SUS channel via Bahiafarma/Bionovis PDP allocation (partner split not disclosed)'
+      },
+      executionDependency: 'Defining registration ownership, tender accountability, phased localization triggers, and supply continuity across the 10-year PDP window.',
+      primaryMechanismCategory: 'Market Access & Localization',
+      bdDecisionQuestion: 'Does the consortium lock in actual public procurement volume, and are localization investment, quality release, and supply-continuity duties clearly assigned?',
+      relatedLenses: ['Route-to-Market Friction', 'Execution Deficit'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-09-08'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>On 8 September 2026, Biocon announced a partnership with Bahiafarma, a Brazilian public pharmaceutical laboratory, and Bionovis, a Brazilian biotechnology company, for pertuzumab in Brazil.</p>
@@ -1518,6 +1908,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'the-approval-gap', title: 'The Approval Gap' }
     ],
     tags: ['DEAL SIGNAL', 'HUTCHMED', 'GSK', 'DEAL STRUCTURING', 'TERRITORIAL CARVE-OUT', 'STAGED RESPONSIBILITY', 'ROFN', 'ATTC', 'ONCOLOGY', 'LICENSING'],
+    dealIntelligence: {
+      counterparties: 'HUTCHMED & GSK',
+      companies: ['HUTCHMED', 'GSK'],
+      assetName: 'HMPL-A830 (+ 1-Asset ROFN)',
+      assetModalityStage: 'KRAS-EGFR Antibody-Targeted Therapy Conjugate (ATTC) · Phase 1 Entry',
+      dealType: 'Ex-China / Global Licence',
+      developmentStage: 'IND-Enabling / Phase 1',
+      territoryPrimary: 'Ex-Greater China',
+      territorySummary: 'GSK: Worldwide ex-Mainland China, Hong Kong, Macau & Taiwan; HUTCHMED retains Greater China',
+      disclosedEconomics: {
+        upfront: '$110M upfront',
+        milestones: 'Up to $1.185B in additional milestones (~$1.295B total potential value)',
+        royaltyOrProfitShare: 'Tiered royalties on ex-Greater China net sales (rates not disclosed)',
+        totalValueLabel: '$110M upfront / ~$1.3B total',
+        sortValueUsdMillions: 1295
+      },
+      rightsTransferred: 'Exclusive ex-Greater China development & commercialization rights to HMPL-A830 + ROFN on one earlier ATTC candidate',
+      rightsRetained: 'HUTCHMED retains Mainland China, Hong Kong, Macau & Taiwan rights + broader ATTC platform outside single-asset ROFN',
+      responsibilities: {
+        development: 'HUTCHMED leads global Phase 1; GSK assumes subsequent ex-Greater China development',
+        regulatory: 'HUTCHMED handles initial Phase 1; GSK assumes subsequent ex-Greater China filings',
+        manufacturing: 'Not disclosed',
+        commercialization: 'GSK commercializes ex-Greater China; HUTCHMED retains Greater China'
+      },
+      executionDependency: 'Phase 1 completion handover criteria, global cost allocation, governance between territories, and narrow boundary of the one-asset ROFN.',
+      primaryMechanismCategory: 'Staged Handoff & Option Structuring',
+      bdDecisionQuestion: 'Are Phase 1 completion gates, global cost allocation, and the single-asset ROFN mechanics bounded cleanly enough to prevent platform creep?',
+      relatedLenses: ['Approval Gap', 'Execution Deficit'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-09-03'
+    },
     content: `
       <h2>Deal Signal</h2>
       <p>HUTCHMED granted GSK worldwide development and commercialization rights to HMPL-A830 excluding Mainland China, Hong Kong, Macau and Taiwan. HUTCHMED receives $110 million upfront, up to $1.185 billion in additional milestones and tiered royalties. HUTCHMED leads global Phase I before GSK assumes subsequent ex-Greater-China development and commercialization. GSK also receives a right of first negotiation on one earlier-stage ATTC candidate.</p>
@@ -1572,6 +1996,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'route-to-market-friction', title: 'Route-to-Market Friction' }
     ],
     tags: ['BIOSIMILARS', 'ALVOTECH', 'LOTUS PHARMACEUTICAL', 'SELECTIVE COMMERCIAL OWNERSHIP', 'TERRITORIAL ARCHITECTURE', 'US COMMERCIALIZATION', 'ASIA PACIFIC', 'LICENSING'],
+    dealIntelligence: {
+      counterparties: 'Alvotech & Lotus Pharmaceutical (via Alvogen US)',
+      companies: ['Alvotech', 'Lotus Pharmaceutical'],
+      assetName: 'AVT34 (durvalumab) & AVT87 (emicizumab)',
+      assetModalityStage: 'Biosimilar Biologics (mAb & Bispecific) · Biosimilar Clinical / Pre-BLA',
+      dealType: 'Hybrid Co-Comm & Regional Licence',
+      developmentStage: 'Biosimilar / Late-Stage',
+      territoryPrimary: 'US & Asia Pacific',
+      territorySummary: 'US (semi-exclusive co-commercialization) + 8 Asian markets (South Korea, Taiwan, Thailand, Vietnam, Philippines, Singapore, Hong Kong, Malaysia)',
+      disclosedEconomics: {
+        upfront: 'Not separately disclosed (~$150M combined upfront and milestones)',
+        milestones: '~$150M potential upfront and milestone payments combined',
+        royaltyOrProfitShare: 'Commercial product supply revenues + US co-commercialization economics (split not disclosed)',
+        totalValueLabel: '~$150M upfront & milestones + supply',
+        sortValueUsdMillions: 150
+      },
+      rightsTransferred: 'Semi-exclusive US co-commercialization (via Alvogen) + exclusive commercialization across 8 Asian markets',
+      rightsRetained: 'Alvotech retains direct US co-commercialization rights, global development, US BLA ownership, and exclusive commercial supply',
+      responsibilities: {
+        development: 'Alvotech retains global development for AVT34 and AVT87',
+        regulatory: 'Alvotech holds US BLA responsibility; Lotus handles local regulatory filings across the 8 Asian territories',
+        manufacturing: 'Alvotech retains exclusive commercial manufacturing supply for US and Asia',
+        commercialization: 'Shared US co-commercialization (Alvotech + Alvogen); Lotus exclusive in 8 Asian markets'
+      },
+      executionDependency: 'Governing the US Alvotech–Alvogen co-commercialization interface alongside FDA BLA comparability timelines and 8 Asian tenders.',
+      primaryMechanismCategory: 'Shared Economics & Selective Ownership',
+      bdDecisionQuestion: 'In which markets does partner infrastructure justify delegating downstream economics—and how will US co-commercialization split accounts and margins?',
+      relatedLenses: ['Partner Capability Gap', 'Route-to-Market Friction'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-21'
+    },
     content: `
       <h2>Deal signal</h2>
       <p>On 21 August 2026, Alvotech and Lotus Pharmaceutical entered into a licensing and commercialization agreement covering two proposed biosimilar candidates:</p>
@@ -1684,6 +2142,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'partner-capability-gap', title: 'Partner Capability Gap' }
     ],
     tags: ['CHINA', 'NEWCO', 'OUT-LICENSING', 'IMMUNOLOGY', 'OPPORTUNITY CREATION', 'VENTURE CAPITAL', 'COMMERCIALIZATION RIGHTS', 'GOVERNANCE'],
+    dealIntelligence: {
+      counterparties: 'Haisco Pharmaceutical & Sentivera (PHP / ARCH Newco)',
+      companies: ['Haisco', 'Sentivera'],
+      assetName: 'Preclinical Type-2 Immunology Small Molecule',
+      assetModalityStage: 'Small Molecule (Type-2 Inflammatory Disease) · Preclinical',
+      dealType: 'Newco Formation',
+      developmentStage: 'Discovery / Preclinical',
+      territoryPrimary: 'Ex-Greater China',
+      territorySummary: 'Sentivera: Global ex-Greater China; Haisco retains Greater China',
+      disclosedEconomics: {
+        upfront: '~$75.89M upfront payment and equity consideration (cash vs. equity split not separately disclosed)',
+        milestones: 'Up to $1.46B in potential milestone payments',
+        royaltyOrProfitShare: 'Tiered royalties + equity participation in Sentivera (rates/stake % not disclosed)',
+        totalValueLabel: '~$75.9M upfront/equity + up to $1.46B milestones',
+        sortValueUsdMillions: 1536
+      },
+      rightsTransferred: 'Exclusive ex-Greater China rights to develop, manufacture, and commercialize',
+      rightsRetained: 'Haisco retains Greater China rights plus equity participation in Sentivera',
+      responsibilities: {
+        development: 'Sentivera acts as dedicated global development vehicle ex-Greater China; Haisco retains Greater China',
+        regulatory: 'Sentivera ex-Greater China; Haisco Greater China (cross-border alignment not disclosed)',
+        manufacturing: 'Sentivera holds ex-Greater China manufacturing rights',
+        commercialization: 'Sentivera ex-Greater China (or future sublicensing); Haisco Greater China'
+      },
+      executionDependency: 'Standing up Sentivera’s executive leadership and IND velocity while managing multi-party governance debt across originator, Newco, and VC sponsors.',
+      primaryMechanismCategory: 'Opportunity Creation & Newco',
+      bdDecisionQuestion: 'Will Sentivera build genuine standalone clinical/CMC execution capacity ex-China, and how are cross-border data and sublicensing rights governed?',
+      relatedLenses: ['Opportunity Creation', 'Governance Debt', 'Partner Capability Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-25'
+    },
     content: `
       <h2>Deal signal</h2>
       <p>China’s Haisco Pharmaceutical granted newly formed US biotech Sentivera exclusive rights outside Greater China to develop, manufacture, and commercialize a preclinical asset targeting type-2 inflammatory disease.</p>
@@ -1793,6 +2285,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'opportunity-creation-processing', title: 'Opportunity Creation vs Opportunity Processing' }
     ],
     tags: ['DEAL SIGNAL', 'RNAI THERAPEUTICS', 'ROCHE', 'ALNYLAM', 'OPTION TRIGGER', 'CARDIOVASCULAR'],
+    dealIntelligence: {
+      counterparties: 'Alnylam Pharmaceuticals & Roche',
+      companies: ['Alnylam', 'Roche'],
+      assetName: 'Zilebesiran',
+      assetModalityStage: 'AGT-Targeting RNAi / siRNA (Hypertension) · Post-Phase 2b / Phase 3 Ready',
+      dealType: 'Option Exercise / Profit Share',
+      developmentStage: 'Phase 2 / Phase 3',
+      territoryPrimary: 'Global + US Co-Comm',
+      territorySummary: 'Roche: Exclusive ex-US commercialization; US: 50/50 profit-and-loss share & co-commercialization',
+      disclosedEconomics: {
+        upfront: '$310M development milestone on Phase 2b KARDIA-2 option exercise (initial alliance upfront not separately itemized)',
+        milestones: '$310M option trigger within broader $2.8B cardiovascular alliance framework',
+        royaltyOrProfitShare: '50/50 US profit-and-loss share; ex-US royalties not disclosed in signal',
+        totalValueLabel: '$310M option trigger ($2.8B alliance)',
+        sortValueUsdMillions: 2800
+      },
+      rightsTransferred: 'Roche receives exclusive ex-US commercialization rights and 50% US profit-and-loss co-commercialization participation',
+      rightsRetained: 'Alnylam retains US clinical development leadership and 50% US co-commercialization / profit share',
+      responsibilities: {
+        development: 'Alnylam leads US clinical development; Roche funds substantial portions of global cardiovascular outcome trials',
+        regulatory: 'Coordinated regulatory execution across FDA, EMA, and PMDA (exact split not detailed)',
+        manufacturing: 'Not disclosed',
+        commercialization: 'Roche exclusive ex-US; Alnylam & Roche 50/50 US co-commercialization'
+      },
+      executionDependency: 'Executing global Phase 3 cardiovascular outcome trials and governing US joint commercial committees across pricing, payers, and field force.',
+      primaryMechanismCategory: 'Staged Handoff & Option Structuring',
+      bdDecisionQuestion: 'How do joint commercial committees prevent governance deadlock across US 50/50 co-detailing, payer contracting, and Phase 3 CVOT execution?',
+      relatedLenses: ['Approval Gap', 'Governance Debt', 'Opportunity Creation'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-28'
+    },
     content: `
       <h2>DEAL SIGNAL</h2>
       <p>On August 28, 2026, <strong>Roche</strong> exercised its formal expansion option in its global alliance with <strong>Alnylam Pharmaceuticals</strong> for <strong>zilebesiran</strong>, an investigational RNAi therapeutic targeting angiotensinogen (AGT) for hypertension and high cardiovascular disease risk.</p>
@@ -1861,6 +2387,40 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
     ],
     tags: ['DEAL SIGNAL', 'OPPORTUNITY CREATION', 'RNA THERAPEUTICS', 'EMS GROUP', 'MIRECULE', 'RIO BIOFARMA', 'EQUITY INVESTMENT', 'GOVERNANCE DEBT', 'PEPTIDE DELIVERY'],
+    dealIntelligence: {
+      counterparties: 'miRecule & EMS Group (Rio Biofarma Brasil)',
+      companies: ['miRecule', 'EMS Group / Rio Biofarma'],
+      assetName: '3-Target Peptide-Conjugated RNA Platform',
+      assetModalityStage: 'Peptide-Mediated Extra-Hepatic RNA Therapeutics · Discovery / Preclinical',
+      dealType: 'Upstream Co-Development',
+      developmentStage: 'Discovery / Preclinical',
+      territoryPrimary: 'Global + Brazil Mfg',
+      territorySummary: 'Global co-development rights across up to 3 targets with Brazilian manufacturing',
+      disclosedEconomics: {
+        upfront: 'Direct equity investment by Rio Biofarma in miRecule (dollar amount not disclosed)',
+        milestones: 'Not disclosed',
+        royaltyOrProfitShare: 'Co-ownership of resulting delivery technology (economic split not disclosed)',
+        totalValueLabel: 'Equity investment + co-owned IP (amounts not disclosed)',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Co-ownership of jointly created peptide-RNA delivery technology, Brazilian manufacturing role, and potential global co-development rights',
+      rightsRetained: 'miRecule retains NAVIgGator platform outside joint collaboration scope',
+      responsibilities: {
+        development: 'Joint upstream research collaboration across up to 3 RNA targets',
+        regulatory: 'Not disclosed',
+        manufacturing: 'Rio Biofarma (EMS Group) will manufacture products in Brazil',
+        commercialization: 'Potential global co-development structure (territorial split not disclosed)'
+      },
+      executionDependency: 'Defining joint IP boundaries, patent filing authority, target selection gates, and sublicensing governance across co-owned platform IP.',
+      primaryMechanismCategory: 'Opportunity Creation & Newco',
+      bdDecisionQuestion: 'When does a partner’s enabling delivery or CMC capability merit upstream co-ownership and equity—and how do you prevent governance debt on joint IP?',
+      relatedLenses: ['Opportunity Creation', 'Governance Debt', 'Execution Deficit'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-04'
+    },
     sourceNote: 'The principal source was the transaction-specific announcement, miRecule Announces Strategic Collaboration with EMS Group Company Rio Biopharma to Advance Targeted Delivery of RNA Therapeutics, published July 31, 2026 through Pharma Focus Europe as a Business Wire-sourced release.',
     sourceOrg: 'miRecule & EMS Group (Rio Biofarma)',
     sourceTitle: 'miRecule Announces Strategic Collaboration with EMS Group Company Rio Biopharma to Advance Targeted Delivery of RNA Therapeutics',
@@ -1949,7 +2509,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
       { id: 'the-approval-gap', title: 'The Approval Gap' }
     ],
-    tags: ['Japan', 'FcRn', 'Territorial Licensing', 'Local Development', 'Partner Capability', 'Commercialization Rights', 'Execution Deficit']
+    tags: ['Japan', 'FcRn', 'Territorial Licensing', 'Local Development', 'Partner Capability', 'Commercialization Rights', 'Execution Deficit'],
+    dealIntelligence: {
+      counterparties: 'Kaigene & Taisho Pharmaceutical',
+      companies: ['Kaigene', 'Taisho Pharmaceutical'],
+      assetName: 'KG006',
+      assetModalityStage: 'Next-Generation FcRn Inhibitor (Autoimmune) · Clinical (Phase not disclosed)',
+      dealType: 'Exclusive Regional Licence',
+      developmentStage: 'Clinical (Phase not disclosed)',
+      territoryPrimary: 'Asia Pacific / Japan',
+      territorySummary: 'Japan only; Kaigene retains all rights outside Japan',
+      disclosedEconomics: {
+        upfront: '$5M upfront',
+        milestones: 'Development, regulatory, and commercial milestones (amounts not disclosed)',
+        royaltyOrProfitShare: 'Tiered royalties (rates not disclosed)',
+        totalValueLabel: '$5M upfront + undisclosed milestones/royalties',
+        sortValueUsdMillions: 5
+      },
+      rightsTransferred: 'Exclusive rights to clinically develop, register, and commercialize KG006 in Japan',
+      rightsRetained: 'Kaigene retains all development and commercial rights outside Japan',
+      responsibilities: {
+        development: 'Taisho assumes Japan clinical development',
+        regulatory: 'Taisho leads Japan registration and PMDA engagement',
+        manufacturing: 'Not disclosed',
+        commercialization: 'Taisho leads Japan commercialization'
+      },
+      executionDependency: 'Whether Japan requires local bridging studies vs. global data acceptance, and centralized vs. local CMC supply alignment.',
+      primaryMechanismCategory: 'Territorial Carve-Out & Execution Split',
+      bdDecisionQuestion: 'Does Japan’s regulatory and reimbursement complexity justify trading local upside for Taisho’s local execution—and how will clinical and CMC strategy coordinate?',
+      relatedLenses: ['Execution Deficit', 'Partner Capability Gap', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-18'
+    }
   },
   {
     id: 'merck-alimatravir-market-access',
@@ -2008,7 +2602,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
       { id: 'opportunity-creation-processing', title: 'Opportunity Creation vs Opportunity Processing' }
     ],
-    tags: ['HIV', 'VOLUNTARY LICENSING', 'MARKET ACCESS', 'INDIA', 'AFRICA', 'LOCAL MANUFACTURING', 'EXECUTION READINESS', 'APPROVAL-TO-AVAILABILITY GAP', 'EXECUTION DEFICIT', 'OPPORTUNITY CREATION']
+    tags: ['HIV', 'VOLUNTARY LICENSING', 'MARKET ACCESS', 'INDIA', 'AFRICA', 'LOCAL MANUFACTURING', 'EXECUTION READINESS', 'APPROVAL-TO-AVAILABILITY GAP', 'EXECUTION DEFICIT', 'OPPORTUNITY CREATION'],
+    dealIntelligence: {
+      counterparties: 'Merck (MSD) & 7 LMIC Generic Partners (Aurobindo, Cipla, Emcure, Viatris, Aspen, QCI, UCL Kenya)',
+      companies: ['Merck / MSD', '7 LMIC Generic Partners'],
+      assetName: 'Alimatravir',
+      assetModalityStage: 'Once-Monthly Oral HIV Prevention Protease Inhibitor · Phase 3',
+      dealType: 'Voluntary Licensing',
+      developmentStage: 'Phase 3',
+      territoryPrimary: 'LMICs (129 Countries)',
+      territorySummary: '129 low- and middle-income countries (public and private sector supply)',
+      disclosedEconomics: {
+        upfront: 'Not disclosed (royalty-free voluntary licences)',
+        milestones: 'Not disclosed',
+        royaltyOrProfitShare: 'Royalty-free across 129 LMICs',
+        totalValueLabel: 'Royalty-free 129-LMIC access',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Seven non-exclusive, royalty-free voluntary licences to develop, register, manufacture, and supply generic alimatravir in 129 LMICs',
+      rightsRetained: 'Merck retains high-income markets and Phase 3 clinical programme ownership',
+      responsibilities: {
+        development: 'Merck completes Phase 3; licensees initiate pre-approval generic development readiness',
+        regulatory: 'Seven generic licensees manage local LMIC registrations and reliance pathways',
+        manufacturing: 'Licensees scale local/regional production; Merck plans interim product supply during ramp-up',
+        commercialization: 'Seven licensees supply LMIC public and private sectors post-approval'
+      },
+      executionDependency: 'Whether Indian and African licensees achieve parallel regulatory/CMC readiness during Phase 3 and whether Merck’s interim supply avoids launch gaps.',
+      primaryMechanismCategory: 'Market Access & Localization',
+      bdDecisionQuestion: 'Can running generic tech transfer, registration prep, and interim originator supply in parallel with Phase 3 eliminate post-approval LMIC access lag?',
+      relatedLenses: ['Route-to-Market Friction', 'Execution Deficit', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-12'
+    }
   },
   {
     id: 'innovent-spero-ex-china-execution-transfer',
@@ -2062,7 +2690,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     sourceTitle: 'Spero Therapeutics and Innovent Biologics Announce Exclusive Global License Agreement for SP001 / IBI355 Outside Greater China',
     sourceDate: 'July 14, 2026',
     sourceUrl: 'https://investors.sperotherapeutics.com/news-releases',
-    sourceLabel: 'Spero Therapeutics Press Release, July 14, 2026'
+    sourceLabel: 'Spero Therapeutics Press Release, July 14, 2026',
+    dealIntelligence: {
+      counterparties: 'Innovent Biologics & Spero Therapeutics',
+      companies: ['Innovent', 'Spero Therapeutics'],
+      assetName: 'SP001 (IBI355)',
+      assetModalityStage: 'Targeted Biologic (IgG4-RD / Sjögren’s) · Clinical (Phase not disclosed)',
+      dealType: 'Ex-China / Global Licence',
+      developmentStage: 'Clinical (Phase not disclosed)',
+      territoryPrimary: 'Ex-Greater China',
+      territorySummary: 'Spero: Worldwide ex-Greater China; Innovent retains Mainland China, Hong Kong, Macau & Taiwan',
+      disclosedEconomics: {
+        upfront: 'Payable (amount not disclosed)',
+        milestones: 'Stated potential deal value of ~$1.1B (upfront vs. milestone split not disclosed)',
+        royaltyOrProfitShare: 'Tiered royalties (rates not disclosed)',
+        totalValueLabel: 'Up to ~$1.1B total (upfront not disclosed)',
+        sortValueUsdMillions: 1100
+      },
+      rightsTransferred: 'Exclusive worldwide rights outside Greater China to research, develop, manufacture, and commercialize SP001 / IBI355',
+      rightsRetained: 'Innovent retains Greater China (Mainland China, Hong Kong, Macau, Taiwan) and parallel China development in Sjögren’s',
+      responsibilities: {
+        development: 'Spero advances SP001 ex-China (initially IgG4-RD); Innovent studies China Sjögren’s',
+        regulatory: 'Spero ex-Greater China; Innovent Greater China (data exchange rules not disclosed)',
+        manufacturing: 'Spero holds ex-Greater China manufacturing rights (supply transition not disclosed)',
+        commercialization: 'Spero ex-Greater China; Innovent Greater China'
+      },
+      executionDependency: 'Transferring assay history, manufacturing methods, and cross-border safety data across parallel indication strategies (IgG4-RD vs. Sjögren’s).',
+      primaryMechanismCategory: 'Territorial Carve-Out & Execution Split',
+      bdDecisionQuestion: 'When two partners run divergent lead indications across a Greater China boundary, how are assay transfer, CMC comparability, and shared safety data governed?',
+      relatedLenses: ['Execution Deficit', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-07-14'
+    }
   },
   {
     id: 'gsk-capability-led-opportunity-creation',
@@ -2109,7 +2771,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
     linkedExplainers: [
       { id: 'opportunity-creation-processing', title: 'Opportunity Creation vs Opportunity Processing' }
     ],
-    tags: ['DEAL SIGNAL', 'GSK', 'RELATION THERAPEUTICS', 'CAPABILITY-LED OPPORTUNITY CREATION', 'AI DRUG DISCOVERY', 'UPSTREAM BD']
+    tags: ['DEAL SIGNAL', 'GSK', 'RELATION THERAPEUTICS', 'CAPABILITY-LED OPPORTUNITY CREATION', 'AI DRUG DISCOVERY', 'UPSTREAM BD'],
+    dealIntelligence: {
+      counterparties: 'GSK & Relation Therapeutics',
+      companies: ['GSK', 'Relation Therapeutics'],
+      assetName: 'MORGAN Single-Cell AI Target Discovery',
+      assetModalityStage: 'Genomic AI / Single-Cell Perturbation Platform (Fibrosis & OA) · Discovery',
+      dealType: 'Upstream Discovery Alliance',
+      developmentStage: 'Discovery / Preclinical',
+      territoryPrimary: 'Global / Worldwide',
+      territorySummary: 'Global target discovery collaboration in fibrotic diseases and osteoarthritis',
+      disclosedEconomics: {
+        upfront: 'Not separately disclosed',
+        milestones: 'Research collaboration worth up to $110M (upfront/milestone split not disclosed)',
+        royaltyOrProfitShare: 'Not disclosed',
+        totalValueLabel: 'Up to $110M research alliance',
+        sortValueUsdMillions: 110
+      },
+      rightsTransferred: 'Expanded research collaboration generating human-cell perturbation datasets to identify fibrosis & OA drug targets',
+      rightsRetained: 'Target ownership, option triggers, and downstream decision governance terms not publicly disclosed',
+      responsibilities: {
+        development: 'Relation generates single-cell datasets & runs MORGAN AI target discovery; downstream clinical dev not disclosed',
+        regulatory: 'Not disclosed',
+        manufacturing: 'Not disclosed',
+        commercialization: 'Not disclosed'
+      },
+      executionDependency: 'Handoff from proprietary discovery dataset/target identification into formal target ownership, option exercise, and development governance.',
+      primaryMechanismCategory: 'Opportunity Creation & Newco',
+      bdDecisionQuestion: 'Who controls target ownership, option triggers, and development rights at the exact moment upstream biological evidence becomes a prosecutable asset?',
+      relatedLenses: ['Opportunity Creation', 'Governance Debt'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-07-30'
+    }
   },
   {
     id: 'sk-biopharm-biohaven-epilepsy-platform',
@@ -2156,7 +2852,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'opportunity-creation-processing', title: 'Opportunity Creation vs Opportunity Processing' },
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' }
     ],
-    tags: ['DEAL SIGNAL', 'SK BIOPHARM', 'BIOHAVEN', 'EPILEPSY', 'COMMERCIAL INFRASTRUCTURE', 'WORLDWIDE RIGHTS', 'KV7']
+    tags: ['DEAL SIGNAL', 'SK BIOPHARM', 'BIOHAVEN', 'EPILEPSY', 'COMMERCIAL INFRASTRUCTURE', 'WORLDWIDE RIGHTS', 'KV7'],
+    dealIntelligence: {
+      counterparties: 'Biohaven & SK Biopharmaceuticals',
+      companies: ['Biohaven', 'SK Biopharm'],
+      assetName: 'Kv7 Ion-Channel Platform (Opakalim / BHV-7000)',
+      assetModalityStage: 'Kv7 Ion-Channel Platform (Epilepsy) · Phase 2/3 (ahead of RISE3 readout)',
+      dealType: 'Worldwide Platform Licence',
+      developmentStage: 'Phase 2 / Phase 3',
+      territoryPrimary: 'Global / Worldwide',
+      territorySummary: 'Exclusive worldwide global rights to SK Biopharmaceuticals',
+      disclosedEconomics: {
+        upfront: '$350M at closing + $50M in 2027 ($400M near-term)',
+        milestones: 'Up to $795M total potential platform payments (incl. $400M near-term)',
+        royaltyOrProfitShare: 'Tiered royalties on net sales (rates not disclosed)',
+        totalValueLabel: '$400M near-term / up to $795M total',
+        sortValueUsdMillions: 795
+      },
+      rightsTransferred: 'Exclusive worldwide license to Biohaven’s Kv7 ion-channel platform led by opakalim (BHV-7000)',
+      rightsRetained: 'Biohaven retains milestone and tiered royalty participation; global operating control moves to SK',
+      responsibilities: {
+        development: 'SK Biopharmaceuticals assumes future programme development costs and execution',
+        regulatory: 'SK Biopharmaceuticals (worldwide licensee; agency filing details not separately itemized)',
+        manufacturing: 'Not disclosed',
+        commercialization: 'SK Biopharmaceuticals leverages its existing XCOPRI commercial epilepsy infrastructure worldwide'
+      },
+      executionDependency: 'Pivotal RISE3 Phase 2/3 readout (H2 2026) and integrating a second epilepsy mechanism into SK’s established specialist commercial engine.',
+      primaryMechanismCategory: 'Manufacturing & Commercial Scale',
+      bdDecisionQuestion: 'Does SK’s existing XCOPRI epilepsy salesforce de-risk global commercialization enough to justify $400M near-term capital ahead of RISE3 readout?',
+      relatedLenses: ['Opportunity Creation', 'Execution Deficit'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-26'
+    }
   },
   {
     id: 'aurigene-dr-reddys-tech-transfer-architecture',
@@ -2203,7 +2933,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
       { id: 'the-approval-gap', title: 'The Approval Gap' }
     ],
-    tags: ['DEAL SIGNAL', 'DR REDDYS', 'AURIGENE', 'TECH TRANSFER', 'MANUFACTURING ARCHITECTURE', 'STERILE INJECTABLES', 'PORTFOLIO RESTRUCTURING']
+    tags: ['DEAL SIGNAL', 'DR REDDYS', 'AURIGENE', 'TECH TRANSFER', 'MANUFACTURING ARCHITECTURE', 'STERILE INJECTABLES', 'PORTFOLIO RESTRUCTURING'],
+    dealIntelligence: {
+      counterparties: 'Aurigene (Dr. Reddy’s) & Undisclosed Global Pharma',
+      companies: ['Aurigene / Dr. Reddy’s', 'Undisclosed Global Pharma'],
+      assetName: '20+ Commercial Products (Sterile Injectables, Biologics & Topicals)',
+      assetModalityStage: 'Complex Injectables, Biologics & Topicals (20+ SKUs) · Commercial Supply / Site Transfer',
+      dealType: 'Tech Transfer & CDMO Supply',
+      developmentStage: 'Commercial / Supply',
+      territoryPrimary: 'Global / Multi-Region',
+      territorySummary: 'US, Europe, Canada, and Emerging Markets',
+      disclosedEconomics: {
+        upfront: 'Not disclosed',
+        milestones: 'Not disclosed',
+        royaltyOrProfitShare: 'Long-term commercial supply revenue expected from 2028 (~18M peak annual units; contract value not disclosed)',
+        totalValueLabel: 'Financial terms not disclosed (~18M units/yr peak)',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Multi-year tech transfer, process development, analytical validation, and commercial supply for 20+ products',
+      rightsRetained: 'Undisclosed global pharma partner retains brand and commercial ownership',
+      responsibilities: {
+        development: 'Aurigene leads process development, scale-up, and analytical validation for site transfers',
+        regulatory: 'Multi-jurisdiction regulatory validation support across US, EU, Canada & emerging markets',
+        manufacturing: 'Aurigene assumes long-term commercial supply (~18M peak annual units after 2–3 year transfer)',
+        commercialization: 'Undisclosed global pharma partner (commercial terms not disclosed)'
+      },
+      executionDependency: 'Executing 2–3 year multi-site technical transfers across 20+ sterile injectable and biologic SKUs before 2028 commercial revenue launch.',
+      primaryMechanismCategory: 'Manufacturing & Commercial Scale',
+      bdDecisionQuestion: 'How do multi-year site transfers, analytical validation, and regulatory inspections create durable switching costs across mature injectable portfolios?',
+      relatedLenses: ['Execution Deficit', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-15'
+    }
   },
   {
     id: 'bms-terminates-cellares-manufacturing-scale-deficit',
@@ -2250,7 +3014,41 @@ export const DEAL_SIGNALS_DATA: Article[] = [
       { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
       { id: 'the-approval-gap', title: 'The Approval Gap' }
     ],
-    tags: ['DEAL SIGNAL', 'BMS', 'CELLARES', 'CAR-T', 'MANUFACTURING SCALE', 'EXECUTION DEFICIT', 'DEAL TERMINATION', 'BREYANZI']
+    tags: ['DEAL SIGNAL', 'BMS', 'CELLARES', 'CAR-T', 'MANUFACTURING SCALE', 'EXECUTION DEFICIT', 'DEAL TERMINATION', 'BREYANZI'],
+    dealIntelligence: {
+      counterparties: 'Bristol Myers Squibb & Cellares',
+      companies: ['BMS', 'Cellares'],
+      assetName: 'Breyanzi (Automated Cell Shuttle Platform)',
+      assetModalityStage: 'Autologous CAR-T Cell Therapy · Commercial Manufacturing',
+      dealType: 'Alliance Termination',
+      developmentStage: 'Commercial / Supply',
+      territoryPrimary: 'Global / Worldwide',
+      territorySummary: 'Global commercial manufacturing supply evaluation (terminated)',
+      disclosedEconomics: {
+        upfront: 'Not disclosed',
+        milestones: 'Original manufacturing alliance valued at up to $380M (terminated; break/wind-down fees not disclosed)',
+        royaltyOrProfitShare: 'Not disclosed / Terminated',
+        totalValueLabel: '$380M alliance terminated',
+        sortValueUsdMillions: 380
+      },
+      rightsTransferred: 'Original collaboration evaluated Cellares’ automated Cell Shuttle for commercial Breyanzi manufacturing (now terminated)',
+      rightsRetained: 'BMS retains full Breyanzi manufacturing control and terminates platform collaboration',
+      responsibilities: {
+        development: 'Platform evaluation terminated after BMS concluded commercial-scale requirements were unmet',
+        regulatory: 'Not disclosed',
+        manufacturing: 'BMS concluded automated platform failed commercial-scale throughput, reliability, and operating standards',
+        commercialization: 'BMS retains Breyanzi commercialization'
+      },
+      executionDependency: 'Bridging clinical-grade GMP demonstration to continuous, cost-effective, high-throughput commercial autologous CAR-T batch supply.',
+      primaryMechanismCategory: 'Manufacturing & Commercial Scale',
+      bdDecisionQuestion: 'Did CMC diligence stress-test commercial-dose throughput, failure rates under volume stress, and backup supply before signing a $380M platform deal?',
+      relatedLenses: ['Execution Deficit', 'Approval Gap'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'press-release-verified',
+      internalClassificationCode: 'PS-DS-2026-08-25B'
+    }
   }
 ];
 
