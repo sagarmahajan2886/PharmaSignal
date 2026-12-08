@@ -21,7 +21,7 @@ import {
   FileDown
 } from 'lucide-react';
 
-import { EXPLAINERS_DATA, DEAL_SIGNALS_DATA, ALL_ARTICLES, parseArticleDate } from './articlesData';
+import { EXPLAINERS_DATA, DEAL_SIGNALS_DATA, ALL_ARTICLES, DRAFT_EXPLAINERS_DATA, parseArticleDate } from './articlesData';
 import { ActiveTab, Article } from './types';
 import Navigation from './components/Navigation';
 import { PolicyTab } from './components/PolicyModal';
@@ -111,6 +111,21 @@ export default function App() {
   const [sampleBriefingOpen, setSampleBriefingOpen] = useState(false);
   const [newsletterInitialIssue, setNewsletterInitialIssue] = useState<BriefingIssueKey>('NOV_2026');
   const [homePdfDownloaded, setHomePdfDownloaded] = useState(false);
+  const [draftTrayDismissed, setDraftTrayDismissed] = useState(false);
+
+  const isPreviewEnv = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    const h = window.location.hostname;
+    const p = new URLSearchParams(window.location.search);
+    return (
+      h === 'localhost' ||
+      h === '127.0.0.1' ||
+      h.includes('ais-dev-') ||
+      h.includes('ais-pre-') ||
+      p.has('preview') ||
+      p.has('draft')
+    );
+  }, []);
 
   const [newsEmail, setNewsEmail] = useState('');
   const [subscribedMessage, setSubscribedMessage] = useState(false);
@@ -302,10 +317,20 @@ export default function App() {
         setSampleBriefingOpen(true);
       }
 
-      // 1. Check Query Parameters (e.g. ?deal=... or ?article=... or ?explainer=... or ?id=...)
+      // 1. Check Query Parameters (e.g. ?draft=... or ?deal=... or ?article=... or ?explainer=... or ?id=...)
+      const queryDraftId = searchParams.get('draft');
+      if (queryDraftId) {
+        const draftFound = DRAFT_EXPLAINERS_DATA.find(a => a.id === queryDraftId);
+        if (draftFound) {
+          setSelectedArticle(draftFound);
+          setActiveTab('EXPLAINERS');
+          return;
+        }
+      }
+
       const queryArticleId = searchParams.get('deal') || searchParams.get('article') || searchParams.get('explainer') || searchParams.get('id');
       if (queryArticleId) {
-        const found = findArticleBySlugOrId(queryArticleId);
+        const found = findArticleBySlugOrId(queryArticleId) || DRAFT_EXPLAINERS_DATA.find(a => a.id === queryArticleId);
         if (found) {
           setSelectedArticle(found);
           setActiveTab(found.isDealSignal ? 'DEAL SIGNALS' : 'EXPLAINERS');
@@ -382,7 +407,7 @@ export default function App() {
       const explainerMatch = path.match(/^\/explainers\/([a-zA-Z0-9_-]+)/);
       if (explainerMatch) {
         const articleId = explainerMatch[1];
-        const found = ALL_ARTICLES.find(a => a.id === articleId);
+        const found = ALL_ARTICLES.find(a => a.id === articleId) || DRAFT_EXPLAINERS_DATA.find(a => a.id === articleId);
         if (found) {
           setSelectedArticle(found);
           setActiveTab('EXPLAINERS');
@@ -864,6 +889,65 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            {/* Preview-Only Unpublished Drafts Staging Section (hidden on public production domains) */}
+            {isPreviewEnv && DRAFT_EXPLAINERS_DATA.length > 0 && (
+              <div className={`mt-10 pt-8 border-t border-dashed ${
+                darkMode ? 'border-brand-gold/40' : 'border-brand-gold/60'
+              }`}>
+                <div className="mb-4 text-left">
+                  <span className="inline-block text-[10px] font-mono tracking-widest text-brand-gold uppercase font-bold">
+                    INTERNAL EDITORIAL REVIEW · UNPUBLISHED DRAFTS (NOINDEX · NOT LIVE)
+                  </span>
+                  <h3 className={`font-serif text-lg sm:text-xl font-bold mt-1 ${
+                    darkMode ? 'text-white' : 'text-[#061426]'
+                  }`}>
+                    Drafts Pending Founder Input &amp; Publication Approval
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  {DRAFT_EXPLAINERS_DATA.map((draft) => (
+                    <div
+                      key={draft.id}
+                      className={`p-5 border text-left flex flex-col justify-between gap-4 ${
+                        darkMode
+                          ? 'bg-[#091829] border-brand-gold/50'
+                          : 'bg-[#FAF6EE] border-brand-gold/70'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[10px] font-mono tracking-widest font-bold uppercase text-brand-gold">
+                            DRAFT · NOINDEX · {draft.date}
+                          </span>
+                          <span className={`text-[10px] font-mono ${darkMode ? 'text-white/60' : 'text-slate-500'}`}>
+                            {draft.readTime}
+                          </span>
+                        </div>
+                        <h4 className={`font-serif text-lg font-bold ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
+                          {draft.title}
+                        </h4>
+                        <p className={`text-xs mt-1.5 leading-relaxed ${darkMode ? 'text-white/80' : 'text-slate-700'}`}>
+                          {draft.subtitle}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-brand-gold/20">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-brand-gold font-bold">
+                          5 [FOUNDER INPUT] SLOTS OPEN
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => openArticle(draft)}
+                          className="px-4 py-2 bg-[#061426] hover:bg-brand-gold text-white hover:text-[#061426] font-mono text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                        >
+                          Open Draft Preview <ArrowRight size={12} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       ) : (
@@ -2037,6 +2121,46 @@ export default function App() {
         onClose={() => setSuggestModalOpen(false)}
         darkMode={darkMode}
       />
+
+      {/* Preview-Only Floating Draft Review Launcher (AI Studio Preview / localhost only; hidden on public domains) */}
+      {isPreviewEnv && !draftTrayDismissed && !selectedArticle && DRAFT_EXPLAINERS_DATA.length > 0 && (
+        <div
+          id="draft-preview-launcher"
+          className="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] sm:max-w-sm bg-[#061426] text-white border border-[#C5A059] shadow-2xl p-3.5 text-left"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#C5A059] font-bold">
+                UNPUBLISHED DRAFT · NOINDEX
+              </div>
+              <div className="font-serif text-sm font-bold text-white leading-snug mt-0.5">
+                {DRAFT_EXPLAINERS_DATA[0].title}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDraftTrayDismissed(true)}
+              aria-label="Dismiss draft preview launcher"
+              className="text-white/60 hover:text-white p-1 cursor-pointer shrink-0"
+            >
+              <X size={14} />
+            </button>
+          </div>
+          <div className="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <span className="font-mono text-[10px] text-white/70">Includes simulator &amp; visuals</span>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('EXPLAINERS');
+                openArticle(DRAFT_EXPLAINERS_DATA[0]);
+              }}
+              className="px-3 py-1.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-mono text-[10.5px] font-bold tracking-wider uppercase cursor-pointer inline-flex items-center gap-1 shrink-0 transition-colors"
+            >
+              Review Draft <ArrowRight size={11} />
+            </button>
+          </div>
+        </div>
+      )}
 
     </div>
   );

@@ -1055,6 +1055,120 @@ function buildBdTrends2026Svg(isLight: boolean): string {
   });
 }
 
+// ============================================================================
+// 9. THE HIDDEN COST OF WAITING FOR CERTAINTY — Risk Migration Conceptual Model
+// ============================================================================
+function buildRiskMigrationSvg(isLight: boolean): string {
+  const p = getPalette(isLight);
+  const teal = isLight ? '#0F766E' : '#79C5BD';
+  const tealSoft = isLight ? 'rgba(15, 118, 110, 0.10)' : 'rgba(121, 197, 189, 0.10)';
+  const axisColor = isLight ? '#94A3B8' : '#64748B';
+  const gridColor = isLight ? '#E2E8F0' : '#162A42';
+
+  const diagramSvg = `
+  <!-- Main Visual Stage -->
+  <g transform="translate(90, 245)">
+    <rect width="1420" height="495" rx="4" fill="${p.cardBg}" stroke="${p.cardBorder}" stroke-width="1.5" filter="url(#boxShadow)"/>
+
+    <!-- Conceptual Illustration Guardrail Header -->
+    <text x="55" y="42" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="${p.gold}">
+      CONCEPTUAL ILLUSTRATION — NOT EMPIRICAL DATA
+    </text>
+    <text x="895" y="42" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.1" fill="${p.textMuted}" text-anchor="end">
+      INTERSECTION DOES NOT DETERMINE OPTIMAL TIMING
+    </text>
+
+    <!-- Left Coordinate Plot Area -->
+    <g transform="translate(80, 68)">
+      <!-- Subtle horizontal gridlines -->
+      <line x1="50" y1="65" x2="800" y2="65" stroke="${gridColor}" stroke-width="1" stroke-dasharray="4 5"/>
+      <line x1="50" y1="145" x2="800" y2="145" stroke="${gridColor}" stroke-width="1" stroke-dasharray="4 5"/>
+      <line x1="50" y1="225" x2="800" y2="225" stroke="${gridColor}" stroke-width="1" stroke-dasharray="4 5"/>
+      <line x1="50" y1="305" x2="800" y2="305" stroke="${gridColor}" stroke-width="1" stroke-dasharray="4 5"/>
+
+      <!-- Earlier vs Later reference verticals -->
+      <line x1="150" y1="88" x2="150" y2="345" stroke="${teal}" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="5 5"/>
+      <line x1="690" y1="88" x2="690" y2="345" stroke="${p.gold}" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+      <!-- Axes -->
+      <path d="M 50 28 V 345 H 805" fill="none" stroke="${axisColor}" stroke-width="1.8"/>
+
+      <!-- Y-axis label -->
+      <text x="-186" y="18" transform="rotate(-90)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4" fill="${p.textMuted}" text-anchor="middle">
+        Relative exposure (conceptual)
+      </text>
+
+      <!-- Technical / Regulatory Uncertainty Curve (Teal - Decreasing) -->
+      <path d="M 75 94 C 260 228, 460 294, 775 304" fill="none" stroke="${teal}" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Commercial / Strategic Exposure Curve (Gold - Increasing) -->
+      <path d="M 75 304 C 330 296, 540 205, 775 88" fill="none" stroke="${p.gold}" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Endpoint Markers (no intersection dot per editorial guardrail) -->
+      <circle cx="150" cy="148" r="5.5" fill="${teal}"/>
+      <circle cx="150" cy="298" r="5.5" fill="${p.gold}"/>
+      <circle cx="690" cy="299" r="5.5" fill="${teal}"/>
+      <circle cx="690" cy="132" r="5.5" fill="${p.gold}"/>
+
+      <!-- Direct Curve Labels -->
+      <text x="82" y="38" font-family="Georgia, serif" font-size="17.5" font-weight="700" fill="${teal}">Technical &amp; regulatory uncertainty</text>
+      <text x="82" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="${p.textMuted}">Can decline as validation or filing clarity accumulates</text>
+
+      <text x="795" y="38" font-family="Georgia, serif" font-size="17.5" font-weight="700" fill="${p.gold}" text-anchor="end">Commercial &amp; strategic exposure</text>
+      <text x="795" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="${p.textMuted}" text-anchor="end">Can rise via delay, exclusivity loss, or competitor entry</text>
+
+      <!-- X-axis Labels -->
+      <text x="150" y="372" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.8" fill="${p.textPrimary}" text-anchor="middle">EARLIER DECISION</text>
+      <text x="427" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="${p.textMuted}" text-anchor="middle">Time / additional evidence →</text>
+      <text x="690" y="372" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.8" fill="${p.textPrimary}" text-anchor="middle">LATER DECISION</text>
+    </g>
+
+    <!-- Vertical Divider -->
+    <line x1="940" y1="36" x2="940" y2="458" stroke="${p.divider}" stroke-width="1.2"/>
+
+    <!-- Right Structured Analytical Synthesis Panel -->
+    <g transform="translate(972, 42)">
+      <text x="0" y="18" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="${p.gold}">HOW RISK MIGRATES</text>
+      <text x="0" y="48" font-family="Georgia, serif" font-size="20" font-weight="700" fill="${p.textPrimary}">A Moving Balance, Not Uniform Safety</text>
+
+      <!-- Block 1: Technical -->
+      <g transform="translate(0, 74)">
+        <rect width="398" height="104" rx="3" fill="${tealSoft}" stroke="${teal}" stroke-opacity="0.45" stroke-width="1.2"/>
+        <text x="18" y="28" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.3" fill="${teal}">01 · COST OF OBTAINING EVIDENCE</text>
+        <text x="18" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="${p.textPrimary}">Stability batches, CMC validation, and</text>
+        <text x="18" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="${p.textPrimary}">regulatory clarity reduce technical doubt.</text>
+      </g>
+
+      <!-- Block 2: Commercial -->
+      <g transform="translate(0, 194)">
+        <rect width="398" height="104" rx="3" fill="${p.goldBg}" stroke="${p.goldBorder}" stroke-opacity="0.55" stroke-width="1.2"/>
+        <text x="18" y="28" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.3" fill="${p.gold}">02 · OPPORTUNITY COST OF DELAY</text>
+        <text x="18" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="${p.textPrimary}">Competitor entry, shorter exclusivity,</text>
+        <text x="18" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="${p.textPrimary}">and weaker terms erode commercial upside.</text>
+      </g>
+
+      <!-- Block 3: Decision Discipline -->
+      <g transform="translate(0, 314)">
+        <rect width="398" height="96" rx="3" fill="${p.subBg}" stroke="${p.cardBorder}" stroke-width="1.2"/>
+        <text x="18" y="28" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.3" fill="${p.textMuted}">03 · BOUNDARY CONDITION</text>
+        <text x="18" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="${p.textPrimary}">Compare proceed vs. defer vs. decline</text>
+        <text x="18" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" fill="${p.textPrimary}">on the same refreshed commercial clock.</text>
+      </g>
+    </g>
+  </g>`;
+
+  return wrapVisualShell({
+    isLight,
+    headerCenter: 'DECISION TIMING & RISK · CONCEPTUAL MODEL',
+    headerRight: 'DRAFT PREVIEW · NOT EMPIRICAL',
+    headline: 'The Risk Migration Mechanism',
+    subtitle: 'Waiting can reduce technical uncertainty while commercial exposure rises.',
+    diagramSvg,
+    bottomTag: 'RISK MIGRATION PRINCIPLE',
+    bottomText: ' Reducing uncertainty does not always reduce risk; weigh evidence gain against commercial value lost',
+  });
+}
+
 interface ExplainerSpec {
   slug: string;
   title: string;
@@ -1102,6 +1216,11 @@ const EXPLAINER_SPECS: ExplainerSpec[] = [
     title: 'Territory Structure',
     builder: buildTerritoryStructureSvg,
   },
+  {
+    slug: 'waiting_for_certainty',
+    title: 'The Hidden Cost of Waiting for Certainty (Draft Conceptual)',
+    builder: buildRiskMigrationSvg,
+  },
 ];
 
 async function run() {
@@ -1109,7 +1228,20 @@ async function run() {
     fs.mkdirSync(OUTPUT_IMAGES_DIR, { recursive: true });
   }
 
-  for (const spec of EXPLAINER_SPECS) {
+  const args = process.argv.slice(2);
+  const slugIdx = args.indexOf('--slug');
+  const filterSlug = slugIdx !== -1 ? args[slugIdx + 1] : undefined;
+
+  const specsToRun = filterSlug
+    ? EXPLAINER_SPECS.filter((spec) => spec.slug === filterSlug)
+    : EXPLAINER_SPECS;
+
+  if (specsToRun.length === 0) {
+    console.error(`No explainer spec found matching slug "${filterSlug}".`);
+    process.exit(1);
+  }
+
+  for (const spec of specsToRun) {
     const darkSvg = spec.builder(false);
     const lightSvg = spec.builder(true);
 

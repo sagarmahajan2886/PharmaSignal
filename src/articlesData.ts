@@ -849,6 +849,124 @@ export const EXPLAINERS_DATA: Article[] = [
 
 export const DEAL_SIGNALS_DATA: Article[] = [
   {
+    id: 'zydus-richter-rgb17-asset-transfer-handover',
+    category: 'DEAL SIGNAL',
+    title: 'Zydus Is Buying the Asset—But the Handover Is the Deal',
+    shortTitle: 'Zydus Is Buying the Asset—But the Handover Is the Deal',
+    subtitle: 'Worldwide rights and product assets will move after closing, while Richter provides the support needed to transfer development and supply.',
+    description: 'Zydus is acquiring worldwide RGB-17 rights and assets, but operating control depends on technology transfer, usable data and transitional supply.',
+    meta: '3 MIN READ · DEC 08, 2026',
+    author: 'PharmaSignal Desk',
+    readTime: '3 min read',
+    date: 'December 8, 2026',
+    featuredSummary: 'The RGB-17 purchase separates legal closing from the point when Zydus can operate independently of Richter.',
+    isDealSignal: true,
+    mechanism: 'Operational Handover & Post-Closing Dependence (Asset Acquisition with Transition Support & Transitional DS Supply)',
+    assetClass: 'RGB-17 — Proposed Romiplostim Biosimilar',
+    dealStructure: 'Asset Purchase Agreement (Upfront at Closing, Potential Milestone-Based & Net-Sales-Linked Deferred Purchase Price — Amounts Not Disclosed)',
+    geographicScope: 'Worldwide / Global (Subject to Closing Conditions)',
+    imageUrl: '/images/pharmasignal_zydus_richter_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_zydus_richter_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_zydus_richter_hero_1600x900_light.png',
+    imageAlt: 'Gedeon Richter transfers worldwide RGB-17 rights and product assets to Zydus after closing, while providing technology-transfer support and transitional drug-substance supply.',
+    pharmaSignalTake: 'Zydus will acquire worldwide RGB-17 rights plus IP, cell banks, data, documentation and manufacturing know-how.\n\nAfter closing, Zydus leads development, regulatory and commercialization strategy; Richter supports transfer and transitional drug-substance supply.\n\nLegal ownership changes at closing, but operating independence depends on whether the acquired programme can function after the handover.',
+    pharmaSignalRead: 'The asset list defines the transfer perimeter. IP, cell banks, data, documentation and know-how are not interchangeable. Each needs its own delivery, verification and acceptance test. A complete legal schedule can still leave an execution gap if data are not usable, process knowledge remains tacit or materials do not meet agreed specifications.\n\nTransition support needs an exit condition. "Support" is useful disclosure, but it does not show duration, staffing, service levels or completion criteria. The same applies to transitional drug-substance supply. Forecasts, batch release, deviations, change control, quality documentation and supply remedies matter until Zydus can operate the programme without Richter.\n\nDeferred economics preserve a continuing interface. Richter remains eligible for regulatory, commercial and net-sales-linked payments after closing. That creates continuing economic exposure to programme progress. Governance should therefore separate a genuine development setback from delay caused by incomplete transfer, data gaps or transitional supply performance.',
+    useThisWhen: 'Deploy when structuring or evaluating an asset acquisition where technical transfer, cell banks, manufacturing know-how, or transitional seller supply determine when the buyer actually achieves operational independence after closing.',
+    principleQuote: 'Legal ownership can transfer at closing; operational control transfers only when the buyer can advance the asset without hidden dependence on the seller.',
+    sourceNote: 'Zydus Lifesciences / NSE filing & Gedeon Richter press release: Asset Purchase Agreement for RGB-17 romiplostim biosimilar (7 December 2026).',
+    sourceOrg: 'Zydus Lifesciences & Gedeon Richter',
+    sourceTitle: 'Zydus to acquire global rights to Richter’s romiplostim biosimilar',
+    sourceDate: 'December 7, 2026',
+    sourceUrl: 'https://nsearchives.nseindia.in/corporate/Cadilahc_07122026115501_PressRelease07122026.pdf',
+    sourceLabel: 'Zydus / NSE Filing (7 December 2026)',
+    linkedExplainers: [
+      { id: 'execution-deficit', title: 'A Signed Deal Is Not an Executed Deal' },
+      { id: 'the-approval-gap', title: 'The Approval Gap' },
+      { id: 'biggest-partner-not-always-best-partner', title: 'The Biggest Partner Is Not Always the Best Partner' }
+    ],
+    tags: ['DEAL SIGNAL', 'ASSET ACQUISITION', 'BIOSIMILARS', 'ZYDUS', 'GEDEON RICHTER', 'RGB-17', 'ROMIPLOSTIM', 'TECH TRANSFER'],
+    dealIntelligence: {
+      counterparties: 'Zydus Lifesciences & Gedeon Richter',
+      companies: ['Zydus', 'Gedeon Richter'],
+      assetName: 'RGB-17 (Proposed Romiplostim Biosimilar)',
+      assetModalityStage: 'RGB-17 (Proposed Romiplostim Biosimilar) · Development stage not disclosed',
+      dealType: 'Global Asset Purchase Agreement',
+      developmentStage: 'Stage Not Disclosed',
+      territoryPrimary: 'Global / Worldwide',
+      territorySummary: 'Worldwide rights (subject to closing conditions)',
+      disclosedEconomics: {
+        upfront: 'Upfront payment at closing (amount not disclosed)',
+        milestones: 'Potential regulatory & commercial milestone-based deferred purchase price (amounts not disclosed)',
+        royaltyOrProfitShare: 'Net-sales-linked deferred purchase price (rate not disclosed)',
+        totalValueLabel: 'Financial amounts not disclosed',
+        sortValueUsdMillions: null
+      },
+      rightsTransferred: 'Worldwide rights plus IP, cell banks, clinical & technical data, product documentation and manufacturing know-how (subject to closing)',
+      rightsRetained: 'Richter retains defined seller transition support role, transitional drug-substance supply role, and eligibility for deferred purchase-price payments',
+      responsibilities: {
+        development: 'After closing, Zydus leads global development strategy; Richter provides development and analytical support (duration & staffing not disclosed)',
+        regulatory: 'After closing, Zydus leads regulatory strategy; detailed filing & quality-documentation interfaces not disclosed',
+        manufacturing: 'Zydus acquires manufacturing know-how; Richter provides technology-transfer assistance and transitional drug-substance supply (duration, volume & exit terms not disclosed)',
+        commercialization: 'After closing, Zydus leads global commercialization strategy'
+      },
+      executionDependency: 'Separating legal closing from operational independence: delivery and acceptance of IP, cell banks, usable data, know-how, and exit from Richter transitional DS supply.',
+      primaryMechanismCategory: 'Manufacturing & Commercial Scale',
+      bdDecisionQuestion: 'What evidence makes each transfer package complete and accepted—and how are deferred payments handled if delays arise from transfer vs. development risk?',
+      relatedLenses: ['Execution Deficit', 'Approval Gap', 'Governance Debt'],
+      year: 2026
+    },
+    internalMetadata: {
+      editorialConfidence: 'filing-verified',
+      internalClassificationCode: 'PS-DS-2026-12-08',
+      privateDiligenceNotes: 'Zydus/NSE filing & Richter press release 7 Dec 2026; development stage, deal price, closing conditions, transition term, supply price/volume & transfer-acceptance standards remain undisclosed.'
+    },
+    content: `
+      <h2>PharmaSignal Take</h2>
+      <ul>
+        <li>Zydus will acquire worldwide RGB-17 rights plus IP, cell banks, data, documentation and manufacturing know-how.</li>
+        <li>After closing, Zydus leads development, regulatory and commercialization strategy; Richter supports transfer and transitional drug-substance supply.</li>
+        <li>Legal ownership changes at closing, but operating independence depends on whether the acquired programme can function after the handover.</li>
+      </ul>
+
+      <h2>Deal Signal</h2>
+      <p>On 7 December 2026, India’s Zydus Lifesciences and Hungary’s Gedeon Richter announced an Asset Purchase Agreement for RGB-17, Richter’s proposed biosimilar to romiplostim.</p>
+      <p>Subject to closing conditions, Zydus will acquire worldwide rights and product-specific assets. The disclosed bundle includes intellectual property, cell banks, clinical and technical data, product documentation and manufacturing know-how.</p>
+      <p>After closing, Zydus will lead further global development, regulatory strategy and commercialization. Richter will provide development and analytical support, technology-transfer assistance and transitional drug-substance supply.</p>
+      <p>Richter will receive an upfront payment at closing. It may also receive regulatory and commercial milestone-based deferred purchase-price payments and net-sales-linked deferred purchase price. Amounts were not disclosed. The announcement does not specify the programme’s development stage, closing conditions, transition term, supply commitments or transfer-acceptance standards.</p>
+
+      <h2>Why It Matters</h2>
+      <p>The headline is a worldwide asset acquisition. The harder work begins after legal ownership changes.</p>
+      <p>Zydus is not only receiving rights. It must absorb the materials and knowledge needed to develop, register and eventually manufacture the product. Richter’s continuing support and transitional supply show that closing and operating independence are different events.</p>
+
+      <h2>PharmaSignal Read</h2>
+      <p><strong>The asset list defines the transfer perimeter.</strong> IP, cell banks, data, documentation and know-how are not interchangeable. Each needs its own delivery, verification and acceptance test. A complete legal schedule can still leave an execution gap if data are not usable, process knowledge remains tacit or materials do not meet agreed specifications.</p>
+      <p><strong>Transition support needs an exit condition.</strong> “Support” is useful disclosure, but it does not show duration, staffing, service levels or completion criteria. The same applies to transitional drug-substance supply. Forecasts, batch release, deviations, change control, quality documentation and supply remedies matter until Zydus can operate the programme without Richter.</p>
+      <p><strong>Deferred economics preserve a continuing interface.</strong> Richter remains eligible for regulatory, commercial and net-sales-linked payments after closing. That creates continuing economic exposure to programme progress. Governance should therefore separate a genuine development setback from delay caused by incomplete transfer, data gaps or transitional supply performance.</p>
+
+      <h2>What BD Leaders Should Ask</h2>
+      <ol>
+        <li>What evidence makes each transfer package—IP, cell banks, data, documentation and know-how—complete and accepted?</li>
+        <li>How long will Richter’s technical support and drug-substance supply continue, with what quality, capacity, change-control and exit commitments?</li>
+        <li>How are deferred payments, governance and dispute rights handled when a milestone delay may arise from either development risk or transfer performance?</li>
+      </ol>
+
+      <h2>PharmaSignal Principle</h2>
+      <blockquote>
+        <p>Legal ownership can transfer at closing; operational control transfers only when the buyer can advance the asset without hidden dependence on the seller.</p>
+      </blockquote>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://nsearchives.nseindia.in/corporate/Cadilahc_07122026115501_PressRelease07122026.pdf" target="_blank" rel="noopener noreferrer">Zydus to acquire global rights to Richter’s romiplostim biosimilar</a> — Zydus / NSE, 7 Dec 2026</li>
+        <li><a href="https://www.gedeonrichter.com/en/news/261207" target="_blank" rel="noopener noreferrer">Richter and Zydus sign agreement for romiplostim biosimilar</a> — Gedeon Richter, 7 Dec 2026</li>
+      </ul>
+
+      <p class="mt-8 pt-4 border-t border-brand-gold/30 text-xs font-serif italic text-brand-gold">
+        Subscribe to PharmaSignal for one evidence-based pharma deal analysis each week—focused on the decisions behind the announcement.
+      </p>
+    `
+  },
+  {
     id: 'formycon-cristalia-fyb206-latin-america-launch-window',
     category: 'DEAL SIGNAL',
     title: 'Formycon Secured the Territory Before the Launch Window Was Certain',
@@ -3079,4 +3197,210 @@ EXPLAINERS_DATA.sort((a, b) => {
 });
 
 export const ALL_ARTICLES: Article[] = [...EXPLAINERS_DATA, ...DEAL_SIGNALS_DATA];
+
+// ============================================================================
+// EDITORIAL DRAFTS (PREVIEW-ONLY · NOT PUBLISHED · NOINDEX)
+// Never include in EXPLAINERS_DATA, ALL_ARTICLES, RSS, Sitemap, or Lenses.
+// ============================================================================
+export const DRAFT_EXPLAINERS_DATA: Article[] = [
+  {
+    id: 'the-hidden-cost-of-waiting-for-certainty',
+    isDraft: true,
+    hideFromHomepage: true,
+    category: 'DECISION TIMING & RISK · EDITORIAL DRAFT',
+    title: 'The Hidden Cost of Waiting for Certainty',
+    subtitle: 'Why reducing technical and regulatory risk can increase commercial risk in pharma licensing.',
+    description:
+      'Editorial draft preview (noindex): Examining how waiting for technical, regulatory, or manufacturing evidence can cause commercial and strategic risk migration in pharma BD.',
+    meta: 'DECISION TIMING & RISK · DRAFT PREVIEW',
+    author: 'PharmaSignal Editorial Desk',
+    readTime: '6 min read',
+    date: 'November 2026 (Draft)',
+    imageUrl: '/images/pharmasignal_waiting_for_certainty_hero_1600x900.png',
+    imageUrlDark: '/images/pharmasignal_waiting_for_certainty_hero_1600x900.png',
+    imageUrlLight: '/images/pharmasignal_waiting_for_certainty_hero_1600x900_light.png',
+    imageAlt:
+      'Conceptual illustration showing technical and regulatory uncertainty declining over time while commercial and strategic exposure rises.',
+    featuredSummary:
+      'In pharmaceutical business development, waiting often appears to be the responsible decision—yet the risk removed from the technical case can reappear in the commercial case through lost exclusivity, competitive entry, or weakened terms.',
+    pharmaSignalRead:
+      'Risk elimination in one functional silo can migrate risk into the commercial equation. The decision must compare the risk of acting against the commercial cost of delaying on the same refreshed clock.',
+    useThisWhen:
+      'Evaluate this draft lens when a technically attractive asset stalls for additional CMC, stability, clinical, or regulatory data—before assuming that deferral leaves the commercial opportunity intact.',
+    principleQuote:
+      'Reducing uncertainty does not always reduce risk. The value of additional evidence must be weighed against the commercial value lost while obtaining it.',
+    linkedExplainers: [
+      { id: 'the-approval-gap', title: 'The Approval Gap' },
+      { id: 'execution-deficit', title: 'The Execution Deficit' },
+      { id: 'evidence-maturity', title: 'Evidence Maturity & Strategic Fit' },
+    ],
+    tags: ['Draft Preview', 'Risk Migration', 'Decision Timing', 'BD Governance', 'Optionality'],
+    content: `
+      <div class="my-6 p-4 sm:p-5 border border-[#C5A059] bg-[#F4EAD6]/75 dark:bg-[#C5A059]/10 text-xs sm:text-sm font-sans leading-relaxed">
+        <strong class="font-mono text-[11px] uppercase tracking-wider text-[#9A7426] dark:text-[#C5A059] block mb-1">
+          EDITORIAL STATUS · PROVISIONAL CANDIDATE (NOT APPROVED FOR PUBLICATION)
+        </strong>
+        Five <strong>[FOUNDER INPUT]</strong> slots remain open below for anonymized practitioner evidence. Do not promote Risk Migration Lens to the official registry or publish until founder inputs are inserted and explicitly approved.
+      </div>
+
+      <h2 id="observation">Observation</h2>
+      <p>In pharmaceutical business development, waiting often appears to be the responsible decision.</p>
+      <p>A licensing opportunity may be commercially attractive, but the regulatory pathway is uncertain. Stability data may be incomplete. Manufacturing readiness may require additional investment. The partner may not yet have demonstrated commercial-scale capability.</p>
+      <p>The natural response is to seek more evidence before committing.</p>
+      <p>That response can be entirely justified. But it contains an assumption that deserves examination: that waiting necessarily makes the eventual investment decision safer.</p>
+      <p>It does not always.</p>
+      <p>During the evaluation period, the underlying asset may become technically stronger while its commercial opportunity becomes less attractive.</p>
+      <p>A competitor can secure an earlier launch. The available exclusivity period may shorten. A tender or reimbursement window may pass. A partner may seek better economics once additional evidence has been generated.</p>
+      <p><strong>The risk removed from the technical case can reappear in the commercial case.</strong></p>
+
+      <aside class="my-6 p-4 sm:p-5 border border-[#C5A059]/70 bg-[#F4EAD6]/80 dark:bg-[#C5A059]/10 text-sm font-sans">
+        <span class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9A7426] dark:text-[#C5A059] block mb-1">PENDING PRACTITIONER CASE · SLOT 1 OF 5</span>
+        <strong>[FOUNDER INPUT:</strong> Add an anonymized licensing or portfolio opportunity where waiting for additional evidence materially changed the commercial opportunity.<strong>]</strong>
+      </aside>
+
+      <h2 id="why-this-matters">Why This Matters</h2>
+      <p>Most pharma BD evaluations separate technical and commercial risk into different workstreams.</p>
+      <p>Regulatory examines approvability. Quality examines manufacturing compliance. Medical reviews clinical evidence. Finance assesses returns. Commercial estimates uptake, pricing and competitive positioning.</p>
+      <p>Each function can make a sound recommendation within its area.</p>
+      <p>The difficulty arises when risk reduction is evaluated without accounting for the commercial cost of the time required to achieve it.</p>
+      <p>Consider a product expected to enter a market ahead of several competitors.</p>
+      <p>At the initial assessment, the opportunity carries uncertainty around manufacturing readiness. Management decides to wait for additional validation.</p>
+      <p>Twelve months later, the manufacturing concern may be resolved. Yet two competitors may have entered, the attainable price may have weakened and the original sales forecast may no longer be realistic.</p>
+      <p>The investment has become technically safer but commercially less rewarding.</p>
+      <p>That is not necessarily evidence that waiting was wrong. The original technical risk might have justified rejection.</p>
+      <p>It demonstrates that <strong>the decision must compare the risk of acting with the risk of delaying.</strong></p>
+
+      <h2 id="structural-reality">Structural Reality</h2>
+      <p>The mechanism begins with the different ways risks change over time.</p>
+      <p>Some risks decrease as evidence accumulates. Additional stability batches improve confidence in shelf life. Regulatory correspondence can clarify filing requirements. Process validation can reduce uncertainty around manufacturing performance.</p>
+      <p>Other risks can increase over the same period.</p>
+      <p>Competitive intensity may rise. Partner negotiating leverage may improve. Internal development capacity may become constrained. Local registration or reimbursement requirements may change.</p>
+      <p>These risks do not necessarily move together.</p>
+      <p>The central mistake is treating the risk profile of a licensing opportunity as though it improves uniformly with more information.</p>
+      <p>It is better understood as a moving balance.</p>
+
+      <p class="text-xs font-mono opacity-75">
+        Figure note: Conceptual illustration only (see hero mechanism diagram above and interactive explorer below). Curves are not measured data and do not imply that either risk must follow this pattern or that their intersection determines optimal timing.
+      </p>
+
+      <aside class="my-6 p-4 sm:p-5 border border-[#C5A059]/70 bg-[#F4EAD6]/80 dark:bg-[#C5A059]/10 text-sm font-sans">
+        <span class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9A7426] dark:text-[#C5A059] block mb-1">PENDING PRACTITIONER CASE · SLOT 2 OF 5</span>
+        <strong>[FOUNDER INPUT:</strong> Describe which functional concerns typically triggered additional review and whether the commercial consequences of waiting were assessed at the same time.<strong>]</strong>
+      </aside>
+
+      <h2 id="economic-consequence">Economic Consequence</h2>
+      <p>The financial effect of delay is often underestimated because the business case is evaluated at a single point in time.</p>
+      <p>A conventional valuation may discount future cash flows while leaving launch timing, competitive assumptions and achievable market share largely unchanged.</p>
+      <p>That can conceal the true cost of waiting.</p>
+      <p>A delay can reduce expected net present value through several channels:</p>
+      <ul>
+        <li>First, revenue is received later, reducing its present value.</li>
+        <li>Second, competitive entry may reduce market share or achievable pricing.</li>
+        <li>Third, additional development, regulatory or manufacturing work can increase the investment required.</li>
+        <li>Fourth, an asset's remaining protected commercial period may become shorter.</li>
+        <li>Finally, the counterparty may change its commercial expectations once uncertainty has been resolved.</li>
+      </ul>
+      <p>The important distinction is between <strong>the cost of obtaining evidence</strong> and <strong>the opportunity cost of obtaining it later.</strong></p>
+      <p>Both belong in the investment decision.</p>
+      <p>A decision to wait should therefore trigger a refreshed valuation, not merely a request for additional technical data.</p>
+
+      <aside class="my-6 p-4 sm:p-5 border border-[#C5A059]/70 bg-[#F4EAD6]/80 dark:bg-[#C5A059]/10 text-sm font-sans">
+        <span class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9A7426] dark:text-[#C5A059] block mb-1">PENDING PRACTITIONER CASE · SLOT 3 OF 5</span>
+        <strong>[FOUNDER INPUT:</strong> Add an example of how launch delay, competitor entry, exclusivity erosion or renegotiated economics affected an opportunity. Include numbers only if publicly supportable.<strong>]</strong>
+      </aside>
+
+      <h2 id="why-conventional-thinking-misses-it">Why Conventional Thinking Misses It</h2>
+      <p>Pharma organizations are generally better equipped to document the risks of proceeding than the risks of delay.</p>
+      <p>A premature commitment has visible consequences. If the regulatory strategy fails or manufacturing costs rise, the original decision receives scrutiny.</p>
+      <p>The consequences of waiting are less directly attributable.</p>
+      <p>A competitor's earlier launch may be explained as market evolution. Reduced margins may be attributed to pricing pressure. A partner's decision to pursue another licensee may be treated as an external development.</p>
+      <p>Yet the timing of the original decision may have contributed to those outcomes.</p>
+      <p>This creates an asymmetry in organizational incentives.</p>
+      <p>Managers can often justify delaying a decision until more evidence is available. They may face less pressure to quantify what the delay itself costs.</p>
+      <p>The answer is not to encourage reckless commitments.</p>
+      <p>It is to require the same discipline when evaluating delay that is already applied to investment risk.</p>
+
+      <h2 id="risk-migration-lens">PharmaSignal Lens — Risk Migration (Candidate)</h2>
+      <p>The proposed <strong>Risk Migration Lens</strong> evaluates how the risk profile changes between the current decision point and a later one. It asks five questions:</p>
+      <ol>
+        <li>Which uncertainty are we trying to eliminate?</li>
+        <li>What evidence will materially change the decision?</li>
+        <li>How long will that evidence take to obtain?</li>
+        <li>Which commercial assumptions could deteriorate during that period?</li>
+        <li>Can the organization preserve the opportunity without committing the full investment?</li>
+      </ol>
+      <p>The fifth question is especially important. BD decisions are not always binary.</p>
+      <p>An option agreement, staged diligence, conditional exclusivity, milestone-linked commitment or limited initial territory arrangement may preserve access while reducing premature exposure.</p>
+      <p>These structures are not automatically superior. They may carry option fees, restrictions, additional complexity or reduced partner interest. Their value depends on whether the cost of preserving flexibility is lower than the expected benefit.</p>
+
+      <aside class="my-6 p-4 sm:p-5 border border-[#C5A059]/70 bg-[#F4EAD6]/80 dark:bg-[#C5A059]/10 text-sm font-sans">
+        <span class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9A7426] dark:text-[#C5A059] block mb-1">PENDING PRACTITIONER CASE · SLOT 4 OF 5</span>
+        <strong>[FOUNDER INPUT:</strong> Add a practical situation where a staged commitment, conditional decision or defined evidence milestone would have changed the outcome.<strong>]</strong>
+      </aside>
+
+      <h2 id="practical-implications">Practical Implications</h2>
+      <p>For BD teams, the first change is to establish a <strong>decision expiry date.</strong> Not every opportunity has a formal deadline, but many have an economic window beyond which the original assumptions no longer hold. That window should be explicit.</p>
+      <p>Second, technical diligence and commercial forecasting should evolve together. If additional studies require nine months, the commercial team should refresh launch sequencing, competitive intensity and price expectations for that later date.</p>
+      <p>Third, teams should distinguish evidence that changes the decision from evidence that merely increases comfort. Not every remaining uncertainty needs to be eliminated before a responsible commitment can be made. <strong>Mandatory safety, quality and regulatory requirements must not be bypassed.</strong></p>
+      <p>Fourth, where appropriate, BD should evaluate structures that preserve optionality while critical evidence is generated.</p>
+      <p>Finally, the investment committee should see three alternatives: <strong>proceed, defer and decline.</strong> Each should be assessed using comparable assumptions about risk, timing and value. This avoids the false choice between immediate commitment and unlimited diligence.</p>
+
+      <aside class="my-6 p-4 sm:p-5 border border-[#C5A059]/70 bg-[#F4EAD6]/80 dark:bg-[#C5A059]/10 text-sm font-sans">
+        <span class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#9A7426] dark:text-[#C5A059] block mb-1">PENDING PRACTITIONER CASE · SLOT 5 OF 5</span>
+        <strong>[FOUNDER INPUT:</strong> Add one practical change to the investment committee process that would make the cost of waiting visible.<strong>]</strong>
+      </aside>
+
+      <h2 id="pharma-principle">PharmaSignal Principle</h2>
+      <blockquote>
+        Reducing uncertainty does not always reduce risk. The value of additional evidence must be weighed against the commercial value lost while obtaining it.
+      </blockquote>
+      <p>The best BD decision is not necessarily the earliest decision or the most thoroughly de-risked decision. It is the decision made when the incremental value of further information is justified by its cost, including the cost of time.</p>
+
+      <h2 id="lens-vocabulary">Candidate Lens &amp; Working Vocabulary (Not Yet Promoted)</h2>
+      <p><strong>Candidate Definition:</strong> A decision framework for assessing whether reducing technical, regulatory or execution uncertainty through additional time and evidence causes an offsetting increase in commercial or strategic risk.</p>
+      <p><strong>Key Question:</strong> What risk are we eliminating by waiting, and what new risk are we accepting during that time?</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Vocabulary Candidate</th>
+            <th>Working Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Risk Migration</strong></td>
+            <td>Change in the distribution of risk across categories over time.</td>
+          </tr>
+          <tr>
+            <td><strong>Decision Expiry Date</strong></td>
+            <td>Point beyond which original commercial assumptions require reassessment.</td>
+          </tr>
+          <tr>
+            <td><strong>Evidence Value</strong></td>
+            <td>Expected decision improvement from additional information.</td>
+          </tr>
+          <tr>
+            <td><strong>Delay Exposure</strong></td>
+            <td>Potential economic loss attributable to deferral.</td>
+          </tr>
+          <tr>
+            <td><strong>Commercial Window Erosion</strong></td>
+            <td>Reduction in the attainable market opportunity over time.</td>
+          </tr>
+          <tr>
+            <td><strong>Staged Commitment</strong></td>
+            <td>Sequenced investment linked to defined evidence milestones.</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        A safer asset is not necessarily a better investment if the cost of making it safer exceeds the value preserved.
+      </blockquote>
+      <p class="text-xs font-mono opacity-80">
+        Editorial status: Risk Migration Lens remains a provisional candidate pending founder input insertion, authoritative registry overlap verification, and explicit publication approval (Current provisional gate assessment: 8.7/10 — practitioner evidence pending).
+      </p>
+    `,
+  },
+];
+
 

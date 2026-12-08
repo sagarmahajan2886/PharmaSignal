@@ -442,6 +442,155 @@ Read the 2026 Annual Review → ${CANONICAL_ORIGIN}/explainers/7-pharma-bd-trend
 
 Get the PharmaSignal Decision Brief — every two weeks.`
   },
+  'zydus-richter-rgb17-asset-transfer-handover': {
+    slide1: {
+      counterparties: {
+        originator: 'GEDEON RICHTER',
+        partner: 'ZYDUS',
+        relationshipLabel: 'ASSET PURCHASE AGREEMENT',
+        accessLabel: 'WORLDWIDE RIGHTS + PRODUCT ASSETS',
+        tag: 'DEAL SIGNAL · 7 DEC 2026'
+      },
+      headline: 'Buying the asset does not complete the handover',
+      metrics: [
+        { label: 'ASSET', val: 'RGB-17 (Romiplostim)' },
+        { label: 'TERRITORY', val: 'Worldwide Rights' },
+        { label: 'HANDOVER', val: 'Transition + DS Supply' }
+      ],
+      summary: 'Zydus will acquire worldwide RGB-17 rights and assets. Richter still supports technology transfer and transitional supply.'
+    },
+    slide2: {
+      title: 'RICHTER → RGB-17 ASSET BUNDLE → ZYDUS',
+      subtitle: 'IP · cell banks · clinical and technical data · documentation · manufacturing know-how',
+      takeaways: [
+        'Subject to closing: worldwide RGB-17 rights & defined assets move to Zydus.',
+        'After closing: Zydus leads development, regulatory & commercialization strategy.',
+        'Richter supports development, analytics, tech transfer & transitional DS supply.'
+      ],
+      diagramLabel: 'OWNERSHIP AT CLOSING · CONTROL IN HANDOVER'
+    },
+    slide3: {
+      mechanismTitle: 'Closing is not operating independence',
+      mechanismSummary: 'ASSETS need acceptance. KNOW-HOW must become usable. SUPPLY needs an exit plan.',
+      valueHeader: 'TRANSFERRED & TRANSITIONAL SCOPE',
+      valuePoints: [
+        'IP, cell banks, data, documentation & manufacturing know-how',
+        'Zydus leads global development, regulatory & commercial strategy',
+        'Upfront + deferred milestones & net-sales payments (undisclosed)'
+      ],
+      frictionHeader: 'UNDISCLOSED / OPEN HANDOVER GATES',
+      frictionPoints: [
+        'Transition support duration, staffing & completion criteria',
+        'Transitional DS supply commitments, batch release & exit plan',
+        'Transfer-acceptance standards & deferred-milestone governance'
+      ],
+      decisionContext: 'Define transfer acceptance and supply exit criteria with the same rigour as the acquired asset list.'
+    },
+    slide4: {
+      quote: 'Ownership moves at closing. Control moves when hidden dependence ends.',
+      checkpoints: [
+        'What evidence makes IP, cell banks, data & know-how complete and accepted?',
+        'How long do Richter’s support and DS supply last, with what exit commitments?',
+        'How are deferred payments handled if transfer vs. development causes delay?'
+      ],
+      ctaText: 'Read the full Deal Signal.',
+      canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/zydus-richter-rgb17-asset-transfer-handover`
+    },
+    linkedInPost: `Buying worldwide rights does not immediately create operating independence.
+
+Zydus and Gedeon Richter’s RGB-17 agreement makes the handover visible.
+
+Subject to closing, Zydus will acquire the proposed romiplostim biosimilar’s worldwide rights, IP, cell banks, clinical and technical data, product documentation and manufacturing know-how. Zydus will then lead global development, regulatory strategy and commercialization.
+
+Richter still has a defined transition role: development and analytical support, technology-transfer assistance and transitional drug-substance supply.
+
+PharmaSignal’s read: legal ownership changes at closing; operational control arrives only when the buyer can use the transferred data, materials and know-how without hidden dependence. The practical value sits in acceptance tests, technical-support commitments, quality interfaces and the exit from transitional supply.
+
+Deferred regulatory, commercial and sales-linked payments add another continuing interface. How will the parties distinguish ordinary development risk from delay caused by an incomplete transfer?
+
+Read the full Deal Signal and subscribe for weekly pharma BD decision intelligence: https://pharmasignal.com/deal-signals/zydus-richter-rgb17-asset-transfer-handover
+
+#PharmaBD #Biosimilars #PharmaSignal`,
+    broadsheet: {
+      slide1: {
+        kicker: 'DEAL SIGNAL · 7 DEC 2026',
+        headline: 'Buying the asset does not complete the handover',
+        contextLine: 'Zydus will acquire worldwide RGB-17 rights and assets. Richter still supports technology transfer and transitional supply.',
+        points: [
+          {
+            lead: 'Transferred bundle:',
+            text: 'Subject to closing, Zydus acquires worldwide rights, IP, cell banks, clinical/technical data, documentation and manufacturing know-how.'
+          },
+          {
+            lead: 'Post-closing roles:',
+            text: 'Zydus leads global development, regulatory and commercialization strategy; Richter supports transfer and transitional DS supply.'
+          },
+          {
+            lead: 'Core BD tension:',
+            text: 'Legal ownership transfers at closing, while operating independence depends on whether the programme functions after handover.'
+          }
+        ],
+        footerLeft: 'PharmaSignal · Deal Desk',
+        footerRight: 'Swipe for deal map →'
+      },
+      slide2: {
+        kicker: 'DEAL MAP · RICHTER → RGB-17 ASSET BUNDLE → ZYDUS',
+        headlineDark: 'Ownership moves at closing.',
+        headlineAccent: 'Control moves via handover.',
+        subhead: 'IP · cell banks · clinical and technical data · documentation · manufacturing know-how.',
+        section1Tag: 'TRANSFER PERIMETER',
+        section1Title: 'DISCLOSED ASSET BUNDLE, ROLES & CONSIDERATION',
+        metrics: [
+          { stat: 'RGB-17', lead: 'Proposed Biosimilar', detail: 'Proposed romiplostim biosimilar; stage undisclosed' },
+          { stat: 'Global', lead: 'Worldwide Rights', detail: 'IP, cell banks, data, docs & mfg know-how' },
+          { stat: 'Undisclosed', lead: 'Deferred Structure', detail: 'Closing upfront + milestone & net-sales deferred price' }
+        ],
+        section2Label: 'AFTER CLOSING INTERFACE',
+        spotlightStat: 'Transition',
+        spotlightBefore: 'Zydus leads globally while Richter supplies ',
+        spotlightGold: 'tech-transfer support + temporary drug-substance supply',
+        spotlightAfter: '—duration & exit criteria undisclosed.',
+        proofBullets: [
+          { lead: 'Buyer leadership:', text: 'Zydus leads global development, regulatory strategy and commercialization after closing.' },
+          { lead: 'Undisclosed gates:', text: 'Closing conditions, transition term, supply volume/exit and transfer acceptance are not disclosed.' }
+        ],
+        closingDark: 'Closing transfers legal title.',
+        closingAccent: 'Usable transfer ends hidden dependence.',
+        sourcesNote: 'Sources: Zydus / NSE filing & Gedeon Richter release (7 Dec 2026).'
+      },
+      slide3: {
+        kicker: 'PHARMASIGNAL READ · ZYDUS & RICHTER',
+        headlineDark: 'Closing is not',
+        headlineAccent: 'operating independence.',
+        valueHeader: 'MUST BE ACCEPTED & USABLE',
+        valuePoints: [
+          'ASSETS need verification and acceptance tests',
+          'KNOW-HOW must move beyond tacit process steps',
+          'SUPPLY needs quality release & exit criteria'
+        ],
+        riskHeader: 'CONTINUING INTERFACE / UNDISCLOSED',
+        riskPoints: [
+          'Support duration, staffing & completion standards',
+          'Batch release, change control & deviation duties',
+          'Deferred milestones if transfer vs. R&D causes delay'
+        ],
+        decisionUseCase: 'Separate development setback from incomplete transfer before tying deferred purchase price to post-closing milestones.'
+      },
+      slide4: {
+        kicker: 'PHARMASIGNAL PRINCIPLE · BD CHECKLIST',
+        quote: 'Ownership moves at closing. Control moves when hidden dependence ends.',
+        checklistHeader: 'WHAT BD LEADERS MUST ASK',
+        checkpoints: [
+          'What evidence makes IP, cell banks, data, documentation & know-how complete?',
+          'How long do Richter’s support & DS supply continue, with what exit terms?',
+          'How are deferred payments handled if delay stems from transfer performance?'
+        ],
+        ctaLabel: 'READ THE FULL DEAL SIGNAL',
+        canonicalUrl: `${CANONICAL_ORIGIN}/deal-signals/zydus-richter-rgb17-asset-transfer-handover`,
+        cadenceLine: 'Subscribe for weekly BD decision intelligence.'
+      }
+    }
+  },
   'formycon-cristalia-fyb206-latin-america-launch-window': {
     slide1: {
       counterparties: {

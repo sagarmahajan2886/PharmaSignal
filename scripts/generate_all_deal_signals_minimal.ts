@@ -398,7 +398,63 @@ export async function buildDealHeroSvg(spec: DealGraphicSpec, isLight: boolean):
 }
 
 export const DEAL_SPECS: DealGraphicSpec[] = [
-  // #0 Formycon + Cristália (FYB206 Latin America)
+  // #0 Zydus + Gedeon Richter (RGB-17 Global Asset Acquisition)
+  {
+    slug: 'zydus_richter',
+    articleId: 'zydus-richter-rgb17-asset-transfer-handover',
+    topicTag: 'DEAL SIGNAL · ASSET ACQUISITION · BIOSIMILARS',
+    dateStr: '07 DEC 2026',
+    headline: 'OWNERSHIP AT CLOSING. CONTROL IN HANDOVER.',
+    subtitle: 'Richter transfers global RGB-17 rights and assets to Zydus with transition & DS supply support.',
+    left: {
+      dark: {
+        roleLabel: 'SELLER · ORIGINATOR',
+        logo: { file: 'gedeon_richter_logo.svg', stage: 'white', maxW: 235, maxH: 48 },
+        fieldLabel: 'TRANSFERRED ASSET BUNDLE',
+        fieldValue: 'RGB-17 (Romiplostim Biosimilar)',
+        bulletText: 'Transition support & temp DS supply',
+        bulletColor: 'gold',
+      },
+      light: {
+        roleLabel: 'SELLER · ORIGINATOR',
+        logo: { file: 'gedeon_richter_logo.svg', stage: 'none', maxW: 245, maxH: 50 },
+        fieldLabel: 'TRANSFERRED ASSET BUNDLE',
+        fieldValue: 'RGB-17 (Romiplostim Biosimilar)',
+        bulletText: 'Transition support & temp DS supply',
+        bulletColor: 'gold',
+      },
+    },
+    center: {
+      tag: 'ASSET PURCHASE AGREEMENT',
+      heroMetric: 'GLOBAL',
+      heroSub: 'IP · Cell Banks · Data · Know-How',
+      detailLabel: 'POST-CLOSING GATE',
+      detailValue: 'Upfront + deferred milestones & sales price',
+      accentStatus: 'amber',
+    },
+    right: {
+      dark: {
+        roleLabel: 'BUYER · GLOBAL LEAD',
+        logo: { file: 'zydus_logo.jpg', stage: 'white', maxW: 190, maxH: 64 },
+        fieldLabel: 'ACQUIRED MANDATE',
+        fieldValue: 'Worldwide Rights & Global Strategy',
+        bulletText: 'Leads dev, regulatory & commercialization',
+        bulletColor: 'green',
+      },
+      light: {
+        roleLabel: 'BUYER · GLOBAL LEAD',
+        logo: { file: 'zydus_logo.jpg', stage: 'none', maxW: 195, maxH: 66 },
+        fieldLabel: 'ACQUIRED MANDATE',
+        fieldValue: 'Worldwide Rights & Global Strategy',
+        bulletText: 'Leads dev, regulatory & commercialization',
+        bulletColor: 'green',
+      },
+    },
+    bottomTag: 'HANDOVER ARCHITECTURE',
+    bottomText: 'Legal ownership transfers at closing; operational control follows usable know-how & supply exit',
+  },
+
+  // #1 Formycon + Cristália (FYB206 Latin America)
   {
     slug: 'formycon_cristalia',
     articleId: 'formycon-cristalia-fyb206-latin-america-launch-window',

@@ -4,6 +4,7 @@ import { X, Calendar, Clock, User, Share2, ClipboardCheck, ArrowLeft, Shield, Ar
 import { Article } from '../types';
 import ApprovalGapDiagram from './ApprovalGapDiagram';
 import CapabilityToObligationDiagram from './CapabilityToObligationDiagram';
+import RiskMigrationSimulator from './RiskMigrationSimulator';
 import LinkedInCarouselModal from './LinkedInCarouselModal';
 import SuggestDealModal from './SuggestDealModal';
 import ExecutiveBriefingBox from './ExecutiveBriefingBox';
@@ -52,13 +53,56 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
         const fullImg = article.imageUrl.startsWith('http') ? article.imageUrl : `${window.location.origin}${article.imageUrl}`;
         ogImage.setAttribute('content', fullImg);
       }
+
+      // Enforce single noindex,nofollow robots meta when viewing an unpublished draft preview
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (article.isDraft) {
+        if (robotsMeta) {
+          if (!robotsMeta.getAttribute('data-ps-orig-robots')) {
+            robotsMeta.setAttribute('data-ps-orig-robots', robotsMeta.getAttribute('content') || '');
+          }
+          robotsMeta.setAttribute('content', 'noindex,nofollow');
+        } else {
+          const created = document.createElement('meta');
+          created.setAttribute('name', 'robots');
+          created.setAttribute('content', 'noindex,nofollow');
+          created.setAttribute('data-ps-draft', 'true');
+          document.head.appendChild(created);
+        }
+      } else if (robotsMeta) {
+        const orig = robotsMeta.getAttribute('data-ps-orig-robots');
+        if (orig !== null) {
+          robotsMeta.setAttribute('content', orig);
+          robotsMeta.removeAttribute('data-ps-orig-robots');
+        }
+      }
     } else {
       document.body.style.overflow = 'unset';
       document.title = 'PharmaSignal — Decision Intelligence for Pharma BD';
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta?.getAttribute('data-ps-draft') === 'true') {
+        robotsMeta.remove();
+      } else if (robotsMeta) {
+        const orig = robotsMeta.getAttribute('data-ps-orig-robots');
+        if (orig !== null) {
+          robotsMeta.setAttribute('content', orig);
+          robotsMeta.removeAttribute('data-ps-orig-robots');
+        }
+      }
     }
     return () => {
       document.body.style.overflow = 'unset';
       document.title = 'PharmaSignal — Decision Intelligence for Pharma BD';
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta?.getAttribute('data-ps-draft') === 'true') {
+        robotsMeta.remove();
+      } else if (robotsMeta) {
+        const orig = robotsMeta.getAttribute('data-ps-orig-robots');
+        if (orig !== null) {
+          robotsMeta.setAttribute('content', orig);
+          robotsMeta.removeAttribute('data-ps-orig-robots');
+        }
+      }
     };
   }, [article]);
 
@@ -101,7 +145,7 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
   const hasSidebarContent = Boolean(
     article.isDealSignal 
       ? (article.assetClass || article.mechanism) 
-      : ['the-approval-gap', 'execution-deficit', 'opportunity-creation-processing', 'biggest-partner-not-always-best-partner', '7-pharma-bd-trends-that-defined-2026'].includes(article.id)
+      : ['the-approval-gap', 'execution-deficit', 'opportunity-creation-processing', 'biggest-partner-not-always-best-partner', '7-pharma-bd-trends-that-defined-2026', 'the-hidden-cost-of-waiting-for-certainty'].includes(article.id)
   );
 
   const renderSourceBlock = () => {
@@ -204,22 +248,31 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
               </button>
 
               <div className="flex items-center gap-2 sm:gap-3">
-                <button
-                  onClick={() => setCarouselOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider border border-brand-gold/40 hover:border-brand-gold text-brand-gold bg-brand-gold/10 hover:bg-brand-gold/20 transition-all cursor-pointer uppercase font-bold"
-                  title="Export LinkedIn Visual Carousel"
-                >
-                  <Linkedin size={13} fill="currentColor" />
-                  <span className="hidden sm:inline">Export Carousel</span>
-                  <FileDown size={13} />
-                </button>
+                {article.isDraft ? (
+                  <span
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono tracking-wider border border-brand-gold text-brand-gold bg-brand-gold/10 uppercase font-bold select-none"
+                    title="Unpublished editorial draft (noindex, nofollow)"
+                  >
+                    DRAFT · NOINDEX
+                  </span>
+                ) : (
+                  <button
+                    onClick={() => setCarouselOpen(true)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider border border-brand-gold/40 hover:border-brand-gold text-brand-gold bg-brand-gold/10 hover:bg-brand-gold/20 transition-all cursor-pointer uppercase font-bold"
+                    title="Export LinkedIn Visual Carousel"
+                  >
+                    <Linkedin size={13} fill="currentColor" />
+                    <span className="hidden sm:inline">Export Carousel</span>
+                    <FileDown size={13} />
+                  </button>
+                )}
 
                 <button
                   onClick={handleShare}
                   className={`p-1.5 sm:p-2 rounded-none transition-all cursor-pointer relative border ${
                     darkMode ? 'text-white border-white/10 hover:border-brand-gold hover:text-brand-gold hover:bg-white/5' : 'text-[#0B121E] border-slate-200 hover:border-brand-cobalt hover:text-brand-cobalt hover:bg-slate-50'
                   }`}
-                  title="Copy Link to Article"
+                  title={article.isDraft ? 'Copy Preview Link' : 'Copy Link to Article'}
                 >
                   {copied ? <ClipboardCheck size={16} className="text-emerald-500 animate-pulse" /> : <Share2 size={16} />}
                   {copied && (
@@ -239,6 +292,13 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 </button>
               </div>
             </div>
+
+            {article.isDraft && (
+              <div className="bg-[#061426] text-[#C5A059] border-t border-[#C5A059]/40 px-4 py-2 sm:px-6 text-[11px] font-mono tracking-wider uppercase flex flex-wrap items-center justify-between gap-2">
+                <span>EDITORIAL REVIEW · DRAFT PREVIEW ONLY (NOINDEX) — DO NOT PUBLISH</span>
+                <span className="text-white/75">5 [FOUNDER INPUT] SLOTS OPEN</span>
+              </div>
+            )}
 
             {/* Reading progress bar */}
             <div className={`w-full h-[3px] relative overflow-hidden ${
@@ -496,6 +556,31 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                             { id: 'meta-trend-2026', label: 'The 2026 Meta-Trend' },
                             { id: 'watch-2027', label: 'What to Watch in 2027' },
                             { id: 'sources-2026', label: 'Sources & Editorial Note' },
+                          ].map((sec) => (
+                            <button
+                              key={sec.id}
+                              onClick={() => scrollToId(sec.id)}
+                              className={`w-full text-left font-sans text-[11px] py-1 px-2 hover:bg-brand-gold/10 hover:text-brand-gold border-l-2 border-transparent hover:border-brand-gold transition-all cursor-pointer ${
+                                darkMode ? 'text-white/70' : 'text-brand-primary'
+                              }`}
+                            >
+                              {sec.label}
+                            </button>
+                          ))}
+                        </>
+                      ) : article.id === 'the-hidden-cost-of-waiting-for-certainty' ? (
+                        <>
+                          {[
+                            { id: 'observation', label: '01. Observation' },
+                            { id: 'why-this-matters', label: '02. Why This Matters' },
+                            { id: 'structural-reality', label: '03. Structural Reality' },
+                            { id: 'economic-consequence', label: '04. Economic Consequence' },
+                            { id: 'why-conventional-thinking-misses-it', label: '05. Why Thinking Misses It' },
+                            { id: 'risk-migration-lens', label: '06. Risk Migration Lens' },
+                            { id: 'practical-implications', label: '07. Practical Implications' },
+                            { id: 'pharma-principle', label: '08. PharmaSignal Principle' },
+                            { id: 'lens-vocabulary', label: '09. Vocabulary Candidate' },
+                            { id: 'risk-migration-simulator', label: '10. Interactive Simulator' },
                           ].map((sec) => (
                             <button
                               key={sec.id}
@@ -2753,6 +2838,13 @@ export default function ArticleModal({ article, onClose, darkMode = false, onSel
                 {article.id === 'biggest-partner-not-always-best-partner' && (
                   <div id="lens-framework" className="my-10 max-w-4xl mx-auto">
                     <CapabilityToObligationDiagram darkMode={darkMode} />
+                  </div>
+                )}
+
+                {/* Interactive Simulator & 3-Scenario Worksheet for Draft Risk Migration Explainer */}
+                {article.id === 'the-hidden-cost-of-waiting-for-certainty' && (
+                  <div className="my-10 max-w-4xl mx-auto">
+                    <RiskMigrationSimulator darkMode={darkMode} showFounderWorksheet={Boolean(article.isDraft)} />
                   </div>
                 )}
 

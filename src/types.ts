@@ -83,6 +83,7 @@ export interface Article {
   geographicScope?: string;
   principleQuote?: string;
   hideFromHomepage?: boolean;
+  isDraft?: boolean;
   dealIntelligence?: DealIntelligencePublic;
   internalMetadata?: DealIntelligenceInternal;
 }
