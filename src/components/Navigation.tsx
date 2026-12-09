@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Sun, Moon, Linkedin } from 'lucide-react';
+import { Menu, X, Sun, Moon, Linkedin, User } from 'lucide-react';
 import { ActiveTab } from '../types';
+import { useAuth } from '../context/AuthContext';
 
 interface NavigationProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
   onSubscribeClick: () => void;
+  onSignInClick?: () => void;
   darkMode: boolean;
   toggleDarkMode: () => void;
   onSuggestClick?: () => void;
@@ -16,10 +18,12 @@ export default function Navigation({
   activeTab, 
   setActiveTab, 
   onSubscribeClick,
+  onSignInClick,
   darkMode,
   toggleDarkMode,
   onSuggestClick
 }: NavigationProps) {
+  const { subscriber } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -168,12 +172,53 @@ export default function Navigation({
             >
               {darkMode ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-            <button
-              onClick={onSubscribeClick}
-              className="px-4 lg:px-5 py-2.5 text-[11px] lg:text-xs font-sans tracking-widest font-bold bg-[#0B121E] text-white hover:bg-brand-cobalt transition-colors rounded-none shadow-xs cursor-pointer uppercase duration-200 whitespace-nowrap shrink-0 border border-transparent dark:bg-brand-gold dark:text-[#0B121E] dark:hover:bg-brand-gold-hover"
-            >
-              SUBSCRIBE FREE
-            </button>
+            {subscriber ? (
+              <button
+                type="button"
+                onClick={onSignInClick}
+                title={`Signed in as ${subscriber.email}`}
+                className={`px-3 lg:px-3.5 py-2 text-[11px] lg:text-xs font-sans tracking-wider font-bold border transition-colors rounded-none cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
+                  darkMode
+                    ? 'border-[#C5A059]/60 bg-[#0B1B2D] text-white hover:border-[#C5A059]'
+                    : 'border-[#CFC5B2] bg-white text-[#061426] hover:border-[#061426]'
+                }`}
+              >
+                {subscriber.photoURL ? (
+                  <img
+                    src={subscriber.photoURL}
+                    alt={subscriber.displayName}
+                    referrerPolicy="no-referrer"
+                    className="w-4 h-4 object-cover rounded-full shrink-0"
+                  />
+                ) : (
+                  <span className="w-4 h-4 bg-[#C5A059] text-[#061426] text-[9px] font-mono font-bold flex items-center justify-center uppercase shrink-0">
+                    {subscriber.displayName.charAt(0)}
+                  </span>
+                )}
+                <span className="max-w-[110px] truncate">{subscriber.displayName.split(' ')[0]}</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onSignInClick}
+                  className={`px-3 lg:px-4 py-2.5 text-[11px] lg:text-xs font-sans tracking-widest font-bold border transition-colors rounded-none cursor-pointer uppercase whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                    darkMode
+                      ? 'border-[#1E3A55] text-slate-200 hover:border-[#C5A059] hover:text-[#C5A059]'
+                      : 'border-[#CFC5B2] text-[#061426] hover:border-[#061426]'
+                  }`}
+                >
+                  <User size={13} />
+                  <span>SIGN IN</span>
+                </button>
+                <button
+                  onClick={onSubscribeClick}
+                  className="px-4 lg:px-5 py-2.5 text-[11px] lg:text-xs font-sans tracking-widest font-bold bg-[#0B121E] text-white hover:bg-brand-cobalt transition-colors rounded-none shadow-xs cursor-pointer uppercase duration-200 whitespace-nowrap shrink-0 border border-transparent dark:bg-brand-gold dark:text-[#0B121E] dark:hover:bg-brand-gold-hover"
+                >
+                  SUBSCRIBE FREE
+                </button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Icon with Dark Mode toggle & LinkedIn */}
@@ -263,16 +308,58 @@ export default function Navigation({
                 {darkMode ? <Sun size={17} className="text-brand-gold" /> : <Moon size={17} className="text-brand-gold" />}
               </button>
 
-              <div className="pt-2">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onSubscribeClick();
-                  }}
-                  className="w-full py-3 text-center text-sm font-sans tracking-widest font-semibold bg-[#0B121E] text-white hover:bg-brand-cobalt dark:bg-brand-gold dark:text-[#0B121E] dark:hover:bg-brand-gold-hover transition-colors uppercase"
-                >
-                  SUBSCRIBE FREE
-                </button>
+              <div className="pt-2 space-y-2.5">
+                {subscriber ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onSignInClick?.();
+                    }}
+                    className={`w-full py-3 px-4 text-left text-xs font-sans border flex items-center justify-between gap-3 ${
+                      darkMode
+                        ? 'border-[#C5A059]/60 bg-[#0D243A] text-white'
+                        : 'border-[#CFC5B2] bg-white text-[#061426]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold truncate">{subscriber.displayName}</div>
+                      <div className="text-[11px] font-mono text-slate-400 truncate">
+                        {subscriber.email}
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#C5A059] font-bold shrink-0">
+                      Account
+                    </span>
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onSignInClick?.();
+                      }}
+                      className={`w-full py-3 text-center text-sm font-sans tracking-widest font-semibold border transition-colors uppercase flex items-center justify-center gap-2 ${
+                        darkMode
+                          ? 'border-[#1E3A55] text-white hover:border-[#C5A059]'
+                          : 'border-[#CFC5B2] text-[#061426] hover:border-[#061426]'
+                      }`}
+                    >
+                      <User size={15} />
+                      <span>SIGN IN · GOOGLE / EMAIL</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onSubscribeClick();
+                      }}
+                      className="w-full py-3 text-center text-sm font-sans tracking-widest font-semibold bg-[#0B121E] text-white hover:bg-brand-cobalt dark:bg-brand-gold dark:text-[#0B121E] dark:hover:bg-brand-gold-hover transition-colors uppercase"
+                    >
+                      SUBSCRIBE FREE
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

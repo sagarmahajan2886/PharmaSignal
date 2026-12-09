@@ -37,6 +37,8 @@ import SampleBriefingModal from './components/SampleBriefingModal';
 import NewslettersPage from './components/NewslettersPage';
 import { BriefingIssueKey, MONTHLY_NEWSLETTER_EDITIONS } from './utils/newslettersArchiveData';
 import { downloadNewsletterPdf } from './utils/newsletterPdfGenerator';
+import { useAuth } from './context/AuthContext';
+import SubscriberAuthModal, { GoogleLogoIcon } from './components/SubscriberAuthModal';
 
 // Lazily load secondary pages with retry
 const LensesPage = lazy(() => import('./components/LensesPage'));
@@ -126,6 +128,9 @@ export default function App() {
       p.has('draft')
     );
   }, []);
+
+  const { subscriber, authLoading, authError, signInWithGoogle, signInAsIndividual } = useAuth();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const [newsEmail, setNewsEmail] = useState('');
   const [subscribedMessage, setSubscribedMessage] = useState(false);
@@ -470,40 +475,21 @@ export default function App() {
       setSubscribeError('Please enter a valid work email address.');
       return;
     }
-    
+
     setSubscribing(true);
     setSubscribeError(null);
 
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: emailToSubmit }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Subscription failed.');
-      }
-
-      // Backup local persistence
-      const currentSubscribers = JSON.parse(localStorage.getItem('pharmasignal_subscribers') || '[]');
-      const newSub = { email: emailToSubmit, timestamp: new Date().toISOString() };
-      localStorage.setItem('pharmasignal_subscribers', JSON.stringify([...currentSubscribers, newSub]));
-      
+    const ok = await signInAsIndividual(emailToSubmit);
+    if (ok) {
       setNewsEmail('');
       setSubscribedMessage(true);
-      
       setTimeout(() => {
         setSubscribedMessage(false);
       }, 8000);
-    } catch (err) {
-      console.error(err);
+    } else {
       setSubscribeError('Could not process subscription. Please try again.');
-    } finally {
-      setSubscribing(false);
     }
+    setSubscribing(false);
   };
 
   // Early Subscribe Handler
@@ -514,40 +500,21 @@ export default function App() {
       setEarlySubscribeError('Please enter a valid work email address.');
       return;
     }
-    
+
     setEarlySubscribing(true);
     setEarlySubscribeError(null);
 
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: emailToSubmit }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Subscription failed.');
-      }
-
-      // Backup local persistence
-      const currentSubscribers = JSON.parse(localStorage.getItem('pharmasignal_subscribers') || '[]');
-      const newSub = { email: emailToSubmit, timestamp: new Date().toISOString() };
-      localStorage.setItem('pharmasignal_subscribers', JSON.stringify([...currentSubscribers, newSub]));
-      
+    const ok = await signInAsIndividual(emailToSubmit);
+    if (ok) {
       setEarlyEmail('');
       setEarlySubscribedMessage(true);
-      
       setTimeout(() => {
         setEarlySubscribedMessage(false);
       }, 8000);
-    } catch (err) {
-      console.error(err);
+    } else {
       setEarlySubscribeError('Could not process subscription. Please try again.');
-    } finally {
-      setEarlySubscribing(false);
     }
+    setEarlySubscribing(false);
   };
 
   return (
@@ -560,6 +527,7 @@ export default function App() {
         activeTab={activeTab} 
         setActiveTab={setActiveTab} 
         onSubscribeClick={() => scrollToSection('subscribe-section')}
+        onSignInClick={() => setAuthModalOpen(true)}
         onSuggestClick={() => setSuggestModalOpen(true)}
         darkMode={darkMode}
         toggleDarkMode={toggleDarkMode}
@@ -1109,35 +1077,60 @@ export default function App() {
 
                   <div>
                     <AnimatePresence mode="wait">
-                      {!subscribedMessage ? (
-                        <form onSubmit={handleSubscribe} className="space-y-2.5">
+                      {!subscribedMessage && !subscriber ? (
+                        <form onSubmit={handleSubscribe} className="space-y-3">
                           <div className="flex flex-col sm:flex-row gap-2.5">
                             <input
                               type="email"
                               required
                               value={newsEmail}
-                              disabled={subscribing}
+                              disabled={subscribing || authLoading}
                               onChange={(e) => setNewsEmail(e.target.value)}
                               placeholder="Enter your work email"
                               className={`w-full px-3.5 py-2.5 text-xs sm:text-[13px] font-sans border outline-none transition-colors rounded-none ${
                                 darkMode
                                   ? 'bg-[#061426] border-[#1E3A55] text-white placeholder:text-slate-400 focus:border-[#C5A059]'
                                   : 'bg-[#FAF8F4] border-[#CFC5B2] text-[#061426] placeholder:text-slate-500 focus:border-[#142370]'
-                              } ${subscribing ? 'opacity-65 cursor-not-allowed' : ''}`}
+                              } ${(subscribing || authLoading) ? 'opacity-65 cursor-not-allowed' : ''}`}
                             />
                             <button
                               type="submit"
-                              disabled={subscribing}
+                              disabled={subscribing || authLoading}
                               className={`w-full sm:w-auto px-5 py-2.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] transition-colors text-xs font-sans tracking-widest font-bold whitespace-nowrap uppercase rounded-none cursor-pointer ${
-                                subscribing ? 'opacity-65 cursor-not-allowed' : ''
+                                (subscribing || authLoading) ? 'opacity-65 cursor-not-allowed' : ''
                               }`}
                             >
                               {subscribing ? 'Submitting...' : 'Subscribe Free'}
                             </button>
                           </div>
 
-                          {subscribeError && (
-                            <div className="text-xs text-red-500 font-sans">{subscribeError}</div>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <button
+                              type="button"
+                              disabled={subscribing || authLoading}
+                              onClick={() => void signInWithGoogle()}
+                              className={`w-full sm:w-auto px-4 py-2 border text-xs font-sans font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-none ${
+                                darkMode
+                                  ? 'bg-white text-[#061426] border-white hover:bg-slate-100'
+                                  : 'bg-white text-[#061426] border-[#CFC5B2] hover:border-[#061426]'
+                              } ${(subscribing || authLoading) ? 'opacity-65 cursor-not-allowed' : ''}`}
+                            >
+                              <GoogleLogoIcon size={15} />
+                              <span>Continue with Google</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setAuthModalOpen(true)}
+                              className={`text-[11px] font-mono underline hover:text-[#C5A059] cursor-pointer ${
+                                darkMode ? 'text-slate-300' : 'text-slate-600'
+                              }`}
+                            >
+                              Individual subscriber login →
+                            </button>
+                          </div>
+
+                          {(subscribeError || authError) && (
+                            <div className="text-xs text-red-500 font-sans">{subscribeError || authError}</div>
                           )}
 
                           <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
@@ -1159,12 +1152,25 @@ export default function App() {
                         <motion.div
                           initial={{ opacity: 0, scale: 0.96 }}
                           animate={{ opacity: 1, scale: 1 }}
-                          className="py-3 px-4 border border-[#C5A059]/40 bg-[#C5A059]/10 flex items-center gap-2.5"
+                          className="py-3 px-4 border border-[#C5A059]/40 bg-[#C5A059]/10 flex flex-wrap items-center justify-between gap-2.5"
                         >
-                          <CheckCircle2 size={17} className="text-[#C5A059] shrink-0" />
-                          <p className={`font-sans text-xs font-medium ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
-                            Subscription confirmed. You will receive the next fortnightly PharmaSignal briefing.
-                          </p>
+                          <div className="flex items-center gap-2.5">
+                            <CheckCircle2 size={17} className="text-[#C5A059] shrink-0" />
+                            <p className={`font-sans text-xs font-medium ${darkMode ? 'text-white' : 'text-[#061426]'}`}>
+                              {subscriber
+                                ? <>Signed in as <strong className="font-semibold">{subscriber.email}</strong> ({subscriber.authProvider === 'google' ? 'Google' : 'Individual'}). You are subscribed to the fortnightly PharmaSignal briefing.</>
+                                : 'Subscription confirmed. You will receive the next fortnightly PharmaSignal briefing.'}
+                            </p>
+                          </div>
+                          {subscriber && (
+                            <button
+                              type="button"
+                              onClick={() => setAuthModalOpen(true)}
+                              className="text-[11px] font-mono font-bold text-[#C5A059] hover:underline cursor-pointer shrink-0"
+                            >
+                              Manage account
+                            </button>
+                          )}
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -2119,6 +2125,13 @@ export default function App() {
       <SuggestDealModal
         isOpen={suggestModalOpen}
         onClose={() => setSuggestModalOpen(false)}
+        darkMode={darkMode}
+      />
+
+      {/* Subscriber Sign In Modal (Google Login + Individual Subscriber Login) */}
+      <SubscriberAuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
         darkMode={darkMode}
       />
 

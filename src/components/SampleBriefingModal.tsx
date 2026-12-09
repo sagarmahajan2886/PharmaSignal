@@ -28,6 +28,8 @@ import {
   getUpcomingMonthlySchedule
 } from '../utils/newslettersArchiveData';
 import { downloadNewsletterPdf } from '../utils/newsletterPdfGenerator';
+import { useAuth } from '../context/AuthContext';
+import { GoogleLogoIcon } from './SubscriberAuthModal';
 
 export type { BriefingIssueKey };
 
@@ -257,6 +259,8 @@ export default function SampleBriefingModal({
     URL.revokeObjectURL(url);
   };
 
+  const { subscriber, authLoading, authError, signInWithGoogle, signInAsIndividual } = useAuth();
+
   const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
     const emailToSubmit = email.trim();
@@ -268,24 +272,21 @@ export default function SampleBriefingModal({
     setSubmitting(true);
     setError(null);
 
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailToSubmit })
-      });
-
-      if (!response.ok) {
-        throw new Error('Subscription failed.');
-      }
-
+    const ok = await signInAsIndividual(emailToSubmit);
+    if (ok) {
       setSubscribed(true);
       setEmail('');
-    } catch (err) {
-      console.error(err);
+    } else {
       setError('Could not process subscription. Please try again.');
-    } finally {
-      setSubmitting(false);
+    }
+    setSubmitting(false);
+  };
+
+  const handleGoogleSubscribe = async () => {
+    setError(null);
+    const ok = await signInWithGoogle();
+    if (ok) {
+      setSubscribed(true);
     }
   };
 
@@ -962,39 +963,58 @@ export default function SampleBriefingModal({
                 Receive the fortnightly Decision Brief every two weeks plus our Monthly BD Review published on the last day of every month. Unsubscribe anytime.
               </p>
 
-              {!subscribed ? (
-                <form onSubmit={handleSubscribe} className="space-y-2">
+              {!subscribed && !subscriber ? (
+                <form onSubmit={handleSubscribe} className="space-y-2.5">
                   <div className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="email"
                       required
                       value={email}
-                      disabled={submitting}
+                      disabled={submitting || authLoading}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your corporate work email"
                       className={`w-full px-3 py-2 text-xs font-sans border outline-none rounded-none ${
                         darkMode
                           ? 'bg-[#061426] border-slate-700 text-white placeholder:text-slate-500 focus:border-[#C5A059]'
                           : 'bg-white border-slate-300 text-[#061426] placeholder:text-slate-400 focus:border-[#061426]'
-                      } ${submitting ? 'opacity-65 cursor-not-allowed' : ''}`}
+                      } ${(submitting || authLoading) ? 'opacity-65 cursor-not-allowed' : ''}`}
                     />
                     <button
                       type="submit"
-                      disabled={submitting}
+                      disabled={submitting || authLoading}
                       className={`px-5 py-2.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-sans text-xs tracking-widest font-bold uppercase transition-all duration-200 whitespace-nowrap cursor-pointer rounded-none flex items-center justify-center gap-1.5 ${
-                        submitting ? 'opacity-65 cursor-not-allowed' : ''
+                        (submitting || authLoading) ? 'opacity-65 cursor-not-allowed' : ''
                       }`}
                     >
                       <span>{submitting ? 'Submitting...' : 'Subscribe Free'}</span>
                       <ArrowRight size={12} />
                     </button>
                   </div>
-                  {error && <p className="text-xs text-red-500 font-sans mt-1">{error}</p>}
+                  <div>
+                    <button
+                      type="button"
+                      disabled={submitting || authLoading}
+                      onClick={() => void handleGoogleSubscribe()}
+                      className={`px-4 py-2 border text-xs font-sans font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-none ${
+                        darkMode
+                          ? 'bg-white text-[#061426] border-white hover:bg-slate-100'
+                          : 'bg-white text-[#061426] border-slate-300 hover:border-[#061426]'
+                      } ${(submitting || authLoading) ? 'opacity-65 cursor-not-allowed' : ''}`}
+                    >
+                      <GoogleLogoIcon size={14} />
+                      <span>Or continue with Google</span>
+                    </button>
+                  </div>
+                  {(error || authError) && <p className="text-xs text-red-500 font-sans mt-1">{error || authError}</p>}
                 </form>
               ) : (
                 <div className="flex items-center gap-2 p-3 border border-[#C5A059]/40 bg-[#C5A059]/10 text-xs font-sans text-[#C5A059]">
-                  <CheckCircle2 size={16} />
-                  <span>Thank you for subscribing. You will receive the next PharmaSignal briefing.</span>
+                  <CheckCircle2 size={16} className="shrink-0" />
+                  <span>
+                    {subscriber
+                      ? `Signed in as ${subscriber.email} (${subscriber.authProvider === 'google' ? 'Google' : 'Individual'}). You will receive the next PharmaSignal briefing.`
+                      : 'Thank you for subscribing. You will receive the next PharmaSignal briefing.'}
+                  </span>
                 </div>
               )}
             </div>

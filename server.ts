@@ -38,19 +38,24 @@ async function startServer() {
     res.json({ status: "ok" });
   });
 
-  // Proxy route for Hostinger Reach submission
+  // Proxy route for Hostinger Reach submission & subscriber persistence
   app.post("/api/subscribe", async (req, res) => {
     try {
-      const { email } = req.body;
-      if (!email || !email.includes('@')) {
+      const rawEmail = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+      const rawDisplayName = typeof req.body?.displayName === "string" ? req.body.displayName.trim().slice(0, 120) : "";
+      const authProvider = req.body?.authProvider === "google" ? "google" : "individual";
+
+      if (!rawEmail || !rawEmail.includes("@") || rawEmail.length > 254) {
         return res.status(400).json({ error: "Valid email is required." });
       }
 
-      console.log(`Forwarding email subscription: ${email}`);
+      const email = rawEmail.slice(0, 254);
+      const displayName = rawDisplayName || email.split("@")[0] || "Subscriber";
+      console.log(`Forwarding email subscription (${authProvider}): ${email}`);
 
-      // 1. Core Server-side Persistence: Save to subscribers.json as a robust, bulletproof local backup
+      // 1. Core Server-side Persistence: Save to subscribers.json as a robust backup
       const backupPath = path.join(process.cwd(), "subscribers.json");
-      let list = [];
+      let list: Array<{ email: string; displayName?: string; authProvider?: string; timestamp: string }> = [];
       try {
         if (fs.existsSync(backupPath)) {
           list = JSON.parse(fs.readFileSync(backupPath, "utf8"));
@@ -59,16 +64,31 @@ async function startServer() {
         console.error("Error reading subscribers.json backup file:", err);
       }
 
-      // Avoid duplicates in the backup file
-      if (!list.some((item: any) => item.email.toLowerCase() === email.toLowerCase())) {
-        list.push({ email, timestamp: new Date().toISOString() });
-        try {
-          fs.writeFileSync(backupPath, JSON.stringify(list, null, 2));
-          console.log(`Successfully saved subscriber to local server-side backup: ${email}`);
-        } catch (err) {
-          console.error("Error writing to subscribers.json backup file:", err);
-        }
+      const existingIdx = list.findIndex((item) => item.email?.toLowerCase() === email);
+      const timestamp = new Date().toISOString();
+      if (existingIdx === -1) {
+        list.push({ email, displayName, authProvider, timestamp });
+      } else {
+        list[existingIdx] = {
+          ...list[existingIdx],
+          displayName: rawDisplayName || list[existingIdx].displayName || displayName,
+          authProvider,
+        };
       }
+
+      try {
+        fs.writeFileSync(backupPath, JSON.stringify(list, null, 2));
+        console.log(`Successfully saved subscriber to local server-side backup: ${email}`);
+      } catch (err) {
+        console.error("Error writing to subscribers.json backup file:", err);
+      }
+
+      const subscriberPayload = {
+        email,
+        displayName,
+        authProvider,
+        subscribedAt: existingIdx === -1 ? timestamp : list[existingIdx].timestamp,
+      };
 
       // 2. Integration: Forward subscription to Hostinger Reach
       try {
@@ -83,18 +103,16 @@ async function startServer() {
         if (!response.ok) {
           const errorText = await response.text();
           console.error("Hostinger Reach API returned an error status:", response.status, errorText);
-          // Return success anyway because we successfully saved the subscriber on our server backup!
-          return res.json({ success: true, saved_locally: true, note: "Forward failure" });
+          return res.json({ success: true, saved_locally: true, subscriber: subscriberPayload, note: "Forward failure" });
         }
 
         const data = await response.json().catch(() => ({}));
-        return res.json({ success: true, data });
+        return res.json({ success: true, data, subscriber: subscriberPayload });
       } catch (fetchErr) {
         console.error("Hostinger Reach network fetch error:", fetchErr);
-        // Fallback to success because of server-side subscribers.json persistence
-        return res.json({ success: true, saved_locally: true, note: "Network fallback" });
+        return res.json({ success: true, saved_locally: true, subscriber: subscriberPayload, note: "Network fallback" });
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Backend proxy error when processing subscription:", error);
       return res.status(500).json({ error: "Failed to process subscription." });
     }

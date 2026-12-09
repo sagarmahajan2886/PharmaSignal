@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle2, ArrowRight, FileText } from 'lucide-react';
 import SampleBriefingModal from './SampleBriefingModal';
 import { Article } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { GoogleLogoIcon } from './SubscriberAuthModal';
 
 interface ExecutiveBriefingBoxProps {
   darkMode: boolean;
@@ -11,6 +13,7 @@ interface ExecutiveBriefingBoxProps {
 }
 
 export default function ExecutiveBriefingBox({ darkMode, compact = false, onSelectArticle }: ExecutiveBriefingBoxProps) {
+  const { subscriber, authLoading, authError, signInWithGoogle, signInAsIndividual } = useAuth();
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -28,24 +31,21 @@ export default function ExecutiveBriefingBox({ darkMode, compact = false, onSele
     setSubmitting(true);
     setErrorMessage(null);
 
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: cleanEmail }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Subscription request failed.');
-      }
-
+    const ok = await signInAsIndividual(cleanEmail);
+    if (ok) {
       setSubscribed(true);
       setEmail('');
-    } catch (err) {
-      console.error('Subscription error:', err);
+    } else {
       setErrorMessage('Could not process subscription. Please try again.');
-    } finally {
-      setSubmitting(false);
+    }
+    setSubmitting(false);
+  };
+
+  const handleGoogleLogin = async () => {
+    setErrorMessage(null);
+    const ok = await signInWithGoogle();
+    if (ok) {
+      setSubscribed(true);
     }
   };
 
@@ -85,27 +85,27 @@ export default function ExecutiveBriefingBox({ darkMode, compact = false, onSele
           </p>
 
           <AnimatePresence mode="wait">
-            {!subscribed ? (
+            {!subscribed && !subscriber ? (
               <form onSubmit={handleSubmit} className="space-y-2.5">
                 <div className="flex flex-col sm:flex-row gap-2.5 max-w-md">
                   <input
                     type="email"
                     required
                     value={email}
-                    disabled={submitting}
+                    disabled={submitting || authLoading}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your work email"
                     className={`w-full px-3.5 py-2.5 text-[13.5px] font-sans border outline-none transition-colors rounded-none ${
                       darkMode 
                         ? 'bg-[#0A1A2B] border-[#1E3A55] text-[#F8FAFC] placeholder:text-slate-500 focus:border-[#C5A059]' 
                         : 'bg-white border-slate-300 text-[#061426] placeholder:text-slate-400 focus:border-[#061426]'
-                    } ${submitting ? 'opacity-65 cursor-not-allowed' : ''}`}
+                    } ${(submitting || authLoading) ? 'opacity-65 cursor-not-allowed' : ''}`}
                   />
                   <button
                     type="submit"
-                    disabled={submitting}
+                    disabled={submitting || authLoading}
                     className={`w-full sm:w-auto px-5 py-2.5 bg-[#C5A059] hover:bg-[#D8B869] text-[#061426] font-sans text-[12px] font-bold tracking-widest uppercase transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer rounded-none whitespace-nowrap ${
-                      submitting ? 'opacity-65 cursor-not-allowed' : ''
+                      (submitting || authLoading) ? 'opacity-65 cursor-not-allowed' : ''
                     }`}
                   >
                     <span>{submitting ? 'Submitting...' : 'Subscribe Free'}</span>
@@ -113,8 +113,24 @@ export default function ExecutiveBriefingBox({ darkMode, compact = false, onSele
                   </button>
                 </div>
 
-                {errorMessage && (
-                  <p className="text-xs text-red-500 font-sans mt-1">{errorMessage}</p>
+                <div className="max-w-md">
+                  <button
+                    type="button"
+                    disabled={submitting || authLoading}
+                    onClick={() => void handleGoogleLogin()}
+                    className={`w-full sm:w-auto px-4 py-2 border text-[12px] font-sans font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-none ${
+                      darkMode
+                        ? 'bg-white text-[#061426] border-white hover:bg-slate-100'
+                        : 'bg-white text-[#061426] border-slate-300 hover:border-[#061426]'
+                    } ${(submitting || authLoading) ? 'opacity-65 cursor-not-allowed' : ''}`}
+                  >
+                    <GoogleLogoIcon size={14} />
+                    <span>Continue with Google</span>
+                  </button>
+                </div>
+
+                {(errorMessage || authError) && (
+                  <p className="text-xs text-red-500 font-sans mt-1">{errorMessage || authError}</p>
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -141,7 +157,9 @@ export default function ExecutiveBriefingBox({ darkMode, compact = false, onSele
               >
                 <CheckCircle2 size={18} className="text-[#C5A059] shrink-0" />
                 <p className="font-sans text-[13px] leading-snug">
-                  You are subscribed to <strong className="font-semibold">The PharmaSignal Briefing</strong>. You will receive the fortnightly dispatch.
+                  {subscriber
+                    ? <>Signed in as <strong className="font-semibold">{subscriber.email}</strong> ({subscriber.authProvider === 'google' ? 'Google' : 'Individual'}). You are subscribed to <strong className="font-semibold">The PharmaSignal Briefing</strong>.</>
+                    : <>You are subscribed to <strong className="font-semibold">The PharmaSignal Briefing</strong>. You will receive the fortnightly dispatch.</>}
                 </p>
               </motion.div>
             )}
